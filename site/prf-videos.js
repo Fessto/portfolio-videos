@@ -41,6 +41,12 @@
     '.prf-videos__sub .prf-videos__chip{padding:6px 12px;font-size:12.5px;background:transparent}',
     '.prf-videos__sub .prf-videos__chip:hover{background:var(--prf-chip)}',
     '.prf-videos__sub .prf-videos__chip.is-active{background:var(--prf-ink);border-color:var(--prf-ink);color:#fff}',
+    '.prf-videos__subs{display:flex;flex-wrap:wrap;gap:7px;align-items:center;margin:-10px 0 20px;padding:0 4px}',
+    '.prf-videos__subs[hidden]{display:none}',
+    '.prf-videos__subs-label{font-size:11px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:#a39a90;margin-right:4px}',
+    '.prf-videos__subs .prf-videos__chip{padding:5px 12px;font-size:12px;background:transparent;border-style:dashed}',
+    '.prf-videos__subs .prf-videos__chip:hover{background:var(--prf-chip);border-style:solid}',
+    '.prf-videos__subs .prf-videos__chip.is-active{background:var(--prf-accent);border-color:var(--prf-accent);border-style:solid;color:#fff}',
     '.prf-videos__search{position:relative;flex:1 1 190px;min-width:170px;max-width:300px}',
     '.prf-videos__search input{width:100%;border:1px solid var(--prf-line);background:#fff;border-radius:999px;padding:9px 16px 9px 36px;font:inherit;font-size:13.5px;color:var(--prf-ink);outline:none;transition:border-color .2s;margin:0;height:auto;line-height:1.4}',
     '.prf-videos__search input:focus{border-color:var(--prf-accent)}',
@@ -120,6 +126,29 @@
     }
   };
 
+  // подкатегории (третий уровень) — сейчас используются в категории «Наука»
+  var SUB_LABEL = {
+    ru: {
+      space: 'Космос и астрономия',
+      physics: 'Физика',
+      chemistry: 'Химия',
+      biology: 'Биология',
+      psychology: 'Психология и мозг',
+      earth: 'Земля и климат',
+      general: 'Разное о науке'
+    },
+    en: {
+      space: 'Space & Astronomy',
+      physics: 'Physics',
+      chemistry: 'Chemistry',
+      biology: 'Biology',
+      psychology: 'Psychology & Brain',
+      earth: 'Earth & Climate',
+      general: 'General Science'
+    }
+  };
+  var SUB_ORDER = ['space', 'physics', 'chemistry', 'biology', 'psychology', 'earth', 'general'];
+
   var LANG_LABEL = {
     ru: 'Русский',
     en: 'English'
@@ -131,6 +160,8 @@
       all: 'Все',
       allCats: 'Все темы',
       catsLabel: 'Категории',
+      subsLabel: 'Подкатегории',
+      allSubs: 'Все',
       sortScore: 'Рекомендуемые',
       sortNew: 'Сначала новые',
       sortTop: 'Сначала популярные',
@@ -151,6 +182,8 @@
       all: 'All',
       allCats: 'All topics',
       catsLabel: 'Topics',
+      subsLabel: 'Subtopics',
+      allSubs: 'All',
       sortScore: 'Recommended',
       sortNew: 'Newest first',
       sortTop: 'Most viewed',
@@ -266,8 +299,9 @@
         return it && it.id && it.title;
       }).map(function (it) {
         var cats = Array.isArray(it.cats) && it.cats.length ? it.cats.slice() : (it.cat ? [it.cat] : []);
+        var subs = Array.isArray(it.subs) ? it.subs.slice() : [];
         var lang = String(it.lang || '').toLowerCase().slice(0, 2) || 'en';
-        return { id: it.id, title: it.title, channel: it.channel, lang: lang, topic: it.topic, cats: cats,
+        return { id: it.id, title: it.title, channel: it.channel, lang: lang, topic: it.topic, cats: cats, subs: subs,
           duration: it.duration, published: it.published, views: it.views, likes: it.likes, score: it.score,
           thumb: it.thumb, url: it.url, desc: it.desc };
       });
@@ -326,10 +360,14 @@
         return out.map(function (c) { return { id: c, count: present[c] }; });
       }
 
-      // поисковый индекс (название + канал + описание + раздел + категории)
+      var SL = SUB_LABEL[uiLang] || SUB_LABEL.ru;
+      var subLabel = function (s) { return SL[s] || s; };
+
+      // поисковый индекс (название + канал + описание + раздел + категории + подкатегории)
       items.forEach(function (it) {
         var parts = [it.title || '', it.channel || '', it.desc || '', groupLabel(it.topic), groupLabel(it.topic)];
         it.cats.forEach(function (c) { parts.push(catLabel(c), c); });
+        it.subs.forEach(function (s) { parts.push(subLabel(s), s); });
         it._hay = normalize(parts.join(' '));
       });
 
@@ -337,6 +375,7 @@
         lang: defaultLang,
         group: 'all',
         cat: 'all',
+        sub: 'all',
         q: '',
         sort: 'score',
         limit: initialLimit
@@ -402,6 +441,12 @@
       sub.setAttribute('aria-label', T.ariaCats);
       sub.hidden = true;
 
+      var subsRow = document.createElement('div');
+      subsRow.className = 'prf-videos__subs';
+      subsRow.setAttribute('role', 'group');
+      subsRow.setAttribute('aria-label', T.subsLabel);
+      subsRow.hidden = true;
+
       var grid = document.createElement('div');
       grid.className = 'prf-videos__grid';
 
@@ -415,6 +460,7 @@
       el.appendChild(langBar);
       el.appendChild(bar);
       el.appendChild(sub);
+      el.appendChild(subsRow);
       el.appendChild(grid);
       el.appendChild(moreWrap);
 
@@ -436,6 +482,7 @@
         state.lang = l;
         state.group = 'all';
         state.cat = 'all';
+        state.sub = 'all';
         state.q = '';
         state.limit = initialLimit;
         if (searchInput.value) searchInput.value = '';
@@ -446,6 +493,7 @@
         });
         renderGroups();
         renderSub();
+        renderSubs();
         render();
       }
 
@@ -481,20 +529,70 @@
       function setGroup(g) {
         state.group = g;
         state.cat = 'all';
+        state.sub = 'all';
         state.limit = initialLimit;
         syncGroupChips();
         renderSub();
+        renderSubs();
         render();
       }
 
       // ---------- чипы категорий ----------
       function setCat(c) {
         state.cat = c;
+        state.sub = 'all';
         state.limit = initialLimit;
         Array.prototype.forEach.call(sub.querySelectorAll('.prf-videos__chip'), function (b) {
           b.classList.toggle('is-active', b.getAttribute('data-value') === c);
         });
+        renderSubs();
         render();
+      }
+
+      // ---------- подкатегории (например, «Наука» → Космос, Психология и мозг…) ----------
+      function setSub(s) {
+        state.sub = s;
+        state.limit = initialLimit;
+        Array.prototype.forEach.call(subsRow.querySelectorAll('.prf-videos__chip'), function (b) {
+          b.classList.toggle('is-active', b.getAttribute('data-value') === s);
+        });
+        render();
+      }
+
+      function subsInCat() {
+        var present = {};
+        items.forEach(function (it) {
+          if (it.lang !== state.lang || it.topic !== state.group) return;
+          if (it.cats.indexOf(state.cat) === -1) return;
+          it.subs.forEach(function (s) { present[s] = (present[s] || 0) + 1; });
+        });
+        var out = SUB_ORDER.filter(function (s) { return present[s]; });
+        Object.keys(present).forEach(function (s) { if (out.indexOf(s) === -1) out.push(s); });
+        return out.map(function (s) { return { id: s, count: present[s] }; });
+      }
+
+      function renderSubs() {
+        subsRow.innerHTML = '';
+        if (state.cat === 'all' || state.group === 'all') { subsRow.hidden = true; return; }
+        var subs = subsInCat();
+        if (!subs.length) { subsRow.hidden = true; return; }
+        subsRow.hidden = false;
+        var totalInCat = countBy(items, function (it) {
+          return it.lang === state.lang && it.topic === state.group && it.cats.indexOf(state.cat) !== -1;
+        });
+
+        var lbl = document.createElement('span');
+        lbl.className = 'prf-videos__subs-label';
+        lbl.textContent = T.subsLabel;
+        subsRow.appendChild(lbl);
+
+        subsRow.appendChild(makeChip(T.allSubs, 'all', totalInCat, function () { setSub('all'); }));
+        subs.forEach(function (s) {
+          subsRow.appendChild(makeChip(subLabel(s.id), s.id, s.count, function () { setSub(s.id); }));
+        });
+        Array.prototype.forEach.call(subsRow.querySelectorAll('.prf-videos__chip'), function (b) {
+          b.classList.toggle('is-active', b.getAttribute('data-value') === state.sub);
+        });
       }
       function renderSub() {
         sub.innerHTML = '';
@@ -573,6 +671,7 @@
         if (it.lang !== state.lang) return false;
         if (state.group !== 'all' && it.topic !== state.group) return false;
         if (state.cat !== 'all' && it.cats.indexOf(state.cat) === -1) return false;
+        if (state.sub !== 'all' && it.subs.indexOf(state.sub) === -1) return false;
         if (state.q && it._hay.indexOf(state.q) === -1) return false;
         return true;
       }
