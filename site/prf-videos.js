@@ -55,6 +55,9 @@
     '.prf-videos__sort{appearance:none;-webkit-appearance:none;border:1px solid var(--prf-line);background:#fff url("data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' width=\'10\' height=\'6\' viewBox=\'0 0 10 6\'%3E%3Cpath d=\'M1 1l4 4 4-4\' fill=\'none\' stroke=\'%237a736c\' stroke-width=\'1.6\' stroke-linecap=\'round\'/%3E%3C/svg%3E") no-repeat right 13px center;border-radius:999px;padding:9px 32px 9px 15px;font:inherit;font-size:13px;font-weight:600;color:var(--prf-ink);cursor:pointer;height:auto;line-height:1.4;margin:0}',
     '.prf-videos__sort:focus{outline:none;border-color:var(--prf-accent)}',
     '.prf-videos__notice{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#8a6d3b;background:#fdf3e1;border:1px solid #f3e2c2;border-radius:6px;padding:3px 8px}',
+    '.prf-videos__reset{appearance:none;-webkit-appearance:none;border:0;background:none;color:var(--prf-muted);font:inherit;font-size:12px;font-weight:600;text-decoration:underline;text-underline-offset:2px;cursor:pointer;padding:6px 4px;line-height:1.3;white-space:nowrap}',
+    '.prf-videos__reset:hover{color:var(--prf-accent)}',
+    '.prf-videos__reset[hidden]{display:none}',
     '.prf-videos__grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:20px}',
     '.prf-videos__card{display:flex;flex-direction:column;background:var(--prf-card);border:1px solid var(--prf-line);border-radius:14px;overflow:hidden;text-decoration:none;color:inherit;box-shadow:0 2px 10px rgba(43,43,43,.04);transition:transform .2s ease,box-shadow .2s ease;min-width:0}',
     '.prf-videos__card:hover,.prf-videos__card:focus-visible{transform:translateY(-3px);box-shadow:0 14px 30px rgba(43,43,43,.13);color:inherit;text-decoration:none}',
@@ -162,6 +165,8 @@
       catsLabel: 'Категории',
       subsLabel: 'Подкатегории',
       allSubs: 'Все',
+      resetClicks: 'Сбросить клики',
+      resetClicksTitle: 'Сбросить отметки о кликах — просмотренные ролики вернутся в ленту',
       sortScore: 'Рекомендуемые',
       sortNew: 'Сначала новые',
       sortTop: 'Сначала популярные',
@@ -184,6 +189,8 @@
       catsLabel: 'Topics',
       subsLabel: 'Subtopics',
       allSubs: 'All',
+      resetClicks: 'Reset clicks',
+      resetClicksTitle: 'Reset click marks — clicked videos return to the feed',
       sortScore: 'Recommended',
       sortNew: 'Newest first',
       sortTop: 'Most viewed',
@@ -268,6 +275,21 @@
     var feedUrl = el.getAttribute('data-feed') || '';
     var initialLimit = Math.max(3, parseInt(el.getAttribute('data-limit') || '12', 10) || 12);
     var metrikaId = el.getAttribute('data-metrika') || '';
+
+    // кликнутые ролики запоминаются в браузере и уходят в конец очереди
+    var CLICK_KEY = 'prf-videos:clicked:v1';
+    var clicked = {};
+    try {
+      var saved = JSON.parse(localStorage.getItem(CLICK_KEY) || '[]');
+      if (Array.isArray(saved)) saved.forEach(function (x) { if (typeof x === 'string' && x) clicked[x] = 1; });
+    } catch (e) { /* приватный режим / localStorage недоступен */ }
+    function persistClicked() {
+      try {
+        var ids = Object.keys(clicked);
+        if (ids.length > 800) { ids = ids.slice(ids.length - 800); clicked = {}; ids.forEach(function (x) { clicked[x] = 1; }); }
+        localStorage.setItem(CLICK_KEY, JSON.stringify(ids));
+      } catch (e) { /* ignore */ }
+    }
 
     el.classList.add('prf-videos');
     el.innerHTML = '<div class="prf-videos__state">' + esc(L.loading) + '</div>';
@@ -377,7 +399,7 @@
         cat: 'all',
         sub: 'all',
         q: '',
-        sort: 'score',
+        sort: 'new', // по умолчанию — сначала свежие (по дате публикации)
         limit: initialLimit
       };
 
@@ -422,15 +444,29 @@
       var sortSel = document.createElement('select');
       sortSel.className = 'prf-videos__sort';
       sortSel.setAttribute('aria-label', T.ariaSort);
-      [['score', T.sortScore], ['new', T.sortNew], ['top', T.sortTop]].forEach(function (p) {
+      [['new', T.sortNew], ['score', T.sortScore], ['top', T.sortTop]].forEach(function (p) {
         var o = document.createElement('option');
         o.value = p[0];
         o.textContent = p[1];
         sortSel.appendChild(o);
       });
 
+      var resetBtn = document.createElement('button');
+      resetBtn.type = 'button';
+      resetBtn.className = 'prf-videos__reset';
+      resetBtn.title = T.resetClicksTitle;
+      resetBtn.textContent = T.resetClicks;
+      resetBtn.hidden = true;
+      resetBtn.addEventListener('click', function () {
+        clicked = {};
+        persistClicked();
+        resetBtn.hidden = true;
+        render();
+      });
+
       rightGroup.appendChild(searchWrap);
       rightGroup.appendChild(sortSel);
+      rightGroup.appendChild(resetBtn);
 
       bar.appendChild(groupWrap);
       bar.appendChild(rightGroup);
@@ -679,7 +715,10 @@
       function sortItems(list) {
         var arr = list.slice();
         if (state.sort === 'new') {
-          arr.sort(function (a, b) { return Date.parse(b.published) - Date.parse(a.published); });
+          arr.sort(function (a, b) {
+            var ta = Date.parse(a.published) || 0, tb = Date.parse(b.published) || 0;
+            return tb - ta || (b.score || 0) - (a.score || 0);
+          });
         } else if (state.sort === 'top') {
           arr.sort(function (a, b) { return (b.views || 0) - (a.views || 0); });
         } else {
@@ -690,6 +729,13 @@
 
       function render() {
         var list = sortItems(items.filter(matches));
+        // кликнутые ранее — в конец очереди (порядок внутри групп сохраняется)
+        if (list.length) {
+          var fresh = [], seen = [];
+          for (var li = 0; li < list.length; li++) (clicked[list[li].id] ? seen : fresh).push(list[li]);
+          list = fresh.concat(seen);
+        }
+        resetBtn.hidden = !Object.keys(clicked).length;
         if (!list.length) {
           grid.innerHTML = '<div class="prf-videos__state" style="grid-column:1/-1">' + esc(T.empty) + '</div>';
           moreWrap.style.display = 'none';
@@ -707,16 +753,28 @@
         if (rest > 0) moreBtn.textContent = T.moreN(rest);
       }
 
-      // ---------- аналитика: клик по карточке ----------
-      grid.addEventListener('click', function (ev) {
+      // ---------- клик по карточке: пометить кликнутым (в конец очереди) + аналитика ----------
+      function onCardClick(ev) {
         var a = ev.target && ev.target.closest ? ev.target.closest('.prf-videos__card') : null;
-        if (!a || !metrikaId) return;
-        try {
-          if (typeof window.ym === 'function') {
-            window.ym(Number(metrikaId), 'reachGoal', 'video_out', { video: a.getAttribute('data-id') || '' });
-          }
-        } catch (e) { /* аналитика не должна ломать переход */ }
-      });
+        if (!a) return;
+        var vid = a.getAttribute('data-id') || '';
+        if (!vid) return;
+        if (!clicked[vid]) {
+          clicked[vid] = 1;
+          persistClicked();
+        }
+        if (metrikaId) {
+          try {
+            if (typeof window.ym === 'function') {
+              window.ym(Number(metrikaId), 'reachGoal', 'video_out', { video: vid });
+            }
+          } catch (e) { /* аналитика не должна ломать переход */ }
+        }
+        // после того как браузер откроет ссылку в новой вкладке — перестроить ленту
+        setTimeout(render, 0);
+      }
+      grid.addEventListener('click', onCardClick);
+      grid.addEventListener('auxclick', function (ev) { if (ev.button === 1) onCardClick(ev); });
 
       setLang(defaultLang);
     }).catch(fail);
