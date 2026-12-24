@@ -1,169 +1,753 @@
 {
-  "generatedAt": "2026-12-24T16:19:36.878Z",
-  "demo": true,
+  "generatedAt": "2026-12-24T16:56:58.986Z",
+  "demo": false,
+  "source": "rss",
+  "channels": 49,
+  "issues": [
+    "Arzamas: HTTP 404",
+    "Vert Dider: HTTP 404",
+    "Lesics: HTTP 404",
+    "The Engineering Mindset: HTTP 404",
+    "HTML Academy: HTTP 404",
+    "Настоящее Время. Док: HTTP 404",
+    "GetAClass — Физика: RSS пуст",
+    "Редакция: RSS пуст"
+  ],
   "items": [
     {
-      "id": "demo_ru_07",
-      "title": "Демо: биология клетки — основы",
-      "channel": "Демо-канал · Обучение",
-      "channelId": "",
+      "id": "43UYf4-0gZI",
+      "title": "Прививка от опоясывающего лишая снижает риск деменции?",
+      "channel": "ПостНаука",
+      "channelId": "UCSPd93is2UQsd_jZ6yHBfqQ",
       "lang": "ru",
       "topic": "edu",
       "cats": [
-        "biology"
-      ],
-      "duration": 1380,
-      "published": "2026-12-20T16:19:36.878Z",
-      "views": 58000,
-      "likes": 3600,
-      "thumb": "",
-      "url": "#",
-      "desc": "",
-      "demo": true,
-      "score": 93
-    },
-    {
-      "id": "demo_ru_08",
-      "title": "Демо: инженерное дело — расчёт балок и ферм",
-      "channel": "Демо-канал · Обучение",
-      "channelId": "",
-      "lang": "ru",
-      "topic": "edu",
-      "cats": [
-        "engineering"
-      ],
-      "duration": 2460,
-      "published": "2026-12-21T16:19:36.878Z",
-      "views": 67000,
-      "likes": 3800,
-      "thumb": "",
-      "url": "#",
-      "desc": "",
-      "demo": true,
-      "score": 92
-    },
-    {
-      "id": "demo_ru_05",
-      "title": "Демо: курс по высшей математике — пределы и производные",
-      "channel": "Демо-канал · Обучение",
-      "channelId": "",
-      "lang": "ru",
-      "topic": "edu",
-      "cats": [
-        "math",
+        "science",
         "courses"
       ],
-      "duration": 2700,
-      "published": "2026-12-21T16:19:36.878Z",
-      "views": 142000,
-      "likes": 7800,
-      "thumb": "",
-      "url": "#",
-      "desc": "",
-      "demo": true,
-      "score": 92
+      "duration": null,
+      "published": "2026-12-16T13:00:20+00:00",
+      "views": 1542,
+      "likes": 72,
+      "thumb": "https://i.ytimg.com/vi/43UYf4-0gZI/mqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=43UYf4-0gZI",
+      "desc": "Как устроены вирусы — разбираем с Леонидом Марголисом в подкасте «Мыслить как ученый»!",
+      "score": 78
     },
     {
-      "id": "demo_ru_01",
-      "title": "Демо: лекция по физике — от Ньютона к квантовой механике",
-      "channel": "Демо-канал · Обучение",
-      "channelId": "",
+      "id": "u7P8qlM-UYE",
+      "title": "О чем ученые принципиально не спрашивают?",
+      "channel": "ПостНаука",
+      "channelId": "UCSPd93is2UQsd_jZ6yHBfqQ",
       "lang": "ru",
       "topic": "edu",
       "cats": [
-        "physics"
+        "science",
+        "courses"
       ],
-      "duration": 3120,
-      "published": "2026-12-22T16:19:36.878Z",
-      "views": 184000,
-      "likes": 9100,
-      "thumb": "",
-      "url": "#",
-      "desc": "",
-      "demo": true,
-      "score": 91
+      "duration": null,
+      "published": "2026-12-21T08:00:01+00:00",
+      "views": 4764,
+      "likes": 141,
+      "thumb": "https://i.ytimg.com/vi/u7P8qlM-UYE/mqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=u7P8qlM-UYE",
+      "desc": "Чем философское мышление отличается от научного? Разбираем с философом Дианой Гаспарян в подкасте «Мыслить как ученый»!",
+      "score": 75
     },
     {
-      "id": "demo_ru_02",
-      "title": "Демо: как устроен современный веб-стек",
-      "channel": "Демо-канал · Технологии",
-      "channelId": "",
+      "id": "hDfg-dIFEcs",
+      "title": "Жизнь могла возникнуть до появления ДНК",
+      "channel": "ПостНаука",
+      "channelId": "UCSPd93is2UQsd_jZ6yHBfqQ",
+      "lang": "ru",
+      "topic": "edu",
+      "cats": [
+        "science",
+        "courses"
+      ],
+      "duration": null,
+      "published": "2026-12-18T08:00:32+00:00",
+      "views": 5766,
+      "likes": 161,
+      "thumb": "https://i.ytimg.com/vi/hDfg-dIFEcs/mqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=hDfg-dIFEcs",
+      "desc": "В какой момент неживое становится живым? Разбираем с Арменом Мулкиджаняном в подкасте «Мыслить как ученый»!",
+      "score": 72
+    },
+    {
+      "id": "6_xyLaaqrII",
+      "title": "Нейросети понимают, что их тестируют",
+      "channel": "ПостНаука",
+      "channelId": "UCSPd93is2UQsd_jZ6yHBfqQ",
+      "lang": "ru",
+      "topic": "edu",
+      "cats": [
+        "science",
+        "courses"
+      ],
+      "duration": null,
+      "published": "2026-12-20T08:00:22+00:00",
+      "views": 3767,
+      "likes": 90,
+      "thumb": "https://i.ytimg.com/vi/6_xyLaaqrII/mqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=6_xyLaaqrII",
+      "desc": "Почему нейросети могут поощрять антисоциальное поведение? Разбираем с Иваном Ямщиковым в подкасте «Мыслить как ученый»!",
+      "score": 71
+    },
+    {
+      "id": "3vOnsr3StYs",
+      "title": "Загадка шести кварков",
+      "channel": "ПостНаука",
+      "channelId": "UCSPd93is2UQsd_jZ6yHBfqQ",
+      "lang": "ru",
+      "topic": "edu",
+      "cats": [
+        "science",
+        "courses"
+      ],
+      "duration": null,
+      "published": "2026-12-14T08:00:19+00:00",
+      "views": 47121,
+      "likes": 1117,
+      "thumb": "https://i.ytimg.com/vi/3vOnsr3StYs/mqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=3vOnsr3StYs",
+      "desc": "Как Вселенная стала лабораторией для физиков? Обсуждаем с Дмитрием Казаковым в подкасте «Мыслить как ученый»!",
+      "score": 70
+    },
+    {
+      "id": "bTCeQk3i54Y",
+      "title": "Человек перестает быть венцом творения?",
+      "channel": "ПостНаука",
+      "channelId": "UCSPd93is2UQsd_jZ6yHBfqQ",
+      "lang": "ru",
+      "topic": "edu",
+      "cats": [
+        "science",
+        "courses"
+      ],
+      "duration": null,
+      "published": "2026-12-23T07:00:23+00:00",
+      "views": 1802,
+      "likes": 31,
+      "thumb": "https://i.ytimg.com/vi/bTCeQk3i54Y/mqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=bTCeQk3i54Y",
+      "desc": "Что будет с человеком после появления сверхинтеллекта? Обсуждаем с физиком-экспериментатором Александром Львовским!",
+      "score": 68
+    },
+    {
+      "id": "WbRaPGlxJfY",
+      "title": "Оптические нейросети, квантовое зрение и будущее ИИ — Александр Львовский | Мыслить как ученый #73",
+      "channel": "ПостНаука",
+      "channelId": "UCSPd93is2UQsd_jZ6yHBfqQ",
+      "lang": "ru",
+      "topic": "edu",
+      "cats": [
+        "science",
+        "courses"
+      ],
+      "duration": null,
+      "published": "2026-12-22T13:05:02+00:00",
+      "views": 12168,
+      "likes": 153,
+      "thumb": "https://i.ytimg.com/vi/WbRaPGlxJfY/mqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=WbRaPGlxJfY",
+      "desc": "Почему цифровые вычисления приближаются к энергетическому пределу и как свет может помочь его преодолеть? Обсуждаем с Александром Львовским — физиком-экспериментатором, специалистом по квантовой оптике, профессором Оксфордского университет…",
+      "score": 68
+    },
+    {
+      "id": "3Jj0IGX4_Og",
+      "title": "Кремний мог бы стать основой жизни?",
+      "channel": "ПостНаука",
+      "channelId": "UCSPd93is2UQsd_jZ6yHBfqQ",
+      "lang": "ru",
+      "topic": "edu",
+      "cats": [
+        "science",
+        "courses"
+      ],
+      "duration": null,
+      "published": "2026-12-13T08:00:09+00:00",
+      "views": 3056,
+      "likes": 82,
+      "thumb": "https://i.ytimg.com/vi/3Jj0IGX4_Og/mqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=3Jj0IGX4_Og",
+      "desc": "Обсуждаем поиски внеземной жизни с астрономом Дмитрием Вибе в выпуске подкаста «Мыслить как ученый»!",
+      "score": 67
+    },
+    {
+      "id": "AwF9wcIPdp8",
+      "title": "Вирусы человека, скрытые инфекции и лечение ВИЧ — Леонид Марголис | Мыслить как ученый #72",
+      "channel": "ПостНаука",
+      "channelId": "UCSPd93is2UQsd_jZ6yHBfqQ",
+      "lang": "ru",
+      "topic": "edu",
+      "cats": [
+        "science",
+        "courses"
+      ],
+      "duration": null,
+      "published": "2026-12-15T13:00:48+00:00",
+      "views": 30337,
+      "likes": 307,
+      "thumb": "https://i.ytimg.com/vi/AwF9wcIPdp8/mqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=AwF9wcIPdp8",
+      "desc": "Как устроены вирусы и почему одни из них вызывают тяжелые заболевания, а присутствия других мы даже не замечаем? Обсуждаем с доктором биологических наук, профессором Леонидом Марголисом. Говорим об эволюционных стратегиях вирусов: почему и…",
+      "score": 63
+    },
+    {
+      "id": "-Ism4LJqF1w",
+      "title": "Мы не сможем вылечить все генетические заболевания?",
+      "channel": "ПостНаука",
+      "channelId": "UCSPd93is2UQsd_jZ6yHBfqQ",
+      "lang": "ru",
+      "topic": "edu",
+      "cats": [
+        "science",
+        "courses"
+      ],
+      "duration": null,
+      "published": "2026-12-09T14:00:22+00:00",
+      "views": 1681,
+      "likes": 44,
+      "thumb": "https://i.ytimg.com/vi/-Ism4LJqF1w/mqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=-Ism4LJqF1w",
+      "desc": "Какие генетические заболевания уже научились лечить? Разбираем с нейробиологом Димой Кузьминым в подкасте «Мыслить как ученый»!",
+      "score": 63
+    },
+    {
+      "id": "FnGPof9PCwA",
+      "title": "Управление живой клеткой, оптогенетика и генная терапия — Дима Кузьмин | Мыслить как ученый #71",
+      "channel": "ПостНаука",
+      "channelId": "UCSPd93is2UQsd_jZ6yHBfqQ",
+      "lang": "ru",
+      "topic": "edu",
+      "cats": [
+        "science",
+        "courses"
+      ],
+      "duration": null,
+      "published": "2026-12-08T13:00:16+00:00",
+      "views": 48576,
+      "likes": 144,
+      "thumb": "https://i.ytimg.com/vi/FnGPof9PCwA/mqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=FnGPof9PCwA",
+      "desc": "Как ученые научились управлять живыми клетками и какие возможности это открывает для медицины? Обсуждаем с Димой Кузьминым — нейробиологом, адъюнкт-профессором медицины Йельского университета, основателем и управляющим партнером венчурного…",
+      "score": 56
+    },
+    {
+      "id": "lRkIbVWcpg4",
+      "title": "Java Concurrency для начинающих: как работают потоки",
+      "channel": "Loftblog",
+      "channelId": "UCIIt69f5D44s2cdb9vXQNzA",
       "lang": "ru",
       "topic": "tech",
       "cats": [
         "programming"
       ],
-      "duration": 1980,
-      "published": "2026-12-19T16:19:36.878Z",
-      "views": 96000,
-      "likes": 5400,
-      "thumb": "",
-      "url": "#",
-      "desc": "",
-      "demo": true,
-      "score": 91
+      "duration": null,
+      "published": "2024-01-26T10:44:59+00:00",
+      "views": 14474,
+      "likes": 2405,
+      "thumb": "https://i.ytimg.com/vi/lRkIbVWcpg4/mqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=lRkIbVWcpg4",
+      "desc": "Видеоурок Java Concurrency – это руководство для начинающих, желающих освоить работу с потоками в Java. Основная цель видео – облегчить изучение темы многопоточности и дать понимание, как она используется на практике. Автор видео: Яонис Па…",
+      "score": 44
     },
     {
-      "id": "demo_ru_06",
-      "title": "Демо: история инженерного дела",
-      "channel": "Демо-канал · Обучение",
-      "channelId": "",
-      "lang": "ru",
-      "topic": "edu",
-      "cats": [
-        "history"
-      ],
-      "duration": 1800,
-      "published": "2026-12-17T16:19:36.878Z",
-      "views": 77000,
-      "likes": 4200,
-      "thumb": "",
-      "url": "#",
-      "desc": "",
-      "demo": true,
-      "score": 88
-    },
-    {
-      "id": "demo_ru_04",
-      "title": "Демо: BIM в промышленном строительстве",
-      "channel": "Демо-канал · Технологии",
-      "channelId": "",
+      "id": "VJE-I7CT820",
+      "title": "Идемпотентный запрос // Backend Go",
+      "channel": "Loftblog",
+      "channelId": "UCIIt69f5D44s2cdb9vXQNzA",
       "lang": "ru",
       "topic": "tech",
       "cats": [
-        "bim"
+        "programming"
       ],
-      "duration": 2280,
-      "published": "2026-12-12T16:19:36.878Z",
-      "views": 31000,
-      "likes": 2100,
-      "thumb": "",
-      "url": "#",
-      "desc": "",
-      "demo": true,
-      "score": 87
+      "duration": null,
+      "published": "2024-01-24T10:22:14+00:00",
+      "views": 11453,
+      "likes": 569,
+      "thumb": "https://i.ytimg.com/vi/VJE-I7CT820/mqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=VJE-I7CT820",
+      "desc": "Идемпотентный запрос: – В чем проблема? – Пример архитектуры: создание рекламного события. – Реализация примера на Go. Автор видео: Кирилл Парасотченко, backend-разработчик Ссылки из видео: – https://github.com/kirooha/adtech-simple-idempo…",
+      "score": 38
     },
     {
-      "id": "demo_ru_03",
-      "title": "Демо: документальный фильм об инженерии мостов",
-      "channel": "Демо-канал · Док",
-      "channelId": "",
+      "id": "5DJhp3jDgX8",
+      "title": "Алгоритмы области \"Динамическое программирование\"",
+      "channel": "Loftblog",
+      "channelId": "UCIIt69f5D44s2cdb9vXQNzA",
       "lang": "ru",
-      "topic": "doc",
+      "topic": "tech",
       "cats": [
-        "doc-science"
+        "programming"
       ],
-      "duration": 2940,
-      "published": "2026-12-16T16:19:36.878Z",
-      "views": 420000,
-      "likes": 12300,
-      "thumb": "",
-      "url": "#",
+      "duration": null,
+      "published": "2024-03-25T10:47:18+00:00",
+      "views": 2561,
+      "likes": 93,
+      "thumb": "https://i.ytimg.com/vi/5DJhp3jDgX8/mqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=5DJhp3jDgX8",
+      "desc": "В этом выпуске мы узнаем об одном из самых мощных и интересных методов в алгоритмической оптимизации - динамическое программирование. 🔑 Вас ожидает: • Рассказ о том, что такое динамическое программирование и зачем оно нужно в современной…",
+      "score": 30
+    },
+    {
+      "id": "oPTEcf-dXbQ",
+      "title": "Сложность алгоритмов на примере Python",
+      "channel": "Loftblog",
+      "channelId": "UCIIt69f5D44s2cdb9vXQNzA",
+      "lang": "ru",
+      "topic": "tech",
+      "cats": [
+        "programming"
+      ],
+      "duration": null,
+      "published": "2024-02-21T13:26:58+00:00",
+      "views": 2032,
+      "likes": 71,
+      "thumb": "https://i.ytimg.com/vi/oPTEcf-dXbQ/mqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=oPTEcf-dXbQ",
+      "desc": "В этом видео мы разбираем сложность алгоритмов на практических примерах в Python — ключевой навык для новичков в кодинге. 🔑 Вас ждёт: • Понятное объяснение сложности алгоритмов • Практические примеры кода на Python • Советы для ускорения…",
+      "score": 28
+    },
+    {
+      "id": "d-vHzPAnIlQ",
+      "title": "Урок #13. Адаптивный сайдбар // Анимации в Figma",
+      "channel": "Loftblog",
+      "channelId": "UCIIt69f5D44s2cdb9vXQNzA",
+      "lang": "ru",
+      "topic": "tech",
+      "cats": [
+        "programming"
+      ],
+      "duration": null,
+      "published": "2024-01-30T11:46:37+00:00",
+      "views": 1877,
+      "likes": 64,
+      "thumb": "https://i.ytimg.com/vi/d-vHzPAnIlQ/mqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=d-vHzPAnIlQ",
+      "desc": "Данную анимацию можно использовать для презентации идеи или для презентации функциональности проекта. Информация в видео: – Работа с иконками; – Анимация поиска; – Анимация текста. Профессия \"UX/UI-дизайнер\": https://loftschool.com/profess…",
+      "score": 28
+    },
+    {
+      "id": "6GRu4jifeT8",
+      "title": "Рекомендую книгу Lean UX, видавництво ArtHuss",
+      "channel": "ITVDN",
+      "channelId": "UCzxRv9BtqrM946JmaMLtv_w",
+      "lang": "ru",
+      "topic": "tech",
+      "cats": [
+        "programming"
+      ],
+      "duration": null,
+      "published": "2026-04-21T09:37:47+00:00",
+      "views": 1457,
+      "likes": 26,
+      "thumb": "https://i.ytimg.com/vi/6GRu4jifeT8/mqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=6GRu4jifeT8",
+      "desc": "Програмування - це не лише про написання коду. У мене в руках книга Lean UX, яка на перший погляд здається більше для дизайнерів - про створення продуктів у Agile-командах. Але насправді її варто прочитати кожному: від керівника до інтерна…",
+      "score": 21
+    },
+    {
+      "id": "SaOanz-SpF4",
+      "title": "Менеджмент проектов в IT — карьера с нуля до топовых позиций",
+      "channel": "Loftblog",
+      "channelId": "UCIIt69f5D44s2cdb9vXQNzA",
+      "lang": "ru",
+      "topic": "tech",
+      "cats": [
+        "programming"
+      ],
+      "duration": null,
+      "published": "2024-07-10T07:47:28+00:00",
+      "views": 16774,
+      "likes": 196,
+      "thumb": "https://i.ytimg.com/vi/SaOanz-SpF4/mqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=SaOanz-SpF4",
+      "desc": "🚀 В новом видео рассказываем о том, как построить успешную карьеру в сфере управления проектами 🔑 Что вас ждет в этом видео: • Введение в роль и важность руководителя проектов (00:00-00:52) • Описание задач и обязанностей project manager…",
+      "score": 20
+    },
+    {
+      "id": "Ueawndm7dEY",
+      "title": "Автотест для Android на Kaspresso",
+      "channel": "Loftblog",
+      "channelId": "UCIIt69f5D44s2cdb9vXQNzA",
+      "lang": "ru",
+      "topic": "tech",
+      "cats": [
+        "programming"
+      ],
+      "duration": null,
+      "published": "2024-04-23T10:10:31+00:00",
+      "views": 2441,
+      "likes": 38,
+      "thumb": "https://i.ytimg.com/vi/Ueawndm7dEY/mqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=Ueawndm7dEY",
+      "desc": "🚀 В новом видео рассказываем как начать писать UI тесты и автотесты с помощью фреймворка Kaspresso. 🔑 Что вас ждет в этом видео: • Подробное руководство по написанию автотестов для Android-приложений. • Пример создания теста на примере п…",
+      "score": 19
+    },
+    {
+      "id": "cWARPFHp7ek",
+      "title": "Умножение матриц II ч.1",
+      "channel": "Академия Хана",
+      "channelId": "UCyr_WvFDcP6-ujQjFOlKeCA",
+      "lang": "ru",
+      "topic": "edu",
+      "cats": [
+        "courses"
+      ],
+      "duration": null,
+      "published": "2010-02-22T23:43:02+00:00",
+      "views": 12015,
+      "likes": 71,
+      "thumb": "https://i.ytimg.com/vi/cWARPFHp7ek/mqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=cWARPFHp7ek",
+      "desc": "Продолжение умножения матриц, правила умножения, примеры матриц которые нельзя умножить",
+      "score": 17
+    },
+    {
+      "id": "t-9_x7Gwmak",
+      "title": "Умножение матриц  ч1",
+      "channel": "Академия Хана",
+      "channelId": "UCyr_WvFDcP6-ujQjFOlKeCA",
+      "lang": "ru",
+      "topic": "edu",
+      "cats": [
+        "courses"
+      ],
+      "duration": null,
+      "published": "2010-02-13T13:12:17+00:00",
+      "views": 19878,
+      "likes": 106,
+      "thumb": "https://i.ytimg.com/vi/t-9_x7Gwmak/mqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=t-9_x7Gwmak",
+      "desc": "В видео рассмотрены примеры перемножения матриц 2х2. Так же рассматриваются особенности перемножения матриц и основные правила перемножения. Основной особенностью перемножения матриц является то, что в отличие от сложения матриц, где от пе…",
+      "score": 17
+    },
+    {
+      "id": "VoVs7sHLf6c",
+      "title": "Умножение матриц  ч2",
+      "channel": "Академия Хана",
+      "channelId": "UCyr_WvFDcP6-ujQjFOlKeCA",
+      "lang": "ru",
+      "topic": "edu",
+      "cats": [
+        "courses"
+      ],
+      "duration": null,
+      "published": "2010-02-13T13:12:07+00:00",
+      "views": 12762,
+      "likes": 93,
+      "thumb": "https://i.ytimg.com/vi/VoVs7sHLf6c/mqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=VoVs7sHLf6c",
+      "desc": "В видео рассмотрены примеры перемножения матриц 2х2. Так же рассматриваются особенности перемножения матриц и основные правила перемножения. Основной особенностью перемножения матриц является то, что в отличие от сложения матриц, где от пе…",
+      "score": 17
+    },
+    {
+      "id": "32iF1waTYig",
+      "title": "Как построить и внедрить NLP модель",
+      "channel": "Loftblog",
+      "channelId": "UCIIt69f5D44s2cdb9vXQNzA",
+      "lang": "ru",
+      "topic": "tech",
+      "cats": [
+        "programming"
+      ],
+      "duration": null,
+      "published": "2024-04-01T15:29:59+00:00",
+      "views": 3631,
+      "likes": 36,
+      "thumb": "https://i.ytimg.com/vi/32iF1waTYig/mqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=32iF1waTYig",
+      "desc": "В новым выпуске мы раскрываем секреты создания NLP-моделей. Это видео будет полезно для дата-саентистов, стремящихся улучшить свои навыки в построении и внедрении моделей NLP, а также для всех, кто увлечен этой темой. 🔑 Вас ждёт: • Разбор…",
+      "score": 17
+    },
+    {
+      "id": "Uay71yVGBlc",
+      "title": "Реализовать и внедрить собственную библиотеку в Python",
+      "channel": "Loftblog",
+      "channelId": "UCIIt69f5D44s2cdb9vXQNzA",
+      "lang": "ru",
+      "topic": "tech",
+      "cats": [
+        "programming"
+      ],
+      "duration": null,
+      "published": "2024-03-05T17:43:01+00:00",
+      "views": 12056,
+      "likes": 92,
+      "thumb": "https://i.ytimg.com/vi/Uay71yVGBlc/mqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=Uay71yVGBlc",
+      "desc": "В новом видео мы покажем, как создать свою уникальную библиотеку для работы с PostgreSQL в Python, используя asyncpg и интеграцию с FastAPI. Это практическое руководство откроет двери к эффективной и асинхронной работе с базами данных в пр…",
+      "score": 17
+    },
+    {
+      "id": "Q6Isr1enFnc",
+      "title": "Линейные уравнения 1",
+      "channel": "Академия Хана",
+      "channelId": "UCyr_WvFDcP6-ujQjFOlKeCA",
+      "lang": "ru",
+      "topic": "edu",
+      "cats": [
+        "courses"
+      ],
+      "duration": null,
+      "published": "2010-03-22T23:13:50+00:00",
+      "views": 13965,
+      "likes": 56,
+      "thumb": "https://i.ytimg.com/vi/Q6Isr1enFnc/mqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=Q6Isr1enFnc",
+      "desc": "Решение простых линейных уравнений вида AX=B",
+      "score": 16
+    },
+    {
+      "id": "gMpmYc8ACI4",
+      "title": "Умножение матриц II ч.2",
+      "channel": "Академия Хана",
+      "channelId": "UCyr_WvFDcP6-ujQjFOlKeCA",
+      "lang": "ru",
+      "topic": "edu",
+      "cats": [
+        "courses"
+      ],
+      "duration": null,
+      "published": "2010-02-22T23:46:30+00:00",
+      "views": 9624,
+      "likes": 59,
+      "thumb": "https://i.ytimg.com/vi/gMpmYc8ACI4/mqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=gMpmYc8ACI4",
+      "desc": "Продолжение умножения матриц, правила умножения, примеры матриц которые нельзя умножить",
+      "score": 16
+    },
+    {
+      "id": "lBSVeBSD1ck",
+      "title": "Python стартовий безкоштовно",
+      "channel": "ITVDN",
+      "channelId": "UCzxRv9BtqrM946JmaMLtv_w",
+      "lang": "ru",
+      "topic": "tech",
+      "cats": [
+        "programming"
+      ],
+      "duration": null,
+      "published": "2026-04-22T15:46:45+00:00",
+      "views": 1141,
+      "likes": 10,
+      "thumb": "https://i.ytimg.com/vi/lBSVeBSD1ck/mqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=lBSVeBSD1ck",
+      "desc": "Деталі за посиланням 👉 https://itvdn.com/ua/shares/learn-python-starter-for-free",
+      "score": 16
+    },
+    {
+      "id": "oOV5uk-ajPE",
+      "title": "Готовим Nextjs к offline",
+      "channel": "Loftblog",
+      "channelId": "UCIIt69f5D44s2cdb9vXQNzA",
+      "lang": "ru",
+      "topic": "tech",
+      "cats": [
+        "programming"
+      ],
+      "duration": null,
+      "published": "2024-02-27T11:56:22+00:00",
+      "views": 10923,
+      "likes": 46,
+      "thumb": "https://i.ytimg.com/vi/oOV5uk-ajPE/mqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=oOV5uk-ajPE",
+      "desc": "В новом видео нашего блога мы рассмотрим веб-разработку с Next.js и научимся готовить приложения к работе в offline-режиме. Это необходимый навык для создания надёжных и доступных в любых условиях веб-приложений. 🔑 Что вас ждет: • Погруже…",
+      "score": 16
+    },
+    {
+      "id": "eKE91Yudgd8",
+      "title": "Линейные уравнения 2",
+      "channel": "Академия Хана",
+      "channelId": "UCyr_WvFDcP6-ujQjFOlKeCA",
+      "lang": "ru",
+      "topic": "edu",
+      "cats": [
+        "courses"
+      ],
+      "duration": null,
+      "published": "2010-03-23T22:20:31+00:00",
+      "views": 12117,
+      "likes": 32,
+      "thumb": "https://i.ytimg.com/vi/eKE91Yudgd8/mqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=eKE91Yudgd8",
+      "desc": "Решение линейных уравнений вида AX+B=C Приведение его к стандартному виду AX=B",
+      "score": 15
+    },
+    {
+      "id": "4BeAM-ENaR4",
+      "title": "Хто такий рекрутер і чим він займається",
+      "channel": "ITVDN",
+      "channelId": "UCzxRv9BtqrM946JmaMLtv_w",
+      "lang": "ru",
+      "topic": "tech",
+      "cats": [
+        "programming"
+      ],
+      "duration": null,
+      "published": "2026-05-26T10:21:16+00:00",
+      "views": 1005,
+      "likes": 6,
+      "thumb": "https://i.ytimg.com/vi/4BeAM-ENaR4/mqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=4BeAM-ENaR4",
       "desc": "",
-      "demo": true,
-      "score": 78
+      "score": 15
+    },
+    {
+      "id": "-kPomfuuWUc",
+      "title": "Как внедрять платную подписку в социальных сетях",
+      "channel": "Loftblog",
+      "channelId": "UCIIt69f5D44s2cdb9vXQNzA",
+      "lang": "ru",
+      "topic": "tech",
+      "cats": [
+        "programming"
+      ],
+      "duration": null,
+      "published": "2024-09-11T07:29:41+00:00",
+      "views": 8842,
+      "likes": 30,
+      "thumb": "https://i.ytimg.com/vi/-kPomfuuWUc/mqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=-kPomfuuWUc",
+      "desc": "В этом видео эксперт Юрий Федорчук подробно объяснит, как настроить платную подписку в вашей соцсети. Вы получите пошаговый алгоритм внедрения и узнаете, какие фичи помогут привлечь больше пользователей и увеличить количество платных подпи…",
+      "score": 15
+    },
+    {
+      "id": "XAk3DhlpXXg",
+      "title": "введение в балансовый отчет",
+      "channel": "Академия Хана",
+      "channelId": "UCyr_WvFDcP6-ujQjFOlKeCA",
+      "lang": "ru",
+      "topic": "edu",
+      "cats": [
+        "courses"
+      ],
+      "duration": null,
+      "published": "2010-01-31T23:58:09+00:00",
+      "views": 4926,
+      "likes": 20,
+      "thumb": "https://i.ytimg.com/vi/XAk3DhlpXXg/mqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=XAk3DhlpXXg",
+      "desc": "введения в балансовую отчетность, активы, пасивы, капитал, описания построения балансового отчета, примеры балансового отчета",
+      "score": 14
+    },
+    {
+      "id": "XIqrW7QfmuI",
+      "title": "Рекрутинг з нуля. Як зайти в професію у 2026 році. Вебінар 14 квітня",
+      "channel": "ITVDN",
+      "channelId": "UCzxRv9BtqrM946JmaMLtv_w",
+      "lang": "ru",
+      "topic": "tech",
+      "cats": [
+        "programming"
+      ],
+      "duration": null,
+      "published": "2026-04-10T11:29:03+00:00",
+      "views": 1048,
+      "likes": 6,
+      "thumb": "https://i.ytimg.com/vi/XIqrW7QfmuI/mqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=XIqrW7QfmuI",
+      "desc": "Деталі за посиланням 👉 https://itvdn.com/ua/webinars/description/it-recruiting-2026-beginner-guide",
+      "score": 14
+    },
+    {
+      "id": "O_m68VYpU8Y",
+      "title": "Java Стартовий безкоштовно",
+      "channel": "ITVDN",
+      "channelId": "UCzxRv9BtqrM946JmaMLtv_w",
+      "lang": "ru",
+      "topic": "tech",
+      "cats": [
+        "programming"
+      ],
+      "duration": null,
+      "published": "2026-03-12T16:34:25+00:00",
+      "views": 1598,
+      "likes": 10,
+      "thumb": "https://i.ytimg.com/vi/O_m68VYpU8Y/mqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=O_m68VYpU8Y",
+      "desc": "Деталі за посиланням👇 https://itvdn.com/ua/shares/learn-java-starter-free",
+      "score": 14
+    },
+    {
+      "id": "96PKxfahDWU",
+      "title": "Как обеспечить прозрачность \"черного ящика\"?",
+      "channel": "Loftblog",
+      "channelId": "UCIIt69f5D44s2cdb9vXQNzA",
+      "lang": "ru",
+      "topic": "tech",
+      "cats": [
+        "programming"
+      ],
+      "duration": null,
+      "published": "2024-03-15T04:53:50+00:00",
+      "views": 3615,
+      "likes": 17,
+      "thumb": "https://i.ytimg.com/vi/96PKxfahDWU/mqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=96PKxfahDWU",
+      "desc": "В новом видео мы погружаемся в мир обработки естественного языка (NLP). Материал будет полезен дата-сайентистам и всем, кто заинтересован в интеграции NLP-моделей в свои проекты. 🔑 Вас ожидает: • Основы обработки естественного языка: от т…",
+      "score": 14
+    },
+    {
+      "id": "JkxRqS5mMQE",
+      "title": "Деньги для стартапа ч1",
+      "channel": "Академия Хана",
+      "channelId": "UCyr_WvFDcP6-ujQjFOlKeCA",
+      "lang": "ru",
+      "topic": "edu",
+      "cats": [
+        "courses"
+      ],
+      "duration": null,
+      "published": "2010-02-11T00:13:27+00:00",
+      "views": 2680,
+      "likes": 11,
+      "thumb": "https://i.ytimg.com/vi/JkxRqS5mMQE/mqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=JkxRqS5mMQE",
+      "desc": "",
+      "score": 13
+    },
+    {
+      "id": "IjT_gbgnBxc",
+      "title": "Деньги для стартапа ч2",
+      "channel": "Академия Хана",
+      "channelId": "UCyr_WvFDcP6-ujQjFOlKeCA",
+      "lang": "ru",
+      "topic": "edu",
+      "cats": [
+        "courses"
+      ],
+      "duration": null,
+      "published": "2010-02-11T00:15:51+00:00",
+      "views": 1527,
+      "likes": 5,
+      "thumb": "https://i.ytimg.com/vi/IjT_gbgnBxc/mqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=IjT_gbgnBxc",
+      "desc": "",
+      "score": 12
+    },
+    {
+      "id": "RA0WqhVmzvA",
+      "title": "Парадокс цены на недвижимость II",
+      "channel": "Академия Хана",
+      "channelId": "UCyr_WvFDcP6-ujQjFOlKeCA",
+      "lang": "ru",
+      "topic": "edu",
+      "cats": [
+        "courses"
+      ],
+      "duration": null,
+      "published": "2010-02-06T00:09:50+00:00",
+      "views": 1152,
+      "likes": 4,
+      "thumb": "https://i.ytimg.com/vi/RA0WqhVmzvA/mqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=RA0WqhVmzvA",
+      "desc": "Одна из возможных причин роста цен на недвижимость. На основе классической модели спрос-предложение доказывается почему рост цен на недвижимость был необоснованным",
+      "score": 12
     }
   ],
   "lang": "ru",
-  "count": 8
+  "count": 38
 }
