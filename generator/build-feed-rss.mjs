@@ -3,15 +3,15 @@
  * build-feed-rss.mjs — сборка лент БЕЗ API-ключа (для GitHub Actions / любой машины,
  * где доступен youtube.com).
  *
- * Как работает:
- *   1. @handle канала → channelId (RSS-автообнаружение на странице канала).
- *   2. RSS-лента канала (youtube.com/feeds/videos.xml?channel_id=...) → последние 15 роликов:
- *      название, дата, просмотры, лайки (starRating), описание. Квоты нет.
- *   3. Страница канала /videos → карта {videoId: длительность} по длинным роликам
- *      (вкладка «Видео» не содержит Shorts). Если ролика из RSS нет в этой карте —
- *      это Shorts / эфир / премьера, он отбрасывается. Длительность берётся из бейджа
- *      превью, поэтому не нужны запросы к плееру (которые GitHub-раннеры блокируют).
- *   4. Фильтры и оценка — те же, что в build-feed.mjs (белый список, Shorts, стоп-слова).
+ * Источники по каждому каналу:
+ *   1. Страница канала /videos (вкладка «Видео», без Shorts и эфиров): до 30 последних
+ *      длинных роликов — id, название, длительность (бейдж превью), просмотры и дата
+ *      (относительная подпись «2 дня назад» → пересчёт в ISO).
+ *   2. RSS-лента канала (последние 15 загрузок): точные дата/просмотры/лайки/описание.
+ *      Совпавшие по id ролики обогащаются точными данными из RSS.
+ *   3. Если страница /videos недоступна — запасной вариант: только RSS (без длительностей).
+ *
+ * Фильтры и оценка — те же, что в build-feed.mjs (белый список, Shorts, стоп-слова).
  *
  * Запуск: node generator/build-feed-rss.mjs
  */
@@ -27,8 +27,9 @@ const CHAN_CACHE_PATH = path.join(ROOT, 'config', 'channel-cache.json');
 const OUT_DIR = path.join(ROOT, 'site');
 
 const UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36';
-const HDRS = { 'user-agent': UA, 'accept-language': 'en-US,en;q=0.9', cookie: 'SOCS=CAI; CONSENT=YES+1' };
+const HDRS = { 'user-agent': UA, 'accept-language': 'ru-RU,ru;q=0.9,en;q=0.8', cookie: 'SOCS=CAI; CONSENT=YES+1' };
 const DEFAULT_CAT = { edu: 'science', tech: 'programming', doc: 'doc-science' };
+const MINUTE = 60000, HOUR = 3600000, DAY = 86400000;
 
 const log = (...a) => console.log('[feed-rss]', ...a);
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -60,6 +61,10 @@ function decodeXml(s) {
     });
 }
 
+function jsonUnescape(s) {
+  try { return JSON.parse('"' + s + '"'); } catch { return String(s || ''); }
+}
+
 /** "19:24" → 1164, "1:02:03" → 3723 */
 function parseDurationText(s) {
   const t = String(s || '').trim();
@@ -69,9 +74,60 @@ function parseDurationText(s) {
   return p[0] * 3600 + p[1] * 60 + p[2];
 }
 
+/** «1,2 млн просмотров» / «220 тыс. просмотров» / «12 345 просмотров» / «1.2M views» → число (или null). */
+function parseViewsText(text) {
+  let s = String(text || '').toLowerCase().replace(/\u00a0/g, ' ').replace(/\u202f/g, ' ').trim();
+  if (!s) return null;
+  if (/нет просмотров|no views/.test(s)) return 0;
+  const m = s.match(/(\d[\d\s.,]*)\s*(тыс|млн|млрд|k|m|b|thousand|million|billion)?/);
+  if (!m) return null;
+  const numRaw = m[1].trim();
+  const unit = m[2] || '';
+  const mult = { тыс: 1e3, k: 1e3, thousand: 1e3, млн: 1e6, m: 1e6, million: 1e6, млрд: 1e9, b: 1e9, billion: 1e9 }[unit] || 1;
+  let num;
+  if (mult > 1) {
+    num = parseFloat(numRaw.replace(/\s+/g, '').replace(',', '.'));
+  } else {
+    num = parseFloat(numRaw.replace(/[\s.,]+/g, ''));
+  }
+  return Number.isFinite(num) ? Math.round(num * mult) : null;
+}
+
+/** Относительная подпись («2 дня назад», «позавчера», «Streamed 3 weeks ago») → ISO-дата. */
+function parseRelativeDate(text, now) {
+  let s = String(text || '').toLowerCase().replace(/\u00a0/g, ' ').trim();
+  if (!s) return null;
+  if (/премьер|premiere|premieres|ожидается|scheduled/.test(s)) return null; // премьера/будущее — пропустим
+  if (/только что|just now|moments? ago|сейчас/.test(s)) return new Date(now - MINUTE).toISOString();
+  if (/позавчера/.test(s)) return new Date(now - 2 * DAY).toISOString();
+  if (/вчера|yesterday/.test(s)) return new Date(now - DAY).toISOString();
+  if (/сегодня|today/.test(s)) return new Date(now - 2 * HOUR).toISOString();
+  const m = s.match(/(\d+)\s*(секунд|second|минут|minute|час|hour|дн|день|дня|дней|day|недел|week|месяц|month|год|лет|года|year)/);
+  if (m) {
+    const n = Number(m[1]);
+    const w = m[2];
+    let ms = DAY;
+    if (/секунд|second/.test(w)) ms = 1000;
+    else if (/минут|minute/.test(w)) ms = MINUTE;
+    else if (/час|hour/.test(w)) ms = HOUR;
+    else if (/дн|день|дня|дней|day/.test(w)) ms = DAY;
+    else if (/недел|week/.test(w)) ms = 7 * DAY;
+    else if (/месяц|month/.test(w)) ms = 30 * DAY;
+    else if (/год|лет|года|year/.test(w)) ms = 365 * DAY;
+    return new Date(now - n * ms).toISOString();
+  }
+  if (/неделю назад|a week ago|last week/.test(s)) return new Date(now - 7 * DAY).toISOString();
+  if (/месяц назад|a month ago|last month/.test(s)) return new Date(now - 30 * DAY).toISOString();
+  if (/год назад|a year ago|last year/.test(s)) return new Date(now - 365 * DAY).toISOString();
+  if (/час назад|an? hour ago/.test(s)) return new Date(now - HOUR).toISOString();
+  if (/минуту назад|a minute ago/.test(s)) return new Date(now - MINUTE).toISOString();
+  return null;
+}
+
 /** Оценка 0..100: свежесть + вовлечённость (лайки/просмотры) + охват. */
 function scoreVideo(v, now) {
-  const ageDays = Math.max(0, (Date.parse(v.published) ? (now - Date.parse(v.published)) / 86400000 : 365));
+  const ts = Date.parse(v.published);
+  const ageDays = ts ? Math.max(0, (now - ts) / DAY) : 365;
   const recency = Math.pow(0.5, ageDays / 45);
   const likeRate = v.views > 0 ? v.likes / v.views : 0;
   const engagement = clamp(likeRate / 0.06, 0, 1);
@@ -172,35 +228,71 @@ function parseRss(xml) {
 }
 
 /**
- * Разбор страницы канала /videos → Map(videoId → длительность в секундах | null).
- * Поддерживает новый формат (lockupViewModel + thumbnailBadgeViewModel) и старый (videoRenderer + lengthText).
- * Shorts и эфиры на вкладке /videos отсутствуют → их id в карту не попадут.
+ * Страница канала /videos → массив роликов (в порядке страницы, новые сверху):
+ * { id, title, duration (сек|null), views (число|null), published (ISO|null) }
+ * Поддерживает актуальный формат lockupViewModel и старый videoRenderer.
+ * Shorts и эфиры на вкладке /videos отсутствуют.
  */
-function parseVideosPage(html) {
-  const map = new Map();
+function parseVideosPage(html, now) {
+  const out = [];
+  const seen = new Set();
 
-  // новый формат
+  // актуальный формат
   const lockups = html.split('"lockupViewModel":{').slice(1);
   for (const full of lockups) {
-    const chunk = full.slice(0, 6000);
-    const id = (chunk.match(/"contentId":"([\w-]{11})"/) || [])[1];
-    if (!id || map.has(id)) continue;
-    const m = chunk.match(/"thumbnailBadgeViewModel":\{"text":"((?:\d{1,2}:)?\d{1,2}:\d{2})"/)
-      || chunk.match(/"text":"((?:\d{1,2}:)?\d{1,2}:\d{2})"/);
-    map.set(id, m ? parseDurationText(m[1]) : null);
+    const head = full.slice(0, 2500);
+    const mId = head.match(/i\.ytimg\.com\/vi\/([\w-]{11})\//) || full.match(/"contentId":"([\w-]{11})"/);
+    const id = mId && mId[1];
+    if (!id || seen.has(id)) continue;
+    seen.add(id);
+
+    const durM = head.match(/"thumbnailBadgeViewModel":\{"text":"((?:\d{1,2}:)?\d{1,2}:\d{2})"/)
+      || full.match(/"thumbnailBadgeViewModel":\{"text":"((?:\d{1,2}:)?\d{1,2}:\d{2})"/);
+    const duration = durM ? parseDurationText(durM[1]) : null;
+
+    // метаданные (название, просмотры, дата) — в lockupMetadataViewModel
+    const mi = full.indexOf('"lockupMetadataViewModel"');
+    const meta = mi >= 0 ? full.slice(mi, mi + 4500) : full.slice(0, 8000);
+    const tM = meta.match(/"title":\{"content":"((?:[^"\\]|\\.)*)"/);
+    const title = tM ? jsonUnescape(tM[1]) : '';
+    const texts = [];
+    const reT = /"text":\{"content":"((?:[^"\\]|\\.)*)"/g;
+    let tm;
+    while ((tm = reT.exec(meta)) && texts.length < 12) texts.push(jsonUnescape(tm[1]));
+
+    let views = null, dateText = '';
+    for (const t of texts) {
+      const low = t.toLowerCase();
+      const isDate = /ago|назад|вчера|позавчера|сегодня|today|yesterday|премьер|premiere|трансляц|stream|эфир/.test(low);
+      if (isDate) { if (!dateText) dateText = t; continue; }
+      if (views == null && /\d/.test(t) && /просмотр|view|зрител|watch/.test(low)) views = parseViewsText(t);
+    }
+    const published = parseRelativeDate(dateText, now);
+    out.push({ id, title, duration, views, published, dateText });
   }
 
   // старый формат
   const renderers = html.split('"videoRenderer":{').slice(1);
   for (const full of renderers) {
-    const chunk = full.slice(0, 6000);
+    const chunk = full.slice(0, 8000);
     const id = (chunk.match(/"videoId":"([\w-]{11})"/) || [])[1];
-    if (!id || map.has(id)) continue;
-    const m = chunk.match(/"lengthText":\{[^}]*"simpleText":"((?:\d{1,2}:)?\d{1,2}:\d{2})"/);
-    map.set(id, m ? parseDurationText(m[1]) : null);
+    if (!id || seen.has(id)) continue;
+    seen.add(id);
+    const tM = chunk.match(/"title":\{"runs":\[\{"text":"((?:[^"\\]|\\.)*)"/);
+    const title = tM ? jsonUnescape(tM[1]) : '';
+    const dM = chunk.match(/"lengthText":\{[^}]*"simpleText":"((?:\d{1,2}:)?\d{1,2}:\d{2})"/);
+    const vM = chunk.match(/"viewCountText":\{"simpleText":"([^"]+)"/);
+    const pM = chunk.match(/"publishedTimeText":\{"simpleText":"([^"]+)"/);
+    out.push({
+      id,
+      title,
+      duration: dM ? parseDurationText(dM[1]) : null,
+      views: vM ? parseViewsText(vM[1]) : null,
+      published: pM ? parseRelativeDate(pM[1], now) : null,
+    });
   }
 
-  return map;
+  return out;
 }
 
 /* --------------------------------------------------------------- builder */
@@ -229,77 +321,103 @@ async function buildRssFeed(config) {
   });
   const channels = resolved.filter(Boolean);
 
-  // 2. RSS + страница /videos каждого канала
-  const perChannel = config.perChannel || 12;
+  // 2. /videos + RSS каждого канала
+  const perChannel = config.perChannel || 30;
   const feeds = await pool(channels, 4, async ({ ch, id }) => {
-    let entries = [];
-    let videoMap = new Map();
+    let rss = [];
+    let videos = [];
     let rssOk = false;
-    let videosOk = false;
     try {
       const xml = await fetchText(`https://www.youtube.com/feeds/videos.xml?channel_id=${id}`);
-      entries = parseRss(xml).slice(0, perChannel);
+      rss = parseRss(xml);
       rssOk = true;
-      if (!entries.length) issues.push(`${ch.name || ch.id}: RSS пуст`);
     } catch (e) {
       issues.push(`${ch.name || ch.id}: RSS — ${e.message}`);
     }
     try {
-      const html = await fetchText(`https://www.youtube.com/channel/${id}/videos?hl=en&gl=US`);
-      videoMap = parseVideosPage(html);
-      videosOk = videoMap.size > 0;
-      if (!videosOk) issues.push(`${ch.name || ch.id}: на странице /videos не найдено роликов`);
+      const html = await fetchText(`https://www.youtube.com/channel/${id}/videos?hl=ru&gl=RU`);
+      videos = parseVideosPage(html, now);
+      if (!videos.length) issues.push(`${ch.name || ch.id}: /videos — ролики не распознаны`);
     } catch (e) {
       issues.push(`${ch.name || ch.id}: /videos — ${e.message}`);
     }
-    return { ch, id, entries, videoMap, rssOk, videosOk };
+    return { ch, id, rss, videos, rssOk };
   });
 
-  // 3. кандидаты (стоп-слова и минимум просмотров — сразу)
+  // 3. объединение источников + фильтры
   const items = [];
-  let skippedShorts = 0;
+  let skippedShorts = 0, approxCount = 0;
   for (const f of feeds) {
     const topic = f.ch.topic || 'edu';
     const cats = (Array.isArray(f.ch.cats) && f.ch.cats.length ? f.ch.cats : f.ch.cat ? [f.ch.cat] : [DEFAULT_CAT[topic] || 'science']).filter(Boolean);
     const subs = (Array.isArray(f.ch.subs) ? f.ch.subs : []).filter(Boolean);
     const minDur = config.minDurationSec?.[topic] ?? config.minDurationSec?.default ?? 180;
-    let kept = 0, shorts = 0, shortDur = 0;
+    const rssMap = new Map(f.rss.map((r) => [r.id, r]));
 
-    for (const e of f.entries) {
-      if (!e.title || !e.published) continue;
-      if (e.views < (config.minViews || 0)) continue;
-      if (hasBlocked(e.title)) continue;
-
-      let duration = null;
-      if (f.videosOk) {
-        if (!f.videoMap.has(e.id)) { shorts++; continue; } // Shorts / эфир / премьера — нет на вкладке «Видео»
-        duration = f.videoMap.get(e.id);
-        if (duration != null && duration < minDur) { shortDur++; continue; }
+    const cands = [];
+    if (f.videos.length) {
+      // основной путь: вкладка «Видео» (Shorts/эфиры туда не попадают), RSS уточняет данные
+      for (const v of f.videos) {
+        const r = rssMap.get(v.id);
+        const title = (r && r.title) || v.title;
+        if (!title) continue;
+        const published = (r && r.published) || v.published;
+        if (!published) continue;
+        cands.push({
+          id: v.id,
+          title,
+          published,
+          views: r ? r.views : (v.views != null ? v.views : 0),
+          likes: r ? r.likes : 0,
+          desc: r ? r.desc : '',
+          duration: v.duration,
+          approx: !r,
+        });
       }
+      // добираем свежие RSS-ролики, которых нет на /videos (например, пагинация/лимит страницы):
+      // если ролика нет на вкладке «Видео» и у него нет длительности — это Shorts/эфир, пропускаем
+      const known = new Set(f.videos.map((v) => v.id));
+      for (const r of f.rss) {
+        if (known.has(r.id)) continue;
+        skippedShorts++;
+      }
+    } else if (f.rss.length) {
+      // запасной путь: только RSS, без длительностей
+      for (const r of f.rss) {
+        if (!r.title || !r.published) continue;
+        cands.push({ ...r, duration: null, approx: false });
+      }
+    }
 
+    let kept = 0, shortDur = 0, blocked = 0, lowViews = 0;
+    for (const c of cands.slice(0, perChannel)) {
+      if (hasBlocked(c.title)) { blocked++; continue; }
+      if (c.views > 0 && c.views < (config.minViews || 0)) { lowViews++; continue; }
+      if (c.duration != null && c.duration < minDur) { shortDur++; continue; }
+      if (c.approx) approxCount++;
       const item = {
-        id: e.id,
-        title: e.title,
+        id: c.id,
+        title: c.title,
         channel: f.ch.name || '',
         channelId: f.id,
         lang: f.ch.lang || 'en',
         topic,
         cats,
         subs,
-        duration,
-        published: e.published,
-        views: e.views,
-        likes: e.likes,
-        thumb: thumbUrl(e.id),
-        url: `https://www.youtube.com/watch?v=${e.id}`,
-        desc: shortText(e.desc),
+        duration: c.duration,
+        published: c.published,
+        views: c.views,
+        likes: c.likes,
+        thumb: thumbUrl(c.id),
+        url: `https://www.youtube.com/watch?v=${c.id}`,
+        desc: shortText(c.desc),
       };
       item.score = scoreVideo(item, now);
       items.push(item);
       kept++;
     }
-    skippedShorts += shorts + shortDur;
-    diag.push(`${(f.ch.name || f.ch.id).padEnd(28)} rss=${String(f.entries.length).padStart(2)} videos=${String(f.videoMap.size).padStart(2)} kept=${String(kept).padStart(2)} shorts/x=${shorts + shortDur}${f.videosOk ? '' : ' [videos FAIL]'}`);
+    skippedShorts += shortDur;
+    diag.push(`${(f.ch.name || f.ch.id).padEnd(30)} videos=${String(f.videos.length).padStart(2)} rss=${String(f.rss.length).padStart(2)} kept=${String(kept).padStart(2)} short=${shortDur} blocked=${blocked} lowViews=${lowViews}${f.videos.length ? '' : ' [videos FAIL: RSS only]'}`);
   }
 
   items.sort((a, b) => b.score - a.score);
@@ -307,13 +425,13 @@ async function buildRssFeed(config) {
   await writeFile(CHAN_CACHE_PATH, JSON.stringify(chanCache, null, 2) + '\n', 'utf8');
   log('Диагностика по каналам:');
   for (const d of diag) log('  ' + d);
-  log(`Кандидатов в ленте: ${items.length}, отсеяно Shorts/коротких: ${skippedShorts}`);
+  log(`В ленте: ${items.length}, отсеяно коротких: ${skippedShorts}, дата/просмотры приблизительно (не из RSS): ${approxCount}`);
 
   return { generatedAt: new Date(now).toISOString(), demo: false, source: 'rss', channels: channels.length, issues, items };
 }
 
 async function writeFeeds(feed) {
-  const json = (o) => JSON.stringify(o, null, 2) + '\n';
+  const json = (o) => JSON.stringify(o) + '\n'; // компактно: лента стала больше
   await writeFile(path.join(OUT_DIR, 'feed.json'), json(feed), 'utf8');
   for (const lang of ['ru', 'en']) {
     const items = feed.items.filter((it) => it.lang === lang);
@@ -333,8 +451,7 @@ async function main() {
   }
   await writeFeeds(feed);
 
-  const byLang = {};
-  const byTopic = {};
+  const byLang = {}, byTopic = {};
   let noDur = 0;
   for (const it of feed.items) {
     byLang[it.lang] = (byLang[it.lang] || 0) + 1;

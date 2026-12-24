@@ -135,6 +135,30 @@ add_action('rest_api_init', function () {
 });
 
 /**
+ * Front-end CSS: кнопки .dk-hero-cta на главной — в одну строку (десктоп/планшет),
+ * на узких экранах — прежнее поведение (широкие кнопки в столбик, см. тему).
+ */
+add_action('wp_head', function () {
+	?>
+<style id="prf-videos-account-css">
+.dk-hero-cta .dk-cta{white-space:nowrap}
+@media (min-width:981px){
+  .dk-hero-cta{flex-wrap:nowrap!important;gap:10px!important;width:max-content;max-width:calc(100vw - 60px)}
+  .dk-hero-cta .dk-cta{flex:0 0 auto!important;padding:12px 18px!important;font-size:14px!important}
+}
+@media (min-width:981px) and (max-width:1279px){
+  .dk-hero-cta{gap:8px!important}
+  .dk-hero-cta .dk-cta{padding:11px 12px!important;font-size:12.5px!important}
+}
+@media (min-width:721px) and (max-width:980px){
+  .dk-hero-cta{flex-wrap:nowrap!important;gap:8px!important;width:max-content;max-width:calc(100vw - 40px)}
+  .dk-hero-cta .dk-cta{flex:0 0 auto!important;padding:11px 14px!important;font-size:13px!important}
+}
+</style>
+	<?php
+}, 99);
+
+/**
  * Для залогиненных пользователей печатаем в подвале только boot-данные
  * (nonce + базовый URL REST). Сами настройки и история кликов тянутся из /me,
  * чтобы не попадать в кэш страниц.
