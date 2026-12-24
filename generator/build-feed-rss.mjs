@@ -29,6 +29,8 @@ const OUT_DIR = path.join(ROOT, 'site');
 const UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36';
 const HDRS = { 'user-agent': UA, 'accept-language': 'ru-RU,ru;q=0.9,en;q=0.8', cookie: 'SOCS=CAI; CONSENT=YES+1' };
 const DEFAULT_CAT = { edu: 'science', tech: 'programming', doc: 'doc-science' };
+const POOL_URL = 'https://portfoliorf.ru/wp-json/prf-videos/v1/pool';
+const POOL_MAX = 60; // максимум каналов из пользовательских подписок за одну сборку
 const MINUTE = 60000, HOUR = 3600000, DAY = 86400000;
 
 const log = (...a) => console.log('[feed-rss]', ...a);
@@ -222,9 +224,24 @@ function parseRss(xml) {
       views,
       likes,
       desc: decodeXml(g(/<media:description>([\s\S]*?)<\/media:description>/)),
+      author: decodeXml(g(/<author>[\s\S]*?<name>([\s\S]*?)<\/name>/)),
     });
   }
   return entries;
+}
+
+/** Название канала из HTML вкладки /videos (channelMetadataRenderer.title). */
+function extractChannelTitle(html) {
+  const m = html.match(/"channelMetadataRenderer":\{"title":"((?:[^"\\]|\\.)*)"/)
+    || html.match(/"channelMetadataRenderer":\{[^{}]{0,400}?"title":"((?:[^"\\]|\\.)*)"/);
+  return m ? jsonUnescape(m[1]) : '';
+}
+
+/** Пул каналов из подписок пользователей сайта (импорт subscriptions.csv), публичный REST-эндпоинт WP. */
+async function fetchPoolChannels() {
+  const j = JSON.parse(await fetchText(POOL_URL + '?t=' + Date.now(), { timeoutMs: 15000 }));
+  if (!j || !Array.isArray(j.channels)) return [];
+  return j.channels.filter((id) => typeof id === 'string' && /^UC[\w-]{22}$/.test(id));
 }
 
 /**
@@ -321,27 +338,44 @@ async function buildRssFeed(config) {
   });
   const channels = resolved.filter(Boolean);
 
+  // 1b. пользовательские подписки с сайта (topic 'my'): каналы, которых нет в белом списке
+  let poolIds = [];
+  if (config.usePool !== false) {
+    try {
+      const have = new Set(channels.map((c) => c.id));
+      poolIds = (await fetchPoolChannels()).filter((id) => !have.has(id)).slice(0, POOL_MAX);
+      for (const id of poolIds) {
+        channels.push({ ch: { name: '', id, lang: '', topic: 'my', cats: [], subs: [], pool: true }, id });
+      }
+      log(`Каналов из подписок пользователей (пул): ${poolIds.length}`);
+    } catch (e) {
+      issues.push(`Пул подписок: ${e.message}`);
+    }
+  }
+
   // 2. /videos + RSS каждого канала
   const perChannel = config.perChannel || 30;
   const feeds = await pool(channels, 4, async ({ ch, id }) => {
     let rss = [];
     let videos = [];
     let rssOk = false;
+    let chanTitle = '';
     try {
       const xml = await fetchText(`https://www.youtube.com/feeds/videos.xml?channel_id=${id}`);
       rss = parseRss(xml);
       rssOk = true;
     } catch (e) {
-      issues.push(`${ch.name || ch.id}: RSS — ${e.message}`);
+      issues.push(`${ch.name || id}: RSS — ${e.message}`);
     }
     try {
       const html = await fetchText(`https://www.youtube.com/channel/${id}/videos?hl=ru&gl=RU`);
+      chanTitle = extractChannelTitle(html);
       videos = parseVideosPage(html, now);
-      if (!videos.length) issues.push(`${ch.name || ch.id}: /videos — ролики не распознаны`);
+      if (!videos.length) issues.push(`${ch.name || id}: /videos — ролики не распознаны`);
     } catch (e) {
-      issues.push(`${ch.name || ch.id}: /videos — ${e.message}`);
+      issues.push(`${ch.name || id}: /videos — ${e.message}`);
     }
-    return { ch, id, rss, videos, rssOk };
+    return { ch, id, rss, videos, rssOk, chanTitle };
   });
 
   // 3. объединение источников + фильтры
@@ -349,8 +383,14 @@ async function buildRssFeed(config) {
   let skippedShorts = 0, approxCount = 0;
   for (const f of feeds) {
     const topic = f.ch.topic || 'edu';
-    const cats = (Array.isArray(f.ch.cats) && f.ch.cats.length ? f.ch.cats : f.ch.cat ? [f.ch.cat] : [DEFAULT_CAT[topic] || 'science']).filter(Boolean);
+    const cats = topic === 'my' ? [] : (Array.isArray(f.ch.cats) && f.ch.cats.length ? f.ch.cats : f.ch.cat ? [f.ch.cat] : [DEFAULT_CAT[topic] || 'science']).filter(Boolean);
     const subs = (Array.isArray(f.ch.subs) ? f.ch.subs : []).filter(Boolean);
+    const chanName = f.ch.name || f.chanTitle || (f.rss[0] && f.rss[0].author) || '';
+    let lang = f.ch.lang || '';
+    if (!lang) {
+      const sample = chanName + ' ' + f.rss.slice(0, 3).map((r) => r.title).join(' ') + ' ' + f.videos.slice(0, 3).map((v) => v.title).join(' ');
+      lang = /[А-Яа-яЁё]/.test(sample) ? 'ru' : 'en';
+    }
     const minDur = config.minDurationSec?.[topic] ?? config.minDurationSec?.default ?? 180;
     const rssMap = new Map(f.rss.map((r) => [r.id, r]));
 
@@ -398,9 +438,9 @@ async function buildRssFeed(config) {
       const item = {
         id: c.id,
         title: c.title,
-        channel: f.ch.name || '',
+        channel: chanName,
         channelId: f.id,
-        lang: f.ch.lang || 'en',
+        lang,
         topic,
         cats,
         subs,
@@ -417,7 +457,7 @@ async function buildRssFeed(config) {
       kept++;
     }
     skippedShorts += shortDur;
-    diag.push(`${(f.ch.name || f.ch.id).padEnd(30)} videos=${String(f.videos.length).padStart(2)} rss=${String(f.rss.length).padStart(2)} kept=${String(kept).padStart(2)} short=${shortDur} blocked=${blocked} lowViews=${lowViews}${f.videos.length ? '' : ' [videos FAIL: RSS only]'}`);
+    diag.push(`${(chanName || f.ch.name || f.id).padEnd(30)} videos=${String(f.videos.length).padStart(2)} rss=${String(f.rss.length).padStart(2)} kept=${String(kept).padStart(2)} short=${shortDur} blocked=${blocked} lowViews=${lowViews}${f.videos.length ? '' : ' [videos FAIL: RSS only]'}`);
   }
 
   items.sort((a, b) => b.score - a.score);

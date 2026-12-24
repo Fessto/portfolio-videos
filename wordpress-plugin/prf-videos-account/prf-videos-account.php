@@ -13,6 +13,7 @@ if (!defined('ABSPATH')) {
 
 const PRF_VIDEOS_META_SETTINGS = '_prf_videos_settings';
 const PRF_VIDEOS_META_CLICKED  = '_prf_videos_clicked';
+const PRF_VIDEOS_META_SUBS     = '_prf_videos_subs';
 
 function prf_videos_default_settings() {
 	return array(
@@ -66,15 +67,73 @@ function prf_videos_get_clicked($user_id) {
 	return array_values(array_filter(array_map('strval', $c)));
 }
 
+/** Подписки пользователя: список channelId (UC…), импортированные из Takeout CSV. */
+function prf_videos_get_subs($user_id) {
+	$s = get_user_meta($user_id, PRF_VIDEOS_META_SUBS, true);
+	if (!is_array($s)) {
+		return array();
+	}
+	$out = array();
+	foreach ($s as $id) {
+		$id = strval($id);
+		if (preg_match('/^UC[\w-]{22}$/', $id) && !in_array($id, $out, true)) {
+			$out[] = $id;
+		}
+	}
+	return $out;
+}
+
+/** Достаём channelId (UC…) из CSV Takeout / списка ссылок / текста. */
+function prf_videos_extract_channel_ids($text) {
+	$ids = array();
+	if (!is_string($text) || $text === '') {
+		return $ids;
+	}
+	if (preg_match_all('/UC[\w-]{22}/', $text, $m)) {
+		foreach ($m[0] as $id) {
+			if (!in_array($id, $ids, true)) {
+				$ids[] = $id;
+			}
+			if (count($ids) >= 500) {
+				break;
+			}
+		}
+	}
+	return $ids;
+}
+
+/** Общий пул каналов из подписок всех пользователей (только channelId) — для сборщика ленты. */
+function prf_videos_pool_channels() {
+	$users = get_users(array(
+		'meta_key'   => PRF_VIDEOS_META_SUBS,
+		'meta_compare' => 'EXISTS',
+		'fields'     => 'ID',
+		'number'     => 500,
+	));
+	$pool = array();
+	foreach ($users as $uid) {
+		foreach (prf_videos_get_subs($uid) as $id) {
+			if (!in_array($id, $pool, true)) {
+				$pool[] = $id;
+			}
+			if (count($pool) >= 300) {
+				break 2;
+			}
+		}
+	}
+	return $pool;
+}
+
 add_action('rest_api_init', function () {
 	register_rest_route('prf-videos/v1', '/me', array(
 		'methods'             => 'GET',
 		'callback'            => function () {
 			$uid = get_current_user_id();
 			return rest_ensure_response(array(
-				'loggedIn' => true,
-				'settings' => prf_videos_get_settings($uid),
-				'clicked'  => prf_videos_get_clicked($uid),
+				'loggedIn'      => true,
+				'settings'      => prf_videos_get_settings($uid),
+				'clicked'       => prf_videos_get_clicked($uid),
+				'subscriptions' => prf_videos_get_subs($uid),
 			));
 		},
 		'permission_callback' => function () {
@@ -131,6 +190,44 @@ add_action('rest_api_init', function () {
 		'permission_callback' => function () {
 			return is_user_logged_in();
 		},
+	));
+
+	// Импорт подписок: CSV из Google Takeout (или простой список ссылок/ID) — телом запроса text/csv.
+	register_rest_route('prf-videos/v1', '/subscriptions', array(
+		'methods'             => 'POST',
+		'callback'            => function (WP_REST_Request $req) {
+			$uid = get_current_user_id();
+			$p   = $req->get_json_params();
+			if (is_array($p) && !empty($p['clear'])) {
+				delete_user_meta($uid, PRF_VIDEOS_META_SUBS);
+				return rest_ensure_response(array('ok' => true, 'subscriptions' => array(), 'count' => 0));
+			}
+			$raw = $req->get_body();
+			if (is_array($p) && isset($p['csv']) && is_string($p['csv'])) {
+				$raw = $p['csv'];
+			}
+			if (strlen($raw) > 2 * 1024 * 1024) {
+				return new WP_Error('too_large', 'Файл слишком большой (максимум 2 МБ).', array('status' => 413));
+			}
+			$ids = prf_videos_extract_channel_ids($raw);
+			if (!$ids) {
+				return new WP_Error('no_channels', 'В файле не найдено ни одного channelId (UC…). Подойдёт subscriptions.csv из Google Takeout.', array('status' => 400));
+			}
+			update_user_meta($uid, PRF_VIDEOS_META_SUBS, $ids);
+			return rest_ensure_response(array('ok' => true, 'subscriptions' => $ids, 'count' => count($ids)));
+		},
+		'permission_callback' => function () {
+			return is_user_logged_in();
+		},
+	));
+
+	// Публичный пул каналов из подписок всех пользователей (читает GitHub Actions).
+	register_rest_route('prf-videos/v1', '/pool', array(
+		'methods'             => 'GET',
+		'callback'            => function () {
+			return rest_ensure_response(array('channels' => prf_videos_pool_channels()));
+		},
+		'permission_callback' => '__return_true',
 	));
 });
 

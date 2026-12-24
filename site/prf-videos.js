@@ -77,6 +77,8 @@
     '.prf-videos__btn--ghost{background:#fff;border-color:var(--prf-line);color:var(--prf-ink)}',
     '.prf-videos__btn--ghost:hover{border-color:var(--prf-accent);color:var(--prf-accent);background:#fff}',
     '.prf-videos__msg{font-size:12.5px;color:var(--prf-muted)}',
+    '.prf-videos__hint{font-size:12.5px;color:var(--prf-muted);line-height:1.5}',
+    '.prf-videos__file{font:inherit;font-size:12.5px;color:var(--prf-ink);max-width:100%}',
     '.prf-videos__grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:20px}',
     '.prf-videos__card{display:flex;flex-direction:column;background:var(--prf-card);border:1px solid var(--prf-line);border-radius:14px;overflow:hidden;text-decoration:none;color:inherit;box-shadow:0 2px 10px rgba(43,43,43,.04);transition:transform .2s ease,box-shadow .2s ease;min-width:0}',
     '.prf-videos__card:hover,.prf-videos__card:focus-visible{transform:translateY(-3px);box-shadow:0 14px 30px rgba(43,43,43,.13);color:inherit;text-decoration:none}',
@@ -103,8 +105,8 @@
   ].join('\n');
 
   var GROUP_LABEL = {
-    ru: { edu: 'Обучение', tech: 'Технологии', doc: 'Документалистика' },
-    en: { edu: 'Learning', tech: 'Technology', doc: 'Documentaries' }
+    ru: { edu: 'Обучение', tech: 'Технологии', doc: 'Документалистика', my: 'Мои подписки' },
+    en: { edu: 'Learning', tech: 'Technology', doc: 'Documentaries', my: 'My subscriptions' }
   };
 
   var CAT_LABEL = {
@@ -202,6 +204,17 @@
       optHideGroups: 'Скрывать разделы',
       optHideCats: 'Скрывать категории',
       optHideSubs: 'Скрывать подкатегории',
+      importTitle: 'Подписки YouTube',
+      importHint: 'Импорт из Google Takeout: файл subscriptions.csv (или любой текст со ссылками/ID каналов UC…).',
+      importBtn: 'Загрузить подписки',
+      importClear: 'Очистить подписки',
+      importNoFile: 'Сначала выберите файл subscriptions.csv',
+      importing: 'Загружаю…',
+      imported: function (n) { return 'Загружено каналов: ' + n + '. Они появятся в разделе «Мои подписки» после ближайшей сборки (до 1 часа).'; },
+      importCount: function (n) { return 'Каналов в аккаунте: ' + n; },
+      importNone: 'Подписки пока не загружены',
+      importClearDone: 'Подписки из аккаунта удалены',
+      importError: 'Ошибка: ',
       sortScore: 'Рекомендуемые',
       sortNew: 'Сначала новые',
       sortTop: 'Сначала популярные',
@@ -242,6 +255,17 @@
       optHideGroups: 'Hide sections',
       optHideCats: 'Hide categories',
       optHideSubs: 'Hide subtopics',
+      importTitle: 'YouTube subscriptions',
+      importHint: 'Import from Google Takeout: subscriptions.csv (or any text with channel links/IDs UC…).',
+      importBtn: 'Upload subscriptions',
+      importClear: 'Clear subscriptions',
+      importNoFile: 'Choose subscriptions.csv first',
+      importing: 'Uploading…',
+      imported: function (n) { return 'Channels uploaded: ' + n + '. They will appear in «My subscriptions» after the next feed build (within an hour).'; },
+      importCount: function (n) { return 'Channels in account: ' + n; },
+      importNone: 'No subscriptions imported yet',
+      importClearDone: 'Subscriptions removed from account',
+      importError: 'Error: ',
       sortScore: 'Recommended',
       sortNew: 'Newest first',
       sortTop: 'Most viewed',
@@ -412,10 +436,22 @@
       }
       function inList(arr, v) { return arr.indexOf(v) !== -1; }
 
+      // подписки пользователя (импорт subscriptions.csv): channelId → 1
+      var subscribed = {};
+      if (ACCOUNT && me && Array.isArray(me.subscriptions)) {
+        me.subscriptions.forEach(function (id) { if (typeof id === 'string' && id) subscribed[id] = 1; });
+      }
+      var subsCount = Object.keys(subscribed).length;
+
+      // ролики из общего пула подписок (topic 'my') показываем только тем, кто на них подписан
+      items = items.filter(function (it) {
+        return it.topic !== 'my' || (it.channelId && subscribed[it.channelId]);
+      });
+
       // полный набор разделов/категорий/подкатегорий (до скрытия) — для панели настроек
       var allGroups = [], allCats = [], allSubs = [];
       items.forEach(function (it) {
-        if (allGroups.indexOf(it.topic) === -1) allGroups.push(it.topic);
+        if (it.topic !== 'my' && allGroups.indexOf(it.topic) === -1) allGroups.push(it.topic);
         it.cats.forEach(function (c) { if (allCats.indexOf(c) === -1) allCats.push(c); });
         it.subs.forEach(function (s) { if (allSubs.indexOf(s) === -1) allSubs.push(s); });
       });
@@ -465,12 +501,16 @@
       function groupsIn(lang) {
         var present = {};
         items.forEach(function (it) {
-          if (it.lang !== lang) return;
+          if (it.lang !== lang || it.topic === 'my') return;
           present[it.topic] = (present[it.topic] || 0) + 1;
         });
         var out = groupOrder.filter(function (g) { return present[g]; });
         Object.keys(present).forEach(function (g) { if (out.indexOf(g) === -1 && g) out.push(g); });
         return out;
+      }
+      function mySubsCount(lang) {
+        if (!subsCount) return 0;
+        return countBy(items, function (it) { return it.lang === lang && it.channelId && subscribed[it.channelId]; });
       }
       function catsInGroup(lang, group) {
         var present = {};
@@ -676,6 +716,10 @@
         groupWrap.innerHTML = '';
         groupChips = [];
         groupChips.push(makeChip(T.all, 'all', total, function () { setGroup('all'); }));
+        var myCount = mySubsCount(state.lang);
+        if (myCount > 0) {
+          groupChips.push(makeChip(groupLabel('my'), 'my', myCount, function () { setGroup('my'); }));
+        }
         groupsIn(state.lang).forEach(function (g) {
           var n = countBy(items, function (it) { return it.lang === state.lang && it.topic === g; });
           groupChips.push(makeChip(groupLabel(g), g, n, function () { setGroup(g); }));
@@ -735,7 +779,7 @@
 
       function renderSubs() {
         subsRow.innerHTML = '';
-        if (state.cat === 'all' || state.group === 'all') { subsRow.hidden = true; return; }
+        if (state.cat === 'all' || state.group === 'all' || state.group === 'my') { subsRow.hidden = true; return; }
         var subs = subsInCat();
         if (!subs.length) { subsRow.hidden = true; return; }
         subsRow.hidden = false;
@@ -758,7 +802,7 @@
       }
       function renderSub() {
         sub.innerHTML = '';
-        if (state.group === 'all') { sub.hidden = true; return; }
+        if (state.group === 'all' || state.group === 'my') { sub.hidden = true; return; }
         var cats = catsInGroup(state.lang, state.group);
         if (!cats.length) { sub.hidden = true; return; }
         sub.hidden = false;
@@ -834,7 +878,9 @@
 
       function matches(it) {
         if (it.lang !== state.lang) return false;
-        if (state.group !== 'all' && it.topic !== state.group) return false;
+        if (state.group === 'my') {
+          if (!(it.channelId && subscribed[it.channelId])) return false;
+        } else if (state.group !== 'all' && it.topic !== state.group) return false;
         if (state.cat !== 'all' && it.cats.indexOf(state.cat) === -1) return false;
         if (state.sub !== 'all' && it.subs.indexOf(state.sub) === -1) return false;
         if (state.q && it._hay.indexOf(state.q) === -1) return false;
@@ -1017,6 +1063,95 @@
         actions.appendChild(resetBtn2);
         actions.appendChild(msg);
         panel.appendChild(actions);
+
+        // ---- импорт подписок YouTube (Google Takeout → subscriptions.csv) ----
+        var sf = document.createElement('div');
+        sf.className = 'prf-videos__field';
+        var st = document.createElement('div');
+        st.className = 'prf-videos__field-title';
+        st.textContent = T.importTitle;
+        var sh = document.createElement('div');
+        sh.className = 'prf-videos__hint';
+        sh.textContent = T.importHint;
+        var srow = document.createElement('div');
+        srow.className = 'prf-videos__actions';
+        var file = document.createElement('input');
+        file.type = 'file';
+        file.accept = '.csv,text/csv,.txt,.json';
+        file.className = 'prf-videos__file';
+        var upBtn = document.createElement('button');
+        upBtn.type = 'button';
+        upBtn.className = 'prf-videos__btn prf-videos__btn--ghost';
+        upBtn.textContent = T.importBtn;
+        var clrBtn = document.createElement('button');
+        clrBtn.type = 'button';
+        clrBtn.className = 'prf-videos__btn prf-videos__btn--ghost';
+        clrBtn.textContent = T.importClear;
+        clrBtn.hidden = !subsCount;
+        var smsg = document.createElement('span');
+        smsg.className = 'prf-videos__msg';
+        var scount = document.createElement('div');
+        scount.className = 'prf-videos__hint';
+        scount.textContent = subsCount ? T.importCount(subsCount) : T.importNone;
+        srow.appendChild(file);
+        srow.appendChild(upBtn);
+        srow.appendChild(clrBtn);
+        srow.appendChild(smsg);
+        sf.appendChild(st);
+        sf.appendChild(sh);
+        sf.appendChild(srow);
+        sf.appendChild(scount);
+        panel.appendChild(sf);
+
+        upBtn.addEventListener('click', function () {
+          if (!file.files || !file.files[0]) { smsg.textContent = T.importNoFile; return; }
+          var reader = new FileReader();
+          reader.onload = function () {
+            smsg.textContent = T.importing;
+            upBtn.disabled = true;
+            fetch(String(ACCOUNT.rest) + 'subscriptions', {
+              method: 'POST', credentials: 'same-origin',
+              headers: { 'X-WP-Nonce': ACCOUNT.nonce, 'Content-Type': 'text/csv' },
+              body: String(reader.result || '')
+            }).then(function (r) {
+              return r.json().catch(function () { return {}; }).then(function (j) { return { ok: r.ok, j: j }; });
+            }).then(function (res) {
+              if (!res.ok) throw new Error((res.j && res.j.message) || 'HTTP error');
+              subsCount = res.j.count || (res.j.subscriptions || []).length;
+              scount.textContent = T.importCount(subsCount);
+              clrBtn.hidden = !subsCount;
+              smsg.textContent = T.imported(subsCount);
+              upBtn.disabled = false;
+            }).catch(function (e) {
+              smsg.textContent = T.importError + (e && e.message ? e.message : '');
+              upBtn.disabled = false;
+            });
+          };
+          reader.onerror = function () { smsg.textContent = T.importError + 'read'; };
+          reader.readAsText(file.files[0]);
+        });
+
+        clrBtn.addEventListener('click', function () {
+          upBtn.disabled = true;
+          clrBtn.disabled = true;
+          smsg.textContent = T.importing;
+          fetch(String(ACCOUNT.rest) + 'subscriptions', {
+            method: 'POST', credentials: 'same-origin',
+            headers: { 'X-WP-Nonce': ACCOUNT.nonce, 'Content-Type': 'application/json' },
+            body: JSON.stringify({ clear: true })
+          }).then(function (r) {
+            if (!r.ok) throw new Error('HTTP ' + r.status);
+            subsCount = 0;
+            clrBtn.hidden = true;
+            scount.textContent = T.importNone;
+            smsg.textContent = T.importClearDone;
+            setTimeout(function () { try { location.reload(); } catch (e) { /* ignore */ } }, 600);
+          }).catch(function (e) {
+            smsg.textContent = T.importError + (e && e.message ? e.message : '');
+            upBtn.disabled = false;
+            clrBtn.disabled = false;
+          });
+        });
 
         function send(payload) {
           msg.textContent = T.saving;

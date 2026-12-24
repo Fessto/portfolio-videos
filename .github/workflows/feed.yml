@@ -3,8 +3,8 @@ name: Build video feed
 on:
   workflow_dispatch:
   schedule:
-    # каждые 6 часов (UTC)
-    - cron: '15 */6 * * *'
+    # каждый час (UTC): свежие ролики и новые подписки пользователей подхватываются в течение часа
+    - cron: '15 * * * *'
 
 permissions:
   contents: write
