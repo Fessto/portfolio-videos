@@ -408,7 +408,7 @@
         var cats = Array.isArray(it.cats) && it.cats.length ? it.cats.slice() : (it.cat ? [it.cat] : []);
         var subs = Array.isArray(it.subs) ? it.subs.slice() : [];
         var lang = String(it.lang || '').toLowerCase().slice(0, 2) || 'en';
-        return { id: it.id, title: it.title, channel: it.channel, lang: lang, topic: it.topic, cats: cats, subs: subs,
+        return { id: it.id, title: it.title, channel: it.channel, channelId: it.channelId || '', lang: lang, topic: it.topic, cats: cats, subs: subs,
           duration: it.duration, published: it.published, views: it.views, likes: it.likes, score: it.score,
           thumb: it.thumb, url: it.url, desc: it.desc };
       });
