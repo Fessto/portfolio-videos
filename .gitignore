@@ -1,3 +1,4 @@
 # секреты (API-ключ и т.п.) — не коммитим
 config/local.json
 node_modules/
+tmp/

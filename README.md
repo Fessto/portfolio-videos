@@ -56,7 +56,7 @@ APIs & Services → Library → **YouTube Data API v3** → Enable → Credentia
 - `generator/build-feed-rss.mjs` собирает ленту без API-ключа: RSS каналов
   (`youtube.com/feeds/videos.xml`) + длительность/эфир через внутренний веб-клиент
   YouTube (кэш в `config/video-cache.json`), фильтры и оценка — те же.
-- `.github/workflows/feed.yml` запускает сборку **каждые 6 часов** и по кнопке
+- `.github/workflows/feed.yml` запускает сборку **каждый час** и по кнопке
   (Actions → Build video feed → Run workflow), затем коммитит обновлённые
   `site/feed.json`, `site/feed.ru.json`, `site/feed.en.json` и кэши обратно в репозиторий.
 - Серверы GitHub находятся вне РФ, поэтому `youtube.com` им доступен без ключа и квот.
@@ -73,6 +73,28 @@ https://raw.githubusercontent.com/Fessto/portfolio-videos/main/site/feed.en.json
 на GitHub) → закоммить/запушь → Actions пересоберут ленту (или нажми Run workflow).
 Файлы `feed*.json` можно в любой момент скачать из репозитория и положить в `/video-data/`
 на хостинге, если нужна своя копия.
+
+## Личный кабинет: настройки и импорт подписок YouTube
+
+Плагин `wordpress-plugin/prf-videos-account/` (активен на сайте):
+
+- `GET  /wp-json/prf-videos/v1/me` — настройки, кликнутые ролики, список подписок пользователя (cookie + `X-WP-Nonce`).
+- `POST /wp-json/prf-videos/v1/settings` — сохранить личные настройки (язык, сортировка, режим кликнутых, скрытые разделы/категории/подкатегории).
+- `POST /wp-json/prf-videos/v1/clicked` — `{ "id": "VIDEOID" }` или `{ "clear": true }` — история кликов.
+- `POST /wp-json/prf-videos/v1/subscriptions` — импорт подписок: тело `text/csv` = файл `subscriptions.csv`
+  из Google Takeout (или любой текст со ссылками/ID каналов `UC…`), либо JSON `{ "clear": true }`.
+- `GET  /wp-json/prf-videos/v1/pool` — публичный список channelId из подписок всех пользователей
+  (его читает сборщик ленты).
+
+Как импортировать подписки: Google Takeout → «YouTube и YouTube Music» → «подписки» → CSV →
+на странице «Полезные видео» под логином нажать **Настройки → Подписки YouTube → выбрать файл →
+Загрузить подписки**. Каналы из файла, которых нет в белом списке, сборщик добавляет в ленту
+с разделом `topic: "my"` (до 60 каналов за сборку); виджет показывает их **только** этому
+пользователю в разделе «Мои подписки» (сверка по `channelId` из `/me`). Каналы из белого
+списка, на которые пользователь подписан, тоже попадают в «Мои подписки». Обновление — в течение часа.
+
+Приватность: `feed.json` публичен, поэтому channelId из импортированных подписок попадают в него
+(без имён пользователей); на странице чужого пользователя они не отображаются.
 
 ## Как устроена фильтрация
 
