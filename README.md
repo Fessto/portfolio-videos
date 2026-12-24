@@ -49,6 +49,31 @@ APIs & Services → Library → **YouTube Data API v3** → Enable → Credentia
 поэтому сборка идёт не через RSS, а через `www.googleapis.com` (доступен) и
 `i.ytimg.com` (превью, доступен). Скрипт на этом и построен.
 
+## Сборка без ключа: GitHub Actions (используется сейчас)
+
+Репозиторий: **https://github.com/Fessto/portfolio-videos** (публичный).
+
+- `generator/build-feed-rss.mjs` собирает ленту без API-ключа: RSS каналов
+  (`youtube.com/feeds/videos.xml`) + длительность/эфир через внутренний веб-клиент
+  YouTube (кэш в `config/video-cache.json`), фильтры и оценка — те же.
+- `.github/workflows/feed.yml` запускает сборку **каждые 6 часов** и по кнопке
+  (Actions → Build video feed → Run workflow), затем коммитит обновлённые
+  `site/feed.json`, `site/feed.ru.json`, `site/feed.en.json` и кэши обратно в репозиторий.
+- Серверы GitHub находятся вне РФ, поэтому `youtube.com` им доступен без ключа и квот.
+
+Готовые URL для виджета (обновляются автоматически):
+
+```
+https://raw.githubusercontent.com/Fessto/portfolio-videos/main/site/feed.json
+https://raw.githubusercontent.com/Fessto/portfolio-videos/main/site/feed.ru.json
+https://raw.githubusercontent.com/Fessto/portfolio-videos/main/site/feed.en.json
+```
+
+Как поменять список каналов: отредактируй `config/channels.json` (локально или прямо
+на GitHub) → закоммить/запушь → Actions пересоберут ленту (или нажми Run workflow).
+Файлы `feed*.json` можно в любой момент скачать из репозитория и положить в `/video-data/`
+на хостинге, если нужна своя копия.
+
 ## Как устроена фильтрация
 
 1. Только каналы из белого списка (`config/channels.json`) — случайный мусор не попадает.
@@ -82,12 +107,14 @@ APIs & Services → Library → **YouTube Data API v3** → Enable → Credentia
    **Code** в Divi):
    ```html
    <div class="prf-videos"
-        data-feed="https://portfoliorf.ru/video-data/feed.json"
+        data-feed="https://raw.githubusercontent.com/Fessto/portfolio-videos/main/site/feed.json"
         data-lang="ru"
         data-limit="12"
         data-metrika="115250704"></div>
    <script src="https://portfoliorf.ru/video-data/prf-videos.js" defer></script>
    ```
+   (`prf-videos.js` залей на свой хостинг в `/video-data/`; данные можно брать либо
+   с GitHub по URL выше, либо из своей копии `feed.json` на хостинге.)
    С `feed.json` на странице будут обе вкладки («Русский» / «English»), RU открывается
    по умолчанию. Если нужна отдельная русская лента без английской вкладки — укажи
    `data-feed="https://portfoliorf.ru/video-data/feed.ru.json"`.
