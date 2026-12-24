@@ -1,0 +1,42 @@
+name: Build video feed
+
+on:
+  workflow_dispatch:
+  schedule:
+    # каждые 6 часов (UTC)
+    - cron: '15 */6 * * *'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: video-feed
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Build feeds (RSS, no API key)
+        run: node generator/build-feed-rss.mjs
+
+      - name: Commit updated feeds
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add site/feed.json site/feed.ru.json site/feed.en.json config/channel-cache.json config/video-cache.json
+          if git diff --cached --quiet; then
+            echo "No changes"
+          else
+            git commit -m "chore: update video feed [skip ci]"
+            git push
+          fi

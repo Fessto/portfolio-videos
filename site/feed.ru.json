@@ -1,0 +1,169 @@
+{
+  "generatedAt": "2026-12-24T16:19:36.878Z",
+  "demo": true,
+  "items": [
+    {
+      "id": "demo_ru_07",
+      "title": "Демо: биология клетки — основы",
+      "channel": "Демо-канал · Обучение",
+      "channelId": "",
+      "lang": "ru",
+      "topic": "edu",
+      "cats": [
+        "biology"
+      ],
+      "duration": 1380,
+      "published": "2026-12-20T16:19:36.878Z",
+      "views": 58000,
+      "likes": 3600,
+      "thumb": "",
+      "url": "#",
+      "desc": "",
+      "demo": true,
+      "score": 93
+    },
+    {
+      "id": "demo_ru_08",
+      "title": "Демо: инженерное дело — расчёт балок и ферм",
+      "channel": "Демо-канал · Обучение",
+      "channelId": "",
+      "lang": "ru",
+      "topic": "edu",
+      "cats": [
+        "engineering"
+      ],
+      "duration": 2460,
+      "published": "2026-12-21T16:19:36.878Z",
+      "views": 67000,
+      "likes": 3800,
+      "thumb": "",
+      "url": "#",
+      "desc": "",
+      "demo": true,
+      "score": 92
+    },
+    {
+      "id": "demo_ru_05",
+      "title": "Демо: курс по высшей математике — пределы и производные",
+      "channel": "Демо-канал · Обучение",
+      "channelId": "",
+      "lang": "ru",
+      "topic": "edu",
+      "cats": [
+        "math",
+        "courses"
+      ],
+      "duration": 2700,
+      "published": "2026-12-21T16:19:36.878Z",
+      "views": 142000,
+      "likes": 7800,
+      "thumb": "",
+      "url": "#",
+      "desc": "",
+      "demo": true,
+      "score": 92
+    },
+    {
+      "id": "demo_ru_01",
+      "title": "Демо: лекция по физике — от Ньютона к квантовой механике",
+      "channel": "Демо-канал · Обучение",
+      "channelId": "",
+      "lang": "ru",
+      "topic": "edu",
+      "cats": [
+        "physics"
+      ],
+      "duration": 3120,
+      "published": "2026-12-22T16:19:36.878Z",
+      "views": 184000,
+      "likes": 9100,
+      "thumb": "",
+      "url": "#",
+      "desc": "",
+      "demo": true,
+      "score": 91
+    },
+    {
+      "id": "demo_ru_02",
+      "title": "Демо: как устроен современный веб-стек",
+      "channel": "Демо-канал · Технологии",
+      "channelId": "",
+      "lang": "ru",
+      "topic": "tech",
+      "cats": [
+        "programming"
+      ],
+      "duration": 1980,
+      "published": "2026-12-19T16:19:36.878Z",
+      "views": 96000,
+      "likes": 5400,
+      "thumb": "",
+      "url": "#",
+      "desc": "",
+      "demo": true,
+      "score": 91
+    },
+    {
+      "id": "demo_ru_06",
+      "title": "Демо: история инженерного дела",
+      "channel": "Демо-канал · Обучение",
+      "channelId": "",
+      "lang": "ru",
+      "topic": "edu",
+      "cats": [
+        "history"
+      ],
+      "duration": 1800,
+      "published": "2026-12-17T16:19:36.878Z",
+      "views": 77000,
+      "likes": 4200,
+      "thumb": "",
+      "url": "#",
+      "desc": "",
+      "demo": true,
+      "score": 88
+    },
+    {
+      "id": "demo_ru_04",
+      "title": "Демо: BIM в промышленном строительстве",
+      "channel": "Демо-канал · Технологии",
+      "channelId": "",
+      "lang": "ru",
+      "topic": "tech",
+      "cats": [
+        "bim"
+      ],
+      "duration": 2280,
+      "published": "2026-12-12T16:19:36.878Z",
+      "views": 31000,
+      "likes": 2100,
+      "thumb": "",
+      "url": "#",
+      "desc": "",
+      "demo": true,
+      "score": 87
+    },
+    {
+      "id": "demo_ru_03",
+      "title": "Демо: документальный фильм об инженерии мостов",
+      "channel": "Демо-канал · Док",
+      "channelId": "",
+      "lang": "ru",
+      "topic": "doc",
+      "cats": [
+        "doc-science"
+      ],
+      "duration": 2940,
+      "published": "2026-12-16T16:19:36.878Z",
+      "views": 420000,
+      "likes": 12300,
+      "thumb": "",
+      "url": "#",
+      "desc": "",
+      "demo": true,
+      "score": 78
+    }
+  ],
+  "lang": "ru",
+  "count": 8
+}

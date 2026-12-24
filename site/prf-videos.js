@@ -1,0 +1,633 @@
+/*!
+ * prf-videos.js — лента «Полезные видео» для portfoliorf.ru
+ * Без зависимостей. Вставка на страницу WordPress:
+ *   <div class="prf-videos" data-feed="https://portfoliorf.ru/video-data/feed.json" data-lang="ru" data-metrika="115250704"></div>
+ *   <script src="https://portfoliorf.ru/video-data/prf-videos.js" defer></script>
+ * Стили встроены в скрипт и ограничены классом .prf-videos (не конфликтуют с темой Divi).
+ * Акцентный цвет можно переопределить: style="--prf-accent:#0C71C3"
+ *
+ * Состав ленты:
+ *   - явные языковые вкладки «Русский» / «English» (контент не смешивается);
+ *   - разделы: Обучение / Технологии / Документалистика;
+ *   - категории внутри раздела: Математика, Физика, Инженерное дело, Программирование, ИИ и данные и т.д.
+ *
+ * Язык по умолчанию берётся из data-lang (ru/en). Если в feed.json только один язык
+ * (feed.ru.json / feed.en.json), вкладки скрываются и показывается этот язык.
+ */
+(function () {
+  'use strict';
+
+  var STYLE_ID = 'prf-videos-style';
+
+  var CSS = [
+    '.prf-videos{--prf-card:#fff;--prf-ink:#2b2b2b;--prf-muted:#7a736c;--prf-line:#ece4da;--prf-accent:#de6561;--prf-chip:#f4ede4;font-family:"Open Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;color:var(--prf-ink);line-height:1.45;font-size:15px;box-sizing:border-box;max-width:1200px;margin:0 auto}',
+    '.prf-videos *,.prf-videos *::before,.prf-videos *::after{box-sizing:border-box}',
+    '.prf-videos__langbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:16px}',
+    '.prf-videos__langtabs{display:inline-flex;gap:3px;background:var(--prf-chip);border:1px solid var(--prf-line);border-radius:999px;padding:4px}',
+    '.prf-videos__langtab{appearance:none;-webkit-appearance:none;border:0;background:transparent;border-radius:999px;padding:9px 22px;font:inherit;font-size:13.5px;font-weight:700;line-height:1.2;color:#7a736c;cursor:pointer;transition:background .2s,color .2s;white-space:nowrap}',
+    '.prf-videos__langtab:hover{color:var(--prf-ink)}',
+    '.prf-videos__langtab.is-active{background:var(--prf-accent);color:#fff}',
+    '.prf-videos__langtab small{font-size:11px;font-weight:700;opacity:.7;margin-left:5px}',
+    '.prf-videos__bar{display:flex;flex-wrap:wrap;gap:12px 18px;align-items:center;justify-content:space-between;margin-bottom:14px}',
+    '.prf-videos__group{display:flex;flex-wrap:wrap;gap:8px;align-items:center}',
+    '.prf-videos__sub{display:flex;flex-wrap:wrap;gap:7px;align-items:center;margin:0 0 20px;padding:11px 14px;background:#fff;border:1px solid var(--prf-line);border-radius:12px}',
+    '.prf-videos__sub[hidden]{display:none}',
+    '.prf-videos__sub-label{font-size:11px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:#a39a90;margin-right:4px}',
+    '.prf-videos__chip{appearance:none;-webkit-appearance:none;border:1px solid var(--prf-line);background:var(--prf-chip);color:var(--prf-ink);border-radius:999px;padding:8px 15px;font:inherit;font-size:13px;font-weight:600;line-height:1.2;cursor:pointer;transition:background .2s,border-color .2s,color .2s;white-space:nowrap}',
+    '.prf-videos__chip:hover{border-color:#d8d0c7;background:#fff}',
+    '.prf-videos__chip.is-active{background:var(--prf-accent);border-color:var(--prf-accent);color:#fff}',
+    '.prf-videos__chip small{font-size:11px;font-weight:700;opacity:.65;margin-left:5px}',
+    '.prf-videos__chip.is-active small{opacity:.85}',
+    '.prf-videos__sub .prf-videos__chip{padding:6px 12px;font-size:12.5px;background:transparent}',
+    '.prf-videos__sub .prf-videos__chip:hover{background:var(--prf-chip)}',
+    '.prf-videos__sub .prf-videos__chip.is-active{background:var(--prf-ink);border-color:var(--prf-ink);color:#fff}',
+    '.prf-videos__search{position:relative;flex:1 1 190px;min-width:170px;max-width:300px}',
+    '.prf-videos__search input{width:100%;border:1px solid var(--prf-line);background:#fff;border-radius:999px;padding:9px 16px 9px 36px;font:inherit;font-size:13.5px;color:var(--prf-ink);outline:none;transition:border-color .2s;margin:0;height:auto;line-height:1.4}',
+    '.prf-videos__search input:focus{border-color:var(--prf-accent)}',
+    '.prf-videos__search::before{content:"";position:absolute;left:13px;top:50%;width:13px;height:13px;margin-top:-8px;border:2px solid #9a9087;border-radius:50%;pointer-events:none}',
+    '.prf-videos__search::after{content:"";position:absolute;left:25px;top:50%;width:6px;height:2px;margin-top:5px;background:#9a9087;transform:rotate(45deg);pointer-events:none}',
+    '.prf-videos__sort{appearance:none;-webkit-appearance:none;border:1px solid var(--prf-line);background:#fff url("data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' width=\'10\' height=\'6\' viewBox=\'0 0 10 6\'%3E%3Cpath d=\'M1 1l4 4 4-4\' fill=\'none\' stroke=\'%237a736c\' stroke-width=\'1.6\' stroke-linecap=\'round\'/%3E%3C/svg%3E") no-repeat right 13px center;border-radius:999px;padding:9px 32px 9px 15px;font:inherit;font-size:13px;font-weight:600;color:var(--prf-ink);cursor:pointer;height:auto;line-height:1.4;margin:0}',
+    '.prf-videos__sort:focus{outline:none;border-color:var(--prf-accent)}',
+    '.prf-videos__notice{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#8a6d3b;background:#fdf3e1;border:1px solid #f3e2c2;border-radius:6px;padding:3px 8px}',
+    '.prf-videos__grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:20px}',
+    '.prf-videos__card{display:flex;flex-direction:column;background:var(--prf-card);border:1px solid var(--prf-line);border-radius:14px;overflow:hidden;text-decoration:none;color:inherit;box-shadow:0 2px 10px rgba(43,43,43,.04);transition:transform .2s ease,box-shadow .2s ease;min-width:0}',
+    '.prf-videos__card:hover,.prf-videos__card:focus-visible{transform:translateY(-3px);box-shadow:0 14px 30px rgba(43,43,43,.13);color:inherit;text-decoration:none}',
+    '.prf-videos__card:focus-visible{outline:2px solid var(--prf-accent);outline-offset:2px}',
+    '.prf-videos__thumb{position:relative;aspect-ratio:16/9;background:#e9e2d8;overflow:hidden}',
+    '.prf-videos__thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;transition:transform .35s ease;border:0;border-radius:0;margin:0}',
+    '.prf-videos__card:hover .prf-videos__thumb img{transform:scale(1.045)}',
+    '.prf-videos__thumb.is-missing{background:linear-gradient(135deg,#2f2f33 0%,#4b4b52 55%,#de6561 140%)}',
+    '.prf-videos__thumb.is-missing img{display:none}',
+    '.prf-videos__thumb.is-missing::before{content:"";position:absolute;left:50%;top:50%;width:54px;height:54px;margin:-27px 0 0 -27px;border-radius:50%;background:rgba(255,255,255,.16);border:2px solid rgba(255,255,255,.75)}',
+    '.prf-videos__thumb.is-missing::after{content:"";position:absolute;left:50%;top:50%;margin:-9px 0 0 -5px;border-style:solid;border-width:9px 0 9px 15px;border-color:transparent transparent transparent #fff}',
+    '.prf-videos__topic{position:absolute;left:10px;top:10px;z-index:1;background:rgba(255,255,255,.94);color:#2b2b2b;font-size:10.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;padding:4px 8px;border-radius:6px;line-height:1.2;max-width:calc(100% - 20px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}',
+    '.prf-videos__dur{position:absolute;right:10px;bottom:10px;z-index:1;background:rgba(20,20,20,.84);color:#fff;font-size:12px;font-weight:600;padding:3px 7px;border-radius:6px;font-variant-numeric:tabular-nums;line-height:1.2}',
+    '.prf-videos__body{padding:14px 16px 15px;display:flex;flex-direction:column;gap:9px;flex:1;min-width:0}',
+    '.prf-videos__title{margin:0;font-family:inherit;font-size:15px;font-weight:700;line-height:1.36;color:var(--prf-ink);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.72em}',
+    '.prf-videos__meta{margin:auto 0 0;display:flex;flex-wrap:wrap;align-items:center;gap:4px 7px;font-size:12.5px;color:var(--prf-muted);line-height:1.35}',
+    '.prf-videos__channel{font-weight:600;color:#4a4a4a;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}',
+    '.prf-videos__dot{width:3px;height:3px;border-radius:50%;background:#c5bcb1;flex:0 0 auto}',
+    '.prf-videos__more{display:flex;justify-content:center;margin-top:24px}',
+    '.prf-videos__more button{appearance:none;-webkit-appearance:none;border:1px solid var(--prf-line);background:#fff;border-radius:999px;padding:11px 28px;font:inherit;font-weight:700;font-size:13px;letter-spacing:.02em;cursor:pointer;color:var(--prf-ink);transition:border-color .2s,color .2s}',
+    '.prf-videos__more button:hover{border-color:var(--prf-accent);color:var(--prf-accent)}',
+    '.prf-videos__state{padding:36px 18px;text-align:center;color:var(--prf-muted);font-size:14px;border:1px dashed var(--prf-line);border-radius:14px;background:#fff}',
+    '@media (max-width:560px){.prf-videos__grid{grid-template-columns:1fr;gap:16px}.prf-videos__bar{align-items:stretch}.prf-videos__bar>.prf-videos__group:last-child{width:100%}.prf-videos__search{max-width:none;flex-basis:100%}.prf-videos__sub{padding:10px 12px}.prf-videos__langtabs{width:100%}.prf-videos__langtab{flex:1 1 0;padding:9px 10px}}'
+  ].join('\n');
+
+  var GROUP_LABEL = {
+    ru: { edu: 'Обучение', tech: 'Технологии', doc: 'Документалистика' },
+    en: { edu: 'Learning', tech: 'Technology', doc: 'Documentaries' }
+  };
+
+  var CAT_LABEL = {
+    ru: {
+      math: 'Математика',
+      physics: 'Физика',
+      chemistry: 'Химия',
+      biology: 'Биология и медицина',
+      engineering: 'Инженерное дело',
+      history: 'История',
+      economics: 'Экономика',
+      humanities: 'Гуманитарные науки',
+      science: 'Наука',
+      courses: 'Курсы и лекции',
+      programming: 'Программирование',
+      ai: 'ИИ и данные',
+      bim: 'BIM и САПР',
+      electronics: 'Электроника и железо',
+      'doc-science': 'Наука и технологии',
+      'doc-history': 'История и общество',
+      'doc-nature': 'Природа'
+    },
+    en: {
+      math: 'Math',
+      physics: 'Physics',
+      chemistry: 'Chemistry',
+      biology: 'Biology & Medicine',
+      engineering: 'Engineering',
+      history: 'History',
+      economics: 'Economics',
+      humanities: 'Humanities',
+      science: 'Science',
+      courses: 'Courses & Lectures',
+      programming: 'Programming',
+      ai: 'AI & Data',
+      bim: 'BIM & CAD',
+      electronics: 'Electronics & Hardware',
+      'doc-science': 'Science & Tech',
+      'doc-history': 'History & Society',
+      'doc-nature': 'Nature'
+    }
+  };
+
+  var LANG_LABEL = {
+    ru: 'Русский',
+    en: 'English'
+  };
+
+  var I18N = {
+    ru: {
+      locale: 'ru-RU',
+      all: 'Все',
+      allCats: 'Все темы',
+      catsLabel: 'Категории',
+      sortScore: 'Рекомендуемые',
+      sortNew: 'Сначала новые',
+      sortTop: 'Сначала популярные',
+      search: 'Поиск: тема, канал, слово…',
+      moreN: function (n) { return 'Показать ещё (' + n + ')'; },
+      views: 'просм.',
+      empty: 'Ничего не найдено. Измени запрос или сбрось фильтры.',
+      error: 'Не удалось загрузить ленту. Обнови страницу чуть позже.',
+      loading: 'Загружаю подборку…',
+      demo: 'Демо-данные',
+      ariaTopics: 'Разделы',
+      ariaCats: 'Категории',
+      ariaLangs: 'Язык ленты',
+      ariaSort: 'Сортировка'
+    },
+    en: {
+      locale: 'en-US',
+      all: 'All',
+      allCats: 'All topics',
+      catsLabel: 'Topics',
+      sortScore: 'Recommended',
+      sortNew: 'Newest first',
+      sortTop: 'Most viewed',
+      search: 'Search: topic, channel, word…',
+      moreN: function (n) { return 'Show more (' + n + ')'; },
+      views: 'views',
+      empty: 'Nothing found. Change the query or reset filters.',
+      error: 'Could not load the feed. Please refresh the page later.',
+      loading: 'Loading…',
+      demo: 'Demo data',
+      ariaTopics: 'Sections',
+      ariaCats: 'Topics',
+      ariaLangs: 'Feed language',
+      ariaSort: 'Sort'
+    }
+  };
+
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+
+  function fmtDuration(sec) {
+    sec = Math.max(0, Math.round(Number(sec) || 0));
+    var h = Math.floor(sec / 3600), m = Math.floor((sec % 3600) / 60), s = sec % 60;
+    var mm = h ? String(m).padStart(2, '0') : String(m);
+    return (h ? h + ':' : '') + mm + ':' + String(s).padStart(2, '0');
+  }
+
+  function fmtViews(n, locale) {
+    try {
+      return new Intl.NumberFormat(locale, { notation: 'compact', maximumFractionDigits: 1 }).format(n);
+    } catch (e) {
+      return String(n);
+    }
+  }
+
+  function fmtDate(iso, locale) {
+    var ts = Date.parse(iso);
+    if (!ts) return '';
+    var diff = ts - Date.now();
+    var abs = Math.abs(diff);
+    var DAY = 86400000;
+    try {
+      if (abs > 60 * DAY) {
+        return new Intl.DateTimeFormat(locale, { day: 'numeric', month: 'short', year: 'numeric' }).format(new Date(ts));
+      }
+      var rtf = new Intl.RelativeTimeFormat(locale, { numeric: 'auto' });
+      if (abs >= DAY) return rtf.format(Math.round(diff / DAY), 'day');
+      if (abs >= 3600000) return rtf.format(Math.round(diff / 3600000), 'hour');
+      return rtf.format(Math.round(diff / 60000), 'minute');
+    } catch (e) {
+      return new Date(ts).toLocaleDateString();
+    }
+  }
+
+  function injectCss() {
+    if (document.getElementById(STYLE_ID)) return;
+    var st = document.createElement('style');
+    st.id = STYLE_ID;
+    st.textContent = CSS;
+    document.head.appendChild(st);
+  }
+
+  function normalize(input) {
+    return String(input || '')
+      .toLowerCase()
+      .replace(/ё/g, 'е')
+      .replace(/\s+/g, ' ')
+      .trim();
+  }
+
+  function init(el) {
+    if (!el || el.getAttribute('data-prf-init') === '1') return;
+    el.setAttribute('data-prf-init', '1');
+    injectCss();
+
+    var pageLang = (el.getAttribute('data-lang') || document.documentElement.lang || 'ru').toLowerCase();
+    var isEn = pageLang.indexOf('en') === 0;
+    var L = isEn ? I18N.en : I18N.ru;
+    var feedUrl = el.getAttribute('data-feed') || '';
+    var initialLimit = Math.max(3, parseInt(el.getAttribute('data-limit') || '12', 10) || 12);
+    var metrikaId = el.getAttribute('data-metrika') || '';
+
+    el.classList.add('prf-videos');
+    el.innerHTML = '<div class="prf-videos__state">' + esc(L.loading) + '</div>';
+
+    function fail() {
+      el.innerHTML = '<div class="prf-videos__state">' + esc(L.error) + '</div>';
+    }
+
+    var promise;
+    if (feedUrl === 'inline' && window.PRF_FEED) {
+      promise = Promise.resolve(window.PRF_FEED);
+    } else if (feedUrl) {
+      promise = fetch(feedUrl, { cache: 'no-store' }).then(function (r) {
+        if (!r.ok) throw new Error('HTTP ' + r.status);
+        return r.json();
+      });
+    } else {
+      fail();
+      return;
+    }
+
+    promise.then(function (feed) {
+      var items = (feed && Array.isArray(feed.items) ? feed.items : []).filter(function (it) {
+        return it && it.id && it.title;
+      }).map(function (it) {
+        var cats = Array.isArray(it.cats) && it.cats.length ? it.cats.slice() : (it.cat ? [it.cat] : []);
+        var lang = String(it.lang || '').toLowerCase().slice(0, 2) || 'en';
+        return { id: it.id, title: it.title, channel: it.channel, lang: lang, topic: it.topic, cats: cats,
+          duration: it.duration, published: it.published, views: it.views, likes: it.likes, score: it.score,
+          thumb: it.thumb, url: it.url, desc: it.desc };
+      });
+      if (!items.length) {
+        el.innerHTML = '<div class="prf-videos__state">' + esc(L.empty) + '</div>';
+        return;
+      }
+
+      var groupOrder = ['edu', 'tech', 'doc'];
+      var catOrder = ['math', 'physics', 'chemistry', 'biology', 'engineering', 'history', 'economics', 'humanities', 'science', 'courses',
+        'programming', 'ai', 'bim', 'electronics', 'doc-science', 'doc-history', 'doc-nature'];
+      var langOrder = ['ru', 'en'];
+
+      // доступные языки ленты
+      var langs = [];
+      langOrder.forEach(function (l) { if (items.some(function (it) { return it.lang === l; })) langs.push(l); });
+      items.forEach(function (it) { if (langs.indexOf(it.lang) === -1) langs.push(it.lang); });
+
+      // интерфейс — на языке страницы (data-lang / lang у <html>)
+      var page2 = pageLang.slice(0, 2);
+      var uiLang = page2 === 'en' ? 'en' : 'ru';
+      // активная вкладка: язык страницы, если он есть в ленте; иначе первый доступный
+      var defaultLang = langs.indexOf(page2) !== -1 ? page2 : langs[0];
+      var GL = GROUP_LABEL[uiLang] || GROUP_LABEL.ru;
+      var CL = CAT_LABEL[uiLang] || CAT_LABEL.ru;
+      var LL = LANG_LABEL;
+      var T = I18N[uiLang] || I18N.ru;
+
+      var groupLabel = function (g) { return GL[g] || g; };
+      var catLabel = function (c) { return CL[c] || c; };
+      var langLabel = function (l) { return LL[l] || l.toUpperCase(); };
+
+      function countBy(arr, pred) {
+        var n = 0;
+        for (var i = 0; i < arr.length; i++) if (!pred || pred(arr[i])) n++;
+        return n;
+      }
+      function groupsIn(lang) {
+        var present = {};
+        items.forEach(function (it) {
+          if (it.lang !== lang) return;
+          present[it.topic] = (present[it.topic] || 0) + 1;
+        });
+        var out = groupOrder.filter(function (g) { return present[g]; });
+        Object.keys(present).forEach(function (g) { if (out.indexOf(g) === -1 && g) out.push(g); });
+        return out;
+      }
+      function catsInGroup(lang, group) {
+        var present = {};
+        items.forEach(function (it) {
+          if (it.lang !== lang || it.topic !== group) return;
+          it.cats.forEach(function (c) { present[c] = (present[c] || 0) + 1; });
+        });
+        var out = catOrder.filter(function (c) { return present[c]; });
+        Object.keys(present).forEach(function (c) { if (out.indexOf(c) === -1) out.push(c); });
+        return out.map(function (c) { return { id: c, count: present[c] }; });
+      }
+
+      // поисковый индекс (название + канал + описание + раздел + категории)
+      items.forEach(function (it) {
+        var parts = [it.title || '', it.channel || '', it.desc || '', groupLabel(it.topic), groupLabel(it.topic)];
+        it.cats.forEach(function (c) { parts.push(catLabel(c), c); });
+        it._hay = normalize(parts.join(' '));
+      });
+
+      var state = {
+        lang: defaultLang,
+        group: 'all',
+        cat: 'all',
+        q: '',
+        sort: 'score',
+        limit: initialLimit
+      };
+
+      // ---------- каркас ----------
+      var langBar = document.createElement('div');
+      langBar.className = 'prf-videos__langbar';
+      var langTabs = document.createElement('div');
+      langTabs.className = 'prf-videos__langtabs';
+      langTabs.setAttribute('role', 'tablist');
+      langTabs.setAttribute('aria-label', T.ariaLangs);
+
+      if (feed.demo) {
+        var demoBadge = document.createElement('span');
+        demoBadge.className = 'prf-videos__notice';
+        demoBadge.textContent = T.demo;
+        langBar.appendChild(langTabs);
+        langBar.appendChild(demoBadge);
+      } else {
+        langBar.appendChild(langTabs);
+      }
+      langBar.style.display = langs.length > 1 ? '' : 'none';
+
+      var bar = document.createElement('div');
+      bar.className = 'prf-videos__bar';
+
+      var groupWrap = document.createElement('div');
+      groupWrap.className = 'prf-videos__group';
+      groupWrap.setAttribute('role', 'group');
+      groupWrap.setAttribute('aria-label', T.ariaTopics);
+
+      var rightGroup = document.createElement('div');
+      rightGroup.className = 'prf-videos__group';
+
+      var searchWrap = document.createElement('label');
+      searchWrap.className = 'prf-videos__search';
+      var searchInput = document.createElement('input');
+      searchInput.type = 'search';
+      searchInput.placeholder = T.search;
+      searchInput.setAttribute('aria-label', T.search);
+      searchWrap.appendChild(searchInput);
+
+      var sortSel = document.createElement('select');
+      sortSel.className = 'prf-videos__sort';
+      sortSel.setAttribute('aria-label', T.ariaSort);
+      [['score', T.sortScore], ['new', T.sortNew], ['top', T.sortTop]].forEach(function (p) {
+        var o = document.createElement('option');
+        o.value = p[0];
+        o.textContent = p[1];
+        sortSel.appendChild(o);
+      });
+
+      rightGroup.appendChild(searchWrap);
+      rightGroup.appendChild(sortSel);
+
+      bar.appendChild(groupWrap);
+      bar.appendChild(rightGroup);
+
+      var sub = document.createElement('div');
+      sub.className = 'prf-videos__sub';
+      sub.setAttribute('role', 'group');
+      sub.setAttribute('aria-label', T.ariaCats);
+      sub.hidden = true;
+
+      var grid = document.createElement('div');
+      grid.className = 'prf-videos__grid';
+
+      var moreWrap = document.createElement('div');
+      moreWrap.className = 'prf-videos__more';
+      var moreBtn = document.createElement('button');
+      moreBtn.type = 'button';
+      moreWrap.appendChild(moreBtn);
+
+      el.innerHTML = '';
+      el.appendChild(langBar);
+      el.appendChild(bar);
+      el.appendChild(sub);
+      el.appendChild(grid);
+      el.appendChild(moreWrap);
+
+      // ---------- языковые вкладки ----------
+      var langTabEls = [];
+      langs.forEach(function (l) {
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'prf-videos__langtab';
+        b.setAttribute('role', 'tab');
+        b.setAttribute('data-value', l);
+        b.innerHTML = esc(langLabel(l)) + '<small>' + countBy(items, function (it) { return it.lang === l; }) + '</small>';
+        b.addEventListener('click', function () { setLang(l); });
+        langTabEls.push(b);
+        langTabs.appendChild(b);
+      });
+
+      function setLang(l) {
+        state.lang = l;
+        state.group = 'all';
+        state.cat = 'all';
+        state.q = '';
+        state.limit = initialLimit;
+        if (searchInput.value) searchInput.value = '';
+        langTabEls.forEach(function (b) {
+          var on = b.getAttribute('data-value') === l;
+          b.classList.toggle('is-active', on);
+          b.setAttribute('aria-selected', on ? 'true' : 'false');
+        });
+        renderGroups();
+        renderSub();
+        render();
+      }
+
+      // ---------- чипы разделов ----------
+      function makeChip(label, value, count, onClick) {
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'prf-videos__chip';
+        b.setAttribute('data-value', value);
+        b.innerHTML = esc(label) + (count != null ? '<small>' + count + '</small>' : '');
+        b.addEventListener('click', onClick);
+        return b;
+      }
+
+      var groupChips = [];
+      function renderGroups() {
+        var total = countBy(items, function (it) { return it.lang === state.lang; });
+        groupWrap.innerHTML = '';
+        groupChips = [];
+        groupChips.push(makeChip(T.all, 'all', total, function () { setGroup('all'); }));
+        groupsIn(state.lang).forEach(function (g) {
+          var n = countBy(items, function (it) { return it.lang === state.lang && it.topic === g; });
+          groupChips.push(makeChip(groupLabel(g), g, n, function () { setGroup(g); }));
+        });
+        groupChips.forEach(function (c) { groupWrap.appendChild(c); });
+        syncGroupChips();
+      }
+      function syncGroupChips() {
+        groupChips.forEach(function (c) {
+          c.classList.toggle('is-active', c.getAttribute('data-value') === state.group);
+        });
+      }
+      function setGroup(g) {
+        state.group = g;
+        state.cat = 'all';
+        state.limit = initialLimit;
+        syncGroupChips();
+        renderSub();
+        render();
+      }
+
+      // ---------- чипы категорий ----------
+      function setCat(c) {
+        state.cat = c;
+        state.limit = initialLimit;
+        Array.prototype.forEach.call(sub.querySelectorAll('.prf-videos__chip'), function (b) {
+          b.classList.toggle('is-active', b.getAttribute('data-value') === c);
+        });
+        render();
+      }
+      function renderSub() {
+        sub.innerHTML = '';
+        if (state.group === 'all') { sub.hidden = true; return; }
+        var cats = catsInGroup(state.lang, state.group);
+        if (!cats.length) { sub.hidden = true; return; }
+        sub.hidden = false;
+        var totalInGroup = countBy(items, function (it) { return it.lang === state.lang && it.topic === state.group; });
+
+        var lbl = document.createElement('span');
+        lbl.className = 'prf-videos__sub-label';
+        lbl.textContent = T.catsLabel;
+        sub.appendChild(lbl);
+
+        sub.appendChild(makeChip(T.allCats, 'all', totalInGroup, function () { setCat('all'); }));
+        cats.forEach(function (c) {
+          sub.appendChild(makeChip(catLabel(c.id), c.id, c.count, function () { setCat(c.id); }));
+        });
+        Array.prototype.forEach.call(sub.querySelectorAll('.prf-videos__chip'), function (b) {
+          b.classList.toggle('is-active', b.getAttribute('data-value') === state.cat);
+        });
+      }
+
+      // ---------- поиск / сортировка / ещё ----------
+      var searchTimer = null;
+      searchInput.addEventListener('input', function () {
+        clearTimeout(searchTimer);
+        searchTimer = setTimeout(function () {
+          state.q = normalize(searchInput.value);
+          state.limit = initialLimit;
+          render();
+        }, 140);
+      });
+      sortSel.addEventListener('change', function () {
+        state.sort = sortSel.value;
+        state.limit = initialLimit;
+        render();
+      });
+      moreBtn.addEventListener('click', function () {
+        state.limit += initialLimit;
+        render();
+      });
+
+      // ---------- карточки ----------
+      function badgeLabel(it) {
+        if (it.cats.length) return catLabel(it.cats[0]);
+        return groupLabel(it.topic);
+      }
+
+      function cardHtml(it) {
+        var hasThumb = !!it.thumb;
+        var meta = [];
+        meta.push('<span class="prf-videos__channel">' + esc(it.channel || '') + '</span>');
+        if (it.views != null) {
+          meta.push('<span class="prf-videos__dot"></span><span>' + esc(fmtViews(it.views, T.locale)) + ' ' + esc(T.views) + '</span>');
+        }
+        var dt = fmtDate(it.published, T.locale);
+        if (dt) meta.push('<span class="prf-videos__dot"></span><span>' + esc(dt) + '</span>');
+        var url = it.url || ('https://www.youtube.com/watch?v=' + encodeURIComponent(it.id));
+        return (
+          '<a class="prf-videos__card" href="' + esc(url) + '" target="_blank" rel="noopener noreferrer nofollow" data-id="' + esc(it.id) + '">' +
+            '<div class="prf-videos__thumb' + (hasThumb ? '' : ' is-missing') + '">' +
+              (hasThumb ? '<img src="' + esc(it.thumb) + '" alt="" loading="lazy" decoding="async">' : '') +
+              '<span class="prf-videos__topic">' + esc(badgeLabel(it)) + '</span>' +
+              (it.duration ? '<span class="prf-videos__dur">' + esc(fmtDuration(it.duration)) + '</span>' : '') +
+            '</div>' +
+            '<div class="prf-videos__body">' +
+              '<h3 class="prf-videos__title">' + esc(it.title) + '</h3>' +
+              '<div class="prf-videos__meta">' + meta.join('') + '</div>' +
+            '</div>' +
+          '</a>'
+        );
+      }
+
+      function matches(it) {
+        if (it.lang !== state.lang) return false;
+        if (state.group !== 'all' && it.topic !== state.group) return false;
+        if (state.cat !== 'all' && it.cats.indexOf(state.cat) === -1) return false;
+        if (state.q && it._hay.indexOf(state.q) === -1) return false;
+        return true;
+      }
+
+      function sortItems(list) {
+        var arr = list.slice();
+        if (state.sort === 'new') {
+          arr.sort(function (a, b) { return Date.parse(b.published) - Date.parse(a.published); });
+        } else if (state.sort === 'top') {
+          arr.sort(function (a, b) { return (b.views || 0) - (a.views || 0); });
+        } else {
+          arr.sort(function (a, b) { return (b.score || 0) - (a.score || 0); });
+        }
+        return arr;
+      }
+
+      function render() {
+        var list = sortItems(items.filter(matches));
+        if (!list.length) {
+          grid.innerHTML = '<div class="prf-videos__state" style="grid-column:1/-1">' + esc(T.empty) + '</div>';
+          moreWrap.style.display = 'none';
+          return;
+        }
+        grid.innerHTML = list.slice(0, state.limit).map(cardHtml).join('');
+        Array.prototype.forEach.call(grid.querySelectorAll('.prf-videos__thumb img'), function (img) {
+          img.addEventListener('error', function () {
+            var box = img.parentNode;
+            if (box) box.classList.add('is-missing');
+          });
+        });
+        var rest = list.length - state.limit;
+        moreWrap.style.display = rest > 0 ? '' : 'none';
+        if (rest > 0) moreBtn.textContent = T.moreN(rest);
+      }
+
+      // ---------- аналитика: клик по карточке ----------
+      grid.addEventListener('click', function (ev) {
+        var a = ev.target && ev.target.closest ? ev.target.closest('.prf-videos__card') : null;
+        if (!a || !metrikaId) return;
+        try {
+          if (typeof window.ym === 'function') {
+            window.ym(Number(metrikaId), 'reachGoal', 'video_out', { video: a.getAttribute('data-id') || '' });
+          }
+        } catch (e) { /* аналитика не должна ломать переход */ }
+      });
+
+      setLang(defaultLang);
+    }).catch(fail);
+  }
+
+  function scan() {
+    var nodes = document.querySelectorAll('.prf-videos[data-feed]');
+    Array.prototype.forEach.call(nodes, init);
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', scan);
+  } else {
+    scan();
+  }
+
+  window.PortfolioVideos = { init: init, rescan: scan };
+})();

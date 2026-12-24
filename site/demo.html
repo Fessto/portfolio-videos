@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Полезные видео — демо ленты для portfoliorf.ru</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    html, body { margin: 0; padding: 0; }
+    body { background: #fcf8f3; color: #2b2b2b; font-family: "Open Sans", Arial, sans-serif; }
+    .demo-head { max-width: 1200px; margin: 0 auto; padding: 44px 20px 26px; }
+    .demo-kicker { display: inline-block; font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: #de6561; margin-bottom: 10px; }
+    .demo-head h1 { margin: 0 0 10px; font-size: 34px; line-height: 1.15; font-weight: 800; }
+    .demo-head p { margin: 0; max-width: 720px; color: #6f6860; font-size: 15px; line-height: 1.6; }
+    .demo-wrap { padding: 0 20px 70px; }
+    .demo-note { max-width: 1200px; margin: 34px auto 0; padding: 14px 18px; background: #fff; border: 1px solid #ece4da; border-radius: 12px; font-size: 13px; color: #7a736c; line-height: 1.6; }
+    .demo-note code { background: #f4ede4; padding: 1px 6px; border-radius: 5px; font-size: 12px; }
+  </style>
+</head>
+<body>
+  <header class="demo-head">
+    <span class="demo-kicker">Подборка</span>
+    <h1>Полезные видео</h1>
+    <p>Отобранные каналы по обучению, технологиям и документалистике — на русском и английском. Превью открывают ролик на YouTube.</p>
+  </header>
+
+  <main class="demo-wrap">
+    <!-- Именно этот блок нужно будет вставить на страницу WordPress -->
+    <div class="prf-videos"
+         data-feed="inline"
+         data-lang="ru"
+         data-limit="8"
+         data-metrika="115250704"></div>
+
+    <div class="demo-note">
+      Локальный предпросмотр на демо-данных. На сайте блок будет брать данные из
+      <code>https://portfoliorf.ru/video-data/feed.json</code> — файл обновляется скриптом
+      <code>generator/build-feed.mjs</code> по белому списку каналов.
+    </div>
+  </main>
+
+  <script src="demo-data.js"></script>
+  <script src="prf-videos.js"></script>
+</body>
+</html>
