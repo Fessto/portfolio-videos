@@ -395,7 +395,7 @@
 
     // для залогиненных параллельно тянем личные настройки и историю кликов
     var mePromise = ACCOUNT
-      ? fetch(String(ACCOUNT.rest) + 'me', { credentials: 'same-origin', headers: { 'X-WP-Nonce': ACCOUNT.nonce } })
+      ? fetch(String(ACCOUNT.rest) + 'me?t=' + Date.now(), { credentials: 'same-origin', cache: 'no-store', headers: { 'X-WP-Nonce': ACCOUNT.nonce } })
           .then(function (r) { return r.ok ? r.json() : null; })
           .catch(function () { return null; })
       : Promise.resolve(null);
