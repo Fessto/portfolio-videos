@@ -1,169 +1,2170 @@
 {
-  "generatedAt": "2026-12-24T17:16:06.115Z",
-  "demo": true,
+  "generatedAt": "2026-12-24T17:16:33.716Z",
+  "demo": false,
+  "source": "rss",
+  "channels": 54,
+  "issues": [
+    "Stand-up Maths: на странице /videos не найдено роликов",
+    "3Blue1Brown: на странице /videos не найдено роликов",
+    "Numberphile: на странице /videos не найдено роликов",
+    "Mathologer: на странице /videos не найдено роликов",
+    "Veritasium: на странице /videos не найдено роликов",
+    "PBS Space Time: на странице /videos не найдено роликов",
+    "minutephysics: на странице /videos не найдено роликов",
+    "Sabine Hossenfelder: на странице /videos не найдено роликов",
+    "NileRed: на странице /videos не найдено роликов",
+    "Amoeba Sisters: на странице /videos не найдено роликов",
+    "GetAClass — Физика: на странице /videos не найдено роликов",
+    "Periodic Videos: на странице /videos не найдено роликов",
+    "Practical Engineering: на странице /videos не найдено роликов",
+    "Medlife Crisis: на странице /videos не найдено роликов",
+    "Real Engineering: на странице /videos не найдено роликов",
+    "The Efficient Engineer: на странице /videos не найдено роликов",
+    "OverSimplified: на странице /videos не найдено роликов",
+    "Zach Star: на странице /videos не найдено роликов",
+    "Fall of Civilizations: на странице /videos не найдено роликов",
+    "The Engineering Mindset: на странице /videos не найдено роликов",
+    "Philosophy Tube: на странице /videos не найдено роликов",
+    "Arzamas: на странице /videos не найдено роликов",
+    "Kurzgesagt – In a Nutshell: на странице /videos не найдено роликов",
+    "Economics Explained: на странице /videos не найдено роликов",
+    "Steve Mould: на странице /videos не найдено роликов",
+    "SciShow: на странице /videos не найдено роликов",
+    "Vert Dider: на странице /videos не найдено роликов",
+    "ПостНаука: на странице /videos не найдено роликов",
+    "CrashCourse: на странице /videos не найдено роликов",
+    "MIT OpenCourseWare: на странице /videos не найдено роликов",
+    "Khan Academy: на странице /videos не найдено роликов",
+    "Stanford Online: на странице /videos не найдено роликов",
+    "TED-Ed: на странице /videos не найдено роликов",
+    "Академия Хана: на странице /videos не найдено роликов",
+    "Computerphile: на странице /videos не найдено роликов",
+    "Ben Eater: на странице /videos не найдено роликов",
+    "Fireship: на странице /videos не найдено роликов",
+    "freeCodeCamp.org: на странице /videos не найдено роликов",
+    "Sebastian Lague: на странице /videos не найдено роликов",
+    "CS50: на странице /videos не найдено роликов",
+    "ITVDN: на странице /videos не найдено роликов",
+    "HTML Academy: на странице /videos не найдено роликов",
+    "Loftblog: на странице /videos не найдено роликов",
+    "StatQuest: на странице /videos не найдено роликов",
+    "Two Minute Papers: на странице /videos не найдено роликов",
+    "Yannic Kilcher: на странице /videos не найдено роликов",
+    "ElectroBOOM: на странице /videos не найдено роликов",
+    "GreatScott!: на странице /videos не найдено роликов",
+    "Free Documentary: на странице /videos не найдено роликов",
+    "DW Documentary: на странице /videos не найдено роликов",
+    "Редакция: на странице /videos не найдено роликов",
+    "National Geographic: на странице /videos не найдено роликов",
+    "BBC Earth: на странице /videos не найдено роликов",
+    "Настоящее Время. Док: на странице /videos не найдено роликов"
+  ],
   "items": [
     {
-      "id": "demo_ru_07",
-      "title": "Демо: биология клетки — основы",
-      "channel": "Демо-канал · Обучение",
-      "channelId": "",
+      "id": "hWK0FngsT7A",
+      "title": "Что будет с Vert Dider?",
+      "channel": "Vert Dider",
+      "channelId": "UCY6zVRa3Km52bsBmpyQnk6A",
       "lang": "ru",
       "topic": "edu",
       "cats": [
-        "biology"
+        "science"
       ],
-      "duration": 1380,
-      "published": "2026-12-20T17:16:06.115Z",
-      "views": 58000,
-      "likes": 3600,
-      "thumb": "",
-      "url": "#",
-      "desc": "",
-      "demo": true,
-      "score": 93
+      "subs": [
+        "space",
+        "physics",
+        "biology",
+        "psychology"
+      ],
+      "duration": null,
+      "published": "2026-12-17T16:29:46+00:00",
+      "views": 206582,
+      "likes": 8986,
+      "thumb": "https://i.ytimg.com/vi/hWK0FngsT7A/mqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=hWK0FngsT7A",
+      "desc": "Поддержать Vert Dider: Если вы в России — https://boosty.to/vertdider Если вы не в России — https://www.patreon.com/vertdider С 1 января реклама в ТГ и YouTube будет запрещена. Нас поддерживают подписчики, часть средств мы получаем благода…",
+      "score": 84
     },
     {
-      "id": "demo_ru_08",
-      "title": "Демо: инженерное дело — расчёт балок и ферм",
-      "channel": "Демо-канал · Обучение",
-      "channelId": "",
+      "id": "kIK-0utQSj8",
+      "title": "Семью съели волки. Ненецкая писательница открыла школу в тундре",
+      "channel": "Настоящее Время. Док",
+      "channelId": "UCJ6Pq_rvhBWQW8sw7rYlkfw",
       "lang": "ru",
-      "topic": "edu",
+      "topic": "doc",
       "cats": [
-        "engineering"
+        "doc-history"
       ],
-      "duration": 2460,
-      "published": "2026-12-21T17:16:06.115Z",
-      "views": 67000,
-      "likes": 3800,
-      "thumb": "",
-      "url": "#",
-      "desc": "",
-      "demo": true,
-      "score": 92
+      "subs": [],
+      "duration": null,
+      "published": "2026-12-22T16:00:27+00:00",
+      "views": 38491,
+      "likes": 1394,
+      "thumb": "https://i.ytimg.com/vi/kIK-0utQSj8/mqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=kIK-0utQSj8",
+      "desc": "****************** Мнение авторов и героев программ может не совпадать с мнением редакции.",
+      "score": 82
     },
     {
-      "id": "demo_ru_05",
-      "title": "Демо: курс по высшей математике — пределы и производные",
-      "channel": "Демо-канал · Обучение",
-      "channelId": "",
+      "id": "6mVkzumVu18",
+      "title": "Школа в ямальской тундре для сирот и детей кочевников",
+      "channel": "Настоящее Время. Док",
+      "channelId": "UCJ6Pq_rvhBWQW8sw7rYlkfw",
+      "lang": "ru",
+      "topic": "doc",
+      "cats": [
+        "doc-history"
+      ],
+      "subs": [],
+      "duration": null,
+      "published": "2026-12-21T16:00:24+00:00",
+      "views": 77053,
+      "likes": 2660,
+      "thumb": "https://i.ytimg.com/vi/6mVkzumVu18/mqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=6mVkzumVu18",
+      "desc": "****************** Мнение авторов и героев программ может не совпадать с мнением редакции.",
+      "score": 81
+    },
+    {
+      "id": "S7guPtff_M8",
+      "title": "Русь до монголов: путешествие в страну городов, интриг и битв",
+      "channel": "Редакция",
+      "channelId": "UC1eFXmJNkjITxPFWTy6RsWg",
+      "lang": "ru",
+      "topic": "doc",
+      "cats": [
+        "doc-history"
+      ],
+      "subs": [],
+      "duration": null,
+      "published": "2026-12-24T09:40:16+00:00",
+      "views": 152592,
+      "likes": 3979,
+      "thumb": "https://i.ytimg.com/vi/S7guPtff_M8/mqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=S7guPtff_M8",
+      "desc": "Тысячу лет назад на иностранных картах Русь называлась Гардарикой — страной городов. Накануне вторжения Батыя она переживала бум каменного строительства: мастеров выписывали даже из Италии. 18+ НАСТОЯЩИЙ МАТЕРИАЛ (ИНФОРМАЦИЯ) ПРОИЗВЕДЕН, Р…",
+      "score": 80
+    },
+    {
+      "id": "9hVQlzHa054",
+      "title": "\"Откуда у людей деньги такие?\". Горнолыжный курорт в селе бывших золотодобытчиков",
+      "channel": "Настоящее Время. Док",
+      "channelId": "UCJ6Pq_rvhBWQW8sw7rYlkfw",
+      "lang": "ru",
+      "topic": "doc",
+      "cats": [
+        "doc-history"
+      ],
+      "subs": [],
+      "duration": null,
+      "published": "2026-12-19T16:00:07+00:00",
+      "views": 999735,
+      "likes": 24663,
+      "thumb": "https://i.ytimg.com/vi/9hVQlzHa054/mqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=9hVQlzHa054",
+      "desc": "****************** Мнение авторов и героев программ может не совпадать с мнением редакции.",
+      "score": 79
+    },
+    {
+      "id": "43UYf4-0gZI",
+      "title": "Прививка от опоясывающего лишая снижает риск деменции?",
+      "channel": "ПостНаука",
+      "channelId": "UCSPd93is2UQsd_jZ6yHBfqQ",
       "lang": "ru",
       "topic": "edu",
       "cats": [
-        "math",
+        "science",
         "courses"
       ],
-      "duration": 2700,
-      "published": "2026-12-21T17:16:06.115Z",
-      "views": 142000,
-      "likes": 7800,
-      "thumb": "",
-      "url": "#",
-      "desc": "",
-      "demo": true,
-      "score": 92
+      "subs": [
+        "physics",
+        "biology",
+        "psychology",
+        "earth"
+      ],
+      "duration": null,
+      "published": "2026-12-16T13:00:20+00:00",
+      "views": 1542,
+      "likes": 72,
+      "thumb": "https://i.ytimg.com/vi/43UYf4-0gZI/mqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=43UYf4-0gZI",
+      "desc": "Как устроены вирусы — разбираем с Леонидом Марголисом в подкасте «Мыслить как ученый»!",
+      "score": 78
     },
     {
-      "id": "demo_ru_01",
-      "title": "Демо: лекция по физике — от Ньютона к квантовой механике",
-      "channel": "Демо-канал · Обучение",
-      "channelId": "",
+      "id": "-CqEIPCpMHk",
+      "title": "Здесь металл от ракет падает с неба. Архангельская область",
+      "channel": "Настоящее Время. Док",
+      "channelId": "UCJ6Pq_rvhBWQW8sw7rYlkfw",
+      "lang": "ru",
+      "topic": "doc",
+      "cats": [
+        "doc-history"
+      ],
+      "subs": [],
+      "duration": null,
+      "published": "2026-12-24T16:00:17+00:00",
+      "views": 1604,
+      "likes": 57,
+      "thumb": "https://i.ytimg.com/vi/-CqEIPCpMHk/mqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=-CqEIPCpMHk",
+      "desc": "****************** Мнение авторов и героев программ может не совпадать с мнением редакции.",
+      "score": 78
+    },
+    {
+      "id": "9QKpI6JCXoM",
+      "title": "Тайные школы для девочек в Афганистане",
+      "channel": "Настоящее Время. Док",
+      "channelId": "UCJ6Pq_rvhBWQW8sw7rYlkfw",
+      "lang": "ru",
+      "topic": "doc",
+      "cats": [
+        "doc-history"
+      ],
+      "subs": [],
+      "duration": null,
+      "published": "2026-12-15T16:00:30+00:00",
+      "views": 8151,
+      "likes": 352,
+      "thumb": "https://i.ytimg.com/vi/9QKpI6JCXoM/mqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=9QKpI6JCXoM",
+      "desc": "****************** Мнение авторов и героев программ может не совпадать с мнением редакции.",
+      "score": 78
+    },
+    {
+      "id": "llbCoD_Orvg",
+      "title": "Почему алмазы прозрачные",
+      "channel": "Vert Dider",
+      "channelId": "UCY6zVRa3Km52bsBmpyQnk6A",
+      "lang": "ru",
+      "topic": "edu",
+      "cats": [
+        "science"
+      ],
+      "subs": [
+        "space",
+        "physics",
+        "biology",
+        "psychology"
+      ],
+      "duration": null,
+      "published": "2026-12-22T17:33:58+00:00",
+      "views": 10157,
+      "likes": 303,
+      "thumb": "https://i.ytimg.com/vi/llbCoD_Orvg/mqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=llbCoD_Orvg",
+      "desc": "Cмотрите полное видео в нашей озвучке «\"Призрачный шёпот\" — секретная технология ЦРУ или фантастика?» на YouTube-канале Vert Dider #vertdider #научпоп #veritasium",
+      "score": 77
+    },
+    {
+      "id": "u7P8qlM-UYE",
+      "title": "О чем ученые принципиально не спрашивают?",
+      "channel": "ПостНаука",
+      "channelId": "UCSPd93is2UQsd_jZ6yHBfqQ",
+      "lang": "ru",
+      "topic": "edu",
+      "cats": [
+        "science",
+        "courses"
+      ],
+      "subs": [
+        "physics",
+        "biology",
+        "psychology",
+        "earth"
+      ],
+      "duration": null,
+      "published": "2026-12-21T08:00:01+00:00",
+      "views": 4764,
+      "likes": 141,
+      "thumb": "https://i.ytimg.com/vi/u7P8qlM-UYE/mqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=u7P8qlM-UYE",
+      "desc": "Чем философское мышление отличается от научного? Разбираем с философом Дианой Гаспарян в подкасте «Мыслить как ученый»!",
+      "score": 75
+    },
+    {
+      "id": "wiNRQ-h17lg",
+      "title": "Григорий Явлинский о будущем легальной оппозиции, шансах на мир и переоценке реформ 90-х",
+      "channel": "Редакция",
+      "channelId": "UC1eFXmJNkjITxPFWTy6RsWg",
+      "lang": "ru",
+      "topic": "doc",
+      "cats": [
+        "doc-history"
+      ],
+      "subs": [],
+      "duration": null,
+      "published": "2026-12-23T10:48:11+00:00",
+      "views": 493825,
+      "likes": 7181,
+      "thumb": "https://i.ytimg.com/vi/wiNRQ-h17lg/mqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=wiNRQ-h17lg",
+      "desc": "Григорий Явлинский еще осенью призывал Россию и Украину к новогоднему перемирию 18+ НАСТОЯЩИЙ МАТЕРИАЛ (ИНФОРМАЦИЯ) ПРОИЗВЕДЕН, РАСПРОСТРАНЕН И (ИЛИ) НАПРАВЛЕН ИНОСТРАННЫМ АГЕНТОМ ПИВОВАРОВЫМ АЛЕКСЕЕМ ВЛАДИМИРОВИЧЕМ ЛИБО КАСАЕТСЯ ДЕЯТЕЛЬНО…",
+      "score": 75
+    },
+    {
+      "id": "PihwvhhQ7kM",
+      "title": "Редакция News: 252-я неделя",
+      "channel": "Редакция",
+      "channelId": "UC1eFXmJNkjITxPFWTy6RsWg",
+      "lang": "ru",
+      "topic": "doc",
+      "cats": [
+        "doc-history"
+      ],
+      "subs": [],
+      "duration": null,
+      "published": "2026-12-20T08:59:26+00:00",
+      "views": 1400004,
+      "likes": 24179,
+      "thumb": "https://i.ytimg.com/vi/PihwvhhQ7kM/mqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=PihwvhhQ7kM",
+      "desc": "Новая Редакция News! 18+ НАСТОЯЩИЙ МАТЕРИАЛ (ИНФОРМАЦИЯ) ПРОИЗВЕДЕН, РАСПРОСТРАНЕН И (ИЛИ) НАПРАВЛЕН ИНОСТРАННЫМ АГЕНТОМ ПИВОВАРОВЫМ АЛЕКСЕЕМ ВЛАДИМИРОВИЧЕМ ЛИБО КАСАЕТСЯ ДЕЯТЕЛЬНОСТИ ИНОСТРАННОГО АГЕНТА ПИВОВАРОВА АЛЕКСЕЯ ВЛАДИМИРОВИЧА Пу…",
+      "score": 75
+    },
+    {
+      "id": "nlyiM1PM6gc",
+      "title": "Self priming siphon",
+      "channel": "GetAClass — Физика",
+      "channelId": "UCgCaf4AnSr6-4AoTb3IcURg",
       "lang": "ru",
       "topic": "edu",
       "cats": [
         "physics"
       ],
-      "duration": 3120,
-      "published": "2026-12-22T17:16:06.115Z",
-      "views": 184000,
-      "likes": 9100,
-      "thumb": "",
-      "url": "#",
-      "desc": "",
-      "demo": true,
-      "score": 91
+      "subs": [],
+      "duration": null,
+      "published": "2026-12-22T22:30:07+00:00",
+      "views": 6350,
+      "likes": 159,
+      "thumb": "https://i.ytimg.com/vi/nlyiM1PM6gc/mqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=nlyiM1PM6gc",
+      "desc": "Thank you for your interest in our work! If you like what we do, please support our Patreon channel: https://www.patreon.com/GetAClass_eng Neural net translated",
+      "score": 74
     },
     {
-      "id": "demo_ru_02",
-      "title": "Демо: как устроен современный веб-стек",
-      "channel": "Демо-канал · Технологии",
-      "channelId": "",
+      "id": "tWt9J8FnQKE",
+      "title": "«Призрачный шёпот» — секретная технология ЦРУ или фантастика? [Veritasium]",
+      "channel": "Vert Dider",
+      "channelId": "UCY6zVRa3Km52bsBmpyQnk6A",
+      "lang": "ru",
+      "topic": "edu",
+      "cats": [
+        "science"
+      ],
+      "subs": [
+        "space",
+        "physics",
+        "biology",
+        "psychology"
+      ],
+      "duration": null,
+      "published": "2026-12-19T11:23:32+00:00",
+      "views": 323588,
+      "likes": 5887,
+      "thumb": "https://i.ytimg.com/vi/tWt9J8FnQKE/mqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=tWt9J8FnQKE",
+      "desc": "По вопросам рекламы: vertdider@blossom-agency.ru Поддержать проект можно по ссылкам: Если вы в России: https://boosty.to/vertdider Если вы не в России: https://www.patreon.com/VertDider Согласно статье в The New York Post, спецслужбы США м…",
+      "score": 74
+    },
+    {
+      "id": "Yu8_vKyoD3U",
+      "title": "Астраханка бесплатно подвозит детей. Регин – один из худших по качеству дорог и транспорта",
+      "channel": "Настоящее Время. Док",
+      "channelId": "UCJ6Pq_rvhBWQW8sw7rYlkfw",
+      "lang": "ru",
+      "topic": "doc",
+      "cats": [
+        "doc-history"
+      ],
+      "subs": [],
+      "duration": null,
+      "published": "2026-12-16T23:00:11+00:00",
+      "views": 7107,
+      "likes": 240,
+      "thumb": "https://i.ytimg.com/vi/Yu8_vKyoD3U/mqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=Yu8_vKyoD3U",
+      "desc": "****************** Мнение авторов и героев программ может не совпадать с мнением редакции.",
+      "score": 74
+    },
+    {
+      "id": "aKKPAMw0XPY",
+      "title": "Ни мостов, ни работы: как выживают в Астраханской области",
+      "channel": "Настоящее Время. Док",
+      "channelId": "UCJ6Pq_rvhBWQW8sw7rYlkfw",
+      "lang": "ru",
+      "topic": "doc",
+      "cats": [
+        "doc-history"
+      ],
+      "subs": [],
+      "duration": null,
+      "published": "2026-12-14T16:00:58+00:00",
+      "views": 78291,
+      "likes": 2335,
+      "thumb": "https://i.ytimg.com/vi/aKKPAMw0XPY/mqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=aKKPAMw0XPY",
+      "desc": "****************** Мнение авторов и героев программ может не совпадать с мнением редакции.",
+      "score": 74
+    },
+    {
+      "id": "cK4mLtZ4_Tk",
+      "title": "Можно ли представить, что вашего сознания нет?",
+      "channel": "ПостНаука",
+      "channelId": "UCSPd93is2UQsd_jZ6yHBfqQ",
+      "lang": "ru",
+      "topic": "edu",
+      "cats": [
+        "science",
+        "courses"
+      ],
+      "subs": [
+        "physics",
+        "biology",
+        "psychology",
+        "earth"
+      ],
+      "duration": null,
+      "published": "2026-12-11T08:00:27+00:00",
+      "views": 2190,
+      "likes": 92,
+      "thumb": "https://i.ytimg.com/vi/cK4mLtZ4_Tk/mqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=cK4mLtZ4_Tk",
+      "desc": "Почему мы обречены искать истину? Обсуждаем с философом Дианой Гаспарян в подкасте «Мыслить как ученый»!",
+      "score": 73
+    },
+    {
+      "id": "UqSkWxhfrVE",
+      "title": "Отшельник, живущий в ямальской тундре",
+      "channel": "Настоящее Время. Док",
+      "channelId": "UCJ6Pq_rvhBWQW8sw7rYlkfw",
+      "lang": "ru",
+      "topic": "doc",
+      "cats": [
+        "doc-history"
+      ],
+      "subs": [],
+      "duration": null,
+      "published": "2026-12-23T16:00:12+00:00",
+      "views": 105763,
+      "likes": 1411,
+      "thumb": "https://i.ytimg.com/vi/UqSkWxhfrVE/mqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=UqSkWxhfrVE",
+      "desc": "****************** Мнение авторов и героев программ может не совпадать с мнением редакции.",
+      "score": 73
+    },
+    {
+      "id": "xExZDySLqQU",
+      "title": "Бараки среди золота. Поселок Приисковый в Хакасии",
+      "channel": "Настоящее Время. Док",
+      "channelId": "UCJ6Pq_rvhBWQW8sw7rYlkfw",
+      "lang": "ru",
+      "topic": "doc",
+      "cats": [
+        "doc-history"
+      ],
+      "subs": [],
+      "duration": null,
+      "published": "2026-12-16T16:00:06+00:00",
+      "views": 24089,
+      "likes": 665,
+      "thumb": "https://i.ytimg.com/vi/xExZDySLqQU/mqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=xExZDySLqQU",
+      "desc": "****************** Мнение авторов и героев программ может не совпадать с мнением редакции.",
+      "score": 73
+    },
+    {
+      "id": "hDfg-dIFEcs",
+      "title": "Жизнь могла возникнуть до появления ДНК",
+      "channel": "ПостНаука",
+      "channelId": "UCSPd93is2UQsd_jZ6yHBfqQ",
+      "lang": "ru",
+      "topic": "edu",
+      "cats": [
+        "science",
+        "courses"
+      ],
+      "subs": [
+        "physics",
+        "biology",
+        "psychology",
+        "earth"
+      ],
+      "duration": null,
+      "published": "2026-12-18T08:00:32+00:00",
+      "views": 5766,
+      "likes": 161,
+      "thumb": "https://i.ytimg.com/vi/hDfg-dIFEcs/mqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=hDfg-dIFEcs",
+      "desc": "В какой момент неживое становится живым? Разбираем с Арменом Мулкиджаняном в подкасте «Мыслить как ученый»!",
+      "score": 72
+    },
+    {
+      "id": "k_2FcuaXigA",
+      "title": "Как основатель ВЧК возвращается в центр Москвы",
+      "channel": "Редакция",
+      "channelId": "UC1eFXmJNkjITxPFWTy6RsWg",
+      "lang": "ru",
+      "topic": "doc",
+      "cats": [
+        "doc-history"
+      ],
+      "subs": [],
+      "duration": null,
+      "published": "2026-12-22T08:08:16+00:00",
+      "views": 275523,
+      "likes": 3283,
+      "thumb": "https://i.ytimg.com/vi/k_2FcuaXigA/mqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=k_2FcuaXigA",
+      "desc": "Уже в следующему году памятник Феликсу Дзержинскому может вернуться на Лубянскую площадь в Москве 18+ НАСТОЯЩИЙ МАТЕРИАЛ (ИНФОРМАЦИЯ) ПРОИЗВЕДЕН, РАСПРОСТРАНЕН И (ИЛИ) НАПРАВЛЕН ИНОСТРАННЫМ АГЕНТОМ ПИВОВАРОВЫМ АЛЕКСЕЕМ ВЛАДИМИРОВИЧЕМ ЛИБО…",
+      "score": 72
+    },
+    {
+      "id": "6_xyLaaqrII",
+      "title": "Нейросети понимают, что их тестируют",
+      "channel": "ПостНаука",
+      "channelId": "UCSPd93is2UQsd_jZ6yHBfqQ",
+      "lang": "ru",
+      "topic": "edu",
+      "cats": [
+        "science",
+        "courses"
+      ],
+      "subs": [
+        "physics",
+        "biology",
+        "psychology",
+        "earth"
+      ],
+      "duration": null,
+      "published": "2026-12-20T08:00:22+00:00",
+      "views": 3767,
+      "likes": 90,
+      "thumb": "https://i.ytimg.com/vi/6_xyLaaqrII/mqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=6_xyLaaqrII",
+      "desc": "Почему нейросети могут поощрять антисоциальное поведение? Разбираем с Иваном Ямщиковым в подкасте «Мыслить как ученый»!",
+      "score": 71
+    },
+    {
+      "id": "w_1PsPt_BRE",
+      "title": "Редакция News: 251-я неделя",
+      "channel": "Редакция",
+      "channelId": "UC1eFXmJNkjITxPFWTy6RsWg",
+      "lang": "ru",
+      "topic": "doc",
+      "cats": [
+        "doc-history"
+      ],
+      "subs": [],
+      "duration": null,
+      "published": "2026-12-13T07:52:22+00:00",
+      "views": 1502298,
+      "likes": 26686,
+      "thumb": "https://i.ytimg.com/vi/w_1PsPt_BRE/mqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=w_1PsPt_BRE",
+      "desc": "Новая Редакция News! 18+ НАСТОЯЩИЙ МАТЕРИАЛ (ИНФОРМАЦИЯ) ПРОИЗВЕДЕН, РАСПРОСТРАНЕН И (ИЛИ) НАПРАВЛЕН ИНОСТРАННЫМ АГЕНТОМ ПИВОВАРОВЫМ АЛЕКСЕЕМ ВЛАДИМИРОВИЧЕМ ЛИБО КАСАЕТСЯ ДЕЯТЕЛЬНОСТИ ИНОСТРАННОГО АГЕНТА ПИВОВАРОВА АЛЕКСЕЯ ВЛАДИМИРОВИЧА Ос…",
+      "score": 71
+    },
+    {
+      "id": "jt6bMYJlqM8",
+      "title": "Unravelling the mysteries of the electromagnetic waves",
+      "channel": "GetAClass — Физика",
+      "channelId": "UCgCaf4AnSr6-4AoTb3IcURg",
+      "lang": "ru",
+      "topic": "edu",
+      "cats": [
+        "physics"
+      ],
+      "subs": [],
+      "duration": null,
+      "published": "2026-12-18T22:30:07+00:00",
+      "views": 1440,
+      "likes": 40,
+      "thumb": "https://i.ytimg.com/vi/jt6bMYJlqM8/mqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=jt6bMYJlqM8",
+      "desc": "We answer questions from our viewers and explain how it is that, in an electromagnetic wave, the electric and magnetic fields vary in phase with one another. Keywords: electromagnetic induction, magnetoelectric induction, Maxwell’s equatio…",
+      "score": 70
+    },
+    {
+      "id": "3vOnsr3StYs",
+      "title": "Загадка шести кварков",
+      "channel": "ПостНаука",
+      "channelId": "UCSPd93is2UQsd_jZ6yHBfqQ",
+      "lang": "ru",
+      "topic": "edu",
+      "cats": [
+        "science",
+        "courses"
+      ],
+      "subs": [
+        "physics",
+        "biology",
+        "psychology",
+        "earth"
+      ],
+      "duration": null,
+      "published": "2026-12-14T08:00:19+00:00",
+      "views": 47127,
+      "likes": 1118,
+      "thumb": "https://i.ytimg.com/vi/3vOnsr3StYs/mqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=3vOnsr3StYs",
+      "desc": "Как Вселенная стала лабораторией для физиков? Обсуждаем с Дмитрием Казаковым в подкасте «Мыслить как ученый»!",
+      "score": 70
+    },
+    {
+      "id": "A6-JhmDoHeA",
+      "title": "Главный конкурент Зеленского возвращается в Киев",
+      "channel": "Редакция",
+      "channelId": "UC1eFXmJNkjITxPFWTy6RsWg",
+      "lang": "ru",
+      "topic": "doc",
+      "cats": [
+        "doc-history"
+      ],
+      "subs": [],
+      "duration": null,
+      "published": "2026-12-19T16:40:09+00:00",
+      "views": 916847,
+      "likes": 6938,
+      "thumb": "https://i.ytimg.com/vi/A6-JhmDoHeA/mqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=A6-JhmDoHeA",
+      "desc": "Экс-главком ВСУ Валерий Залужный, известный своими президентскими амбициями, неожиданно ушел в отставку с поста посла в Великобритании, не предупредив об этом Киев 18+ НАСТОЯЩИЙ МАТЕРИАЛ (ИНФОРМАЦИЯ) ПРОИЗВЕДЕН, РАСПРОСТРАНЕН И (ИЛИ) НАПРА…",
+      "score": 70
+    },
+    {
+      "id": "LVh_pvT2C-8",
+      "title": "Vortex trap",
+      "channel": "GetAClass — Физика",
+      "channelId": "UCgCaf4AnSr6-4AoTb3IcURg",
+      "lang": "ru",
+      "topic": "edu",
+      "cats": [
+        "physics"
+      ],
+      "subs": [],
+      "duration": null,
+      "published": "2026-12-11T22:30:16+00:00",
+      "views": 1097,
+      "likes": 39,
+      "thumb": "https://i.ytimg.com/vi/LVh_pvT2C-8/mqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=LVh_pvT2C-8",
+      "desc": "A blower hose is inserted into one end of the pipe, creating a swirling air flow inside it. A table tennis ball thrown into the pipe does not fly back out, but spins up to high speeds as it rolls along the inside wall of the pipe. Key word…",
+      "score": 69
+    },
+    {
+      "id": "e_W1SXPZDj8",
+      "title": "Анализ ДНК в криминалистике",
+      "channel": "Vert Dider",
+      "channelId": "UCY6zVRa3Km52bsBmpyQnk6A",
+      "lang": "ru",
+      "topic": "edu",
+      "cats": [
+        "science"
+      ],
+      "subs": [
+        "space",
+        "physics",
+        "biology",
+        "psychology"
+      ],
+      "duration": null,
+      "published": "2026-12-14T17:15:26+00:00",
+      "views": 10065,
+      "likes": 256,
+      "thumb": "https://i.ytimg.com/vi/e_W1SXPZDj8/mqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=e_W1SXPZDj8",
+      "desc": "Cмотрите полное видео в нашей озвучке «Можно ли доверять отпечаткам пальцев? [Veritasium]» на YouTube-канале Vert Dider #vertdider #научпоп #veritasium",
+      "score": 69
+    },
+    {
+      "id": "nPTzn-ipF8U",
+      "title": "Как бывшие супруги поругались из-за человеческих тел",
+      "channel": "Редакция",
+      "channelId": "UC1eFXmJNkjITxPFWTy6RsWg",
+      "lang": "ru",
+      "topic": "doc",
+      "cats": [
+        "doc-history"
+      ],
+      "subs": [],
+      "duration": null,
+      "published": "2026-12-17T13:00:02+00:00",
+      "views": 565777,
+      "likes": 5739,
+      "thumb": "https://i.ytimg.com/vi/nPTzn-ipF8U/mqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=nPTzn-ipF8U",
+      "desc": "Россия занимает второе место в мире по числу людей, которые решили заморозить себя до лучших времен 18+ НАСТОЯЩИЙ МАТЕРИАЛ (ИНФОРМАЦИЯ) ПРОИЗВЕДЕН, РАСПРОСТРАНЕН И (ИЛИ) НАПРАВЛЕН ИНОСТРАННЫМ АГЕНТОМ ПИВОВАРОВЫМ АЛЕКСЕЕМ ВЛАДИМИРОВИЧЕМ ЛИБ…",
+      "score": 69
+    },
+    {
+      "id": "f1m4EBUJPXI",
+      "title": "Трамп взялся за Остров Свободы. Что будет делать Россия?",
+      "channel": "Редакция",
+      "channelId": "UC1eFXmJNkjITxPFWTy6RsWg",
+      "lang": "ru",
+      "topic": "doc",
+      "cats": [
+        "doc-history"
+      ],
+      "subs": [],
+      "duration": null,
+      "published": "2026-12-16T12:00:25+00:00",
+      "views": 944210,
+      "likes": 9086,
+      "thumb": "https://i.ytimg.com/vi/f1m4EBUJPXI/mqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=f1m4EBUJPXI",
+      "desc": "В ближайшие дни США могут начать военную операцию на Кубе: Вашингтон уже предложил кубинской верхушке покинуть страну и отправиться в изгнание в Турцию 18+ НАСТОЯЩИЙ МАТЕРИАЛ (ИНФОРМАЦИЯ) ПРОИЗВЕДЕН, РАСПРОСТРАНЕН И (ИЛИ) НАПРАВЛЕН ИНОСТРА…",
+      "score": 69
+    },
+    {
+      "id": "V8-m0uJWGXc",
+      "title": "Путин снова разругался с Европой и другие итоги Флориды",
+      "channel": "Редакция",
+      "channelId": "UC1eFXmJNkjITxPFWTy6RsWg",
+      "lang": "ru",
+      "topic": "doc",
+      "cats": [
+        "doc-history"
+      ],
+      "subs": [],
+      "duration": null,
+      "published": "2026-12-15T16:15:35+00:00",
+      "views": 949824,
+      "likes": 9743,
+      "thumb": "https://i.ytimg.com/vi/V8-m0uJWGXc/mqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=V8-m0uJWGXc",
+      "desc": "Европейские лидеры готовились дать Владимиру Путину «вербальный бой» в Майами 18+ НАСТОЯЩИЙ МАТЕРИАЛ (ИНФОРМАЦИЯ) ПРОИЗВЕДЕН, РАСПРОСТРАНЕН И (ИЛИ) НАПРАВЛЕН ИНОСТРАННЫМ АГЕНТОМ ПИВОВАРОВЫМ АЛЕКСЕЕМ ВЛАДИМИРОВИЧЕМ ЛИБО КАСАЕТСЯ ДЕЯТЕЛЬНОСТ…",
+      "score": 69
+    },
+    {
+      "id": "yTTCs8oocfE",
+      "title": "Реальные вопросы россиян к Путину | ПЕРЕКРЕСТОК",
+      "channel": "Настоящее Время. Док",
+      "channelId": "UCJ6Pq_rvhBWQW8sw7rYlkfw",
+      "lang": "ru",
+      "topic": "doc",
+      "cats": [
+        "doc-history"
+      ],
+      "subs": [],
+      "duration": null,
+      "published": "2026-12-18T16:00:21+00:00",
+      "views": 460829,
+      "likes": 3826,
+      "thumb": "https://i.ytimg.com/vi/yTTCs8oocfE/mqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=yTTCs8oocfE",
+      "desc": "Война, бюджет и повседневные проблемы россиян, о чём говорили жители Петербурга, Пскова и других крупных городов страны во время прямой линии Владимира Путина? Прохожие рассказывали о проблемах, с которыми сталкиваются каждый день: жаловал…",
+      "score": 69
+    },
+    {
+      "id": "bTCeQk3i54Y",
+      "title": "Человек перестает быть венцом творения?",
+      "channel": "ПостНаука",
+      "channelId": "UCSPd93is2UQsd_jZ6yHBfqQ",
+      "lang": "ru",
+      "topic": "edu",
+      "cats": [
+        "science",
+        "courses"
+      ],
+      "subs": [
+        "physics",
+        "biology",
+        "psychology",
+        "earth"
+      ],
+      "duration": null,
+      "published": "2026-12-23T07:00:23+00:00",
+      "views": 1802,
+      "likes": 31,
+      "thumb": "https://i.ytimg.com/vi/bTCeQk3i54Y/mqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=bTCeQk3i54Y",
+      "desc": "Что будет с человеком после появления сверхинтеллекта? Обсуждаем с физиком-экспериментатором Александром Львовским!",
+      "score": 68
+    },
+    {
+      "id": "WbRaPGlxJfY",
+      "title": "Оптические нейросети, квантовое зрение и будущее ИИ — Александр Львовский | Мыслить как ученый #73",
+      "channel": "ПостНаука",
+      "channelId": "UCSPd93is2UQsd_jZ6yHBfqQ",
+      "lang": "ru",
+      "topic": "edu",
+      "cats": [
+        "science",
+        "courses"
+      ],
+      "subs": [
+        "physics",
+        "biology",
+        "psychology",
+        "earth"
+      ],
+      "duration": null,
+      "published": "2026-12-22T13:05:02+00:00",
+      "views": 12186,
+      "likes": 153,
+      "thumb": "https://i.ytimg.com/vi/WbRaPGlxJfY/mqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=WbRaPGlxJfY",
+      "desc": "Почему цифровые вычисления приближаются к энергетическому пределу и как свет может помочь его преодолеть? Обсуждаем с Александром Львовским — физиком-экспериментатором, специалистом по квантовой оптике, профессором Оксфордского университет…",
+      "score": 68
+    },
+    {
+      "id": "ASpkplqwrNg",
+      "title": "Следы укусов в криминалистике",
+      "channel": "Vert Dider",
+      "channelId": "UCY6zVRa3Km52bsBmpyQnk6A",
+      "lang": "ru",
+      "topic": "edu",
+      "cats": [
+        "science"
+      ],
+      "subs": [
+        "space",
+        "physics",
+        "biology",
+        "psychology"
+      ],
+      "duration": null,
+      "published": "2026-12-15T14:01:36+00:00",
+      "views": 11096,
+      "likes": 247,
+      "thumb": "https://i.ytimg.com/vi/ASpkplqwrNg/mqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=ASpkplqwrNg",
+      "desc": "Cмотрите полное видео в нашей озвучке «Можно ли доверять отпечаткам пальцев? [Veritasium]» на YouTube-канале Vert Dider #vertdider #научпоп #veritasium",
+      "score": 68
+    },
+    {
+      "id": "KRU2cBlrZXY",
+      "title": "Волосы в криминалистике",
+      "channel": "Vert Dider",
+      "channelId": "UCY6zVRa3Km52bsBmpyQnk6A",
+      "lang": "ru",
+      "topic": "edu",
+      "cats": [
+        "science"
+      ],
+      "subs": [
+        "space",
+        "physics",
+        "biology",
+        "psychology"
+      ],
+      "duration": null,
+      "published": "2026-12-07T16:38:58+00:00",
+      "views": 11441,
+      "likes": 369,
+      "thumb": "https://i.ytimg.com/vi/KRU2cBlrZXY/mqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=KRU2cBlrZXY",
+      "desc": "Cмотрите полное видео в нашей озвучке «Можно ли доверять отпечаткам пальцев? [Veritasium]» на YouTube-канале Vert Dider #vertdider #научпоп #veritasium",
+      "score": 68
+    },
+    {
+      "id": "1bWBZP_85n4",
+      "title": "Интернет по счетчику: сколько и за что придется доплачивать?",
+      "channel": "Редакция",
+      "channelId": "UC1eFXmJNkjITxPFWTy6RsWg",
+      "lang": "ru",
+      "topic": "doc",
+      "cats": [
+        "doc-history"
+      ],
+      "subs": [],
+      "duration": null,
+      "published": "2026-12-14T16:50:06+00:00",
+      "views": 768242,
+      "likes": 9161,
+      "thumb": "https://i.ytimg.com/vi/1bWBZP_85n4/mqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=1bWBZP_85n4",
+      "desc": "Россиянам придется доплачивать за зарубежный интернет-трафик 18+ НАСТОЯЩИЙ МАТЕРИАЛ (ИНФОРМАЦИЯ) ПРОИЗВЕДЕН, РАСПРОСТРАНЕН И (ИЛИ) НАПРАВЛЕН ИНОСТРАННЫМ АГЕНТОМ ПИВОВАРОВЫМ АЛЕКСЕЕМ ВЛАДИМИРОВИЧЕМ ЛИБО КАСАЕТСЯ ДЕЯТЕЛЬНОСТИ ИНОСТРАННОГО АГ…",
+      "score": 68
+    },
+    {
+      "id": "3Jj0IGX4_Og",
+      "title": "Кремний мог бы стать основой жизни?",
+      "channel": "ПостНаука",
+      "channelId": "UCSPd93is2UQsd_jZ6yHBfqQ",
+      "lang": "ru",
+      "topic": "edu",
+      "cats": [
+        "science",
+        "courses"
+      ],
+      "subs": [
+        "physics",
+        "biology",
+        "psychology",
+        "earth"
+      ],
+      "duration": null,
+      "published": "2026-12-13T08:00:09+00:00",
+      "views": 3056,
+      "likes": 82,
+      "thumb": "https://i.ytimg.com/vi/3Jj0IGX4_Og/mqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=3Jj0IGX4_Og",
+      "desc": "Обсуждаем поиски внеземной жизни с астрономом Дмитрием Вибе в выпуске подкаста «Мыслить как ученый»!",
+      "score": 67
+    },
+    {
+      "id": "ZkdvERnyM18",
+      "title": "Стоит ли доверять уликам? [Veritasium]",
+      "channel": "Vert Dider",
+      "channelId": "UCY6zVRa3Km52bsBmpyQnk6A",
+      "lang": "ru",
+      "topic": "edu",
+      "cats": [
+        "science"
+      ],
+      "subs": [
+        "space",
+        "physics",
+        "biology",
+        "psychology"
+      ],
+      "duration": null,
+      "published": "2026-12-04T16:16:42+00:00",
+      "views": 297734,
+      "likes": 5819,
+      "thumb": "https://i.ytimg.com/vi/ZkdvERnyM18/mqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=ZkdvERnyM18",
+      "desc": "Бесплатная демоверсия языковой игры от Vert Dider доступна здесь: https://t.me/+J1Qwz_ckufllYjEy Если понравится, подписывайтесь на лот с новой игрой каждый месяц: Boosty https://boosty.to/vertdider/purchase/4142757?ssource=DIRECT&share=su…",
+      "score": 65
+    },
+    {
+      "id": "NpQKRVzb980",
+      "title": "Максим Шевченко о загадочном самолете США, новом русском дворянстве, сделке с ЕС и сериале «Сталин»",
+      "channel": "Редакция",
+      "channelId": "UC1eFXmJNkjITxPFWTy6RsWg",
+      "lang": "ru",
+      "topic": "doc",
+      "cats": [
+        "doc-history"
+      ],
+      "subs": [],
+      "duration": null,
+      "published": "2026-12-09T11:19:32+00:00",
+      "views": 1112788,
+      "likes": 12285,
+      "thumb": "https://i.ytimg.com/vi/NpQKRVzb980/mqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=NpQKRVzb980",
+      "desc": "Последние дни мы наблюдали за таинственным спецбортом Минюста США, который дважды прилетал в Россию. Журналисты несколько раз спрашивали о нем Дмитрия Пескова, но тот не стал что-либо комментировать. 18+ НАСТОЯЩИЙ МАТЕРИАЛ (ИНФОРМАЦИЯ) ПРО…",
+      "score": 65
+    },
+    {
+      "id": "zgYpr2J3P1c",
+      "title": "Новые тарифы на отопление в Латвии | БАЛТИЙСКИЙ ПУТЬ",
+      "channel": "Настоящее Время. Док",
+      "channelId": "UCJ6Pq_rvhBWQW8sw7rYlkfw",
+      "lang": "ru",
+      "topic": "doc",
+      "cats": [
+        "doc-history"
+      ],
+      "subs": [],
+      "duration": null,
+      "published": "2026-12-20T07:00:03+00:00",
+      "views": 23269,
+      "likes": 171,
+      "thumb": "https://i.ytimg.com/vi/zgYpr2J3P1c/mqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=zgYpr2J3P1c",
+      "desc": "В Латвии вступили в силу новые тарифы на отопление. В Риге стоимость тепла вырастет почти на 20%. Как изменятся расходы жителей Литвы и Эстонии и почему растут цены на отопление? Как жители страны справляются с подорожанием цен на продукты…",
+      "score": 65
+    },
+    {
+      "id": "yjsuIcjl0QA",
+      "title": "Что выбрать? Отсматриваем озвучку Veritasium про парадокс Ньюкома [Vert Dider]",
+      "channel": "Vert Dider",
+      "channelId": "UCY6zVRa3Km52bsBmpyQnk6A",
+      "lang": "ru",
+      "topic": "edu",
+      "cats": [
+        "science"
+      ],
+      "subs": [
+        "space",
+        "physics",
+        "biology",
+        "psychology"
+      ],
+      "duration": null,
+      "published": "2026-12-20T22:44:48+00:00",
+      "views": 42928,
+      "likes": 102,
+      "thumb": "https://i.ytimg.com/vi/yjsuIcjl0QA/mqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=yjsuIcjl0QA",
+      "desc": "Задонатить на переводы: https://www.donationalerts.com/r/vert_dider Если вы в России: https://boosty.to/vertdider Если вы не в России: https://www.patreon.com/VertDider Добро пожаловать на стрим Vert Dider! Смотрим черновик озвучки, обсужд…",
+      "score": 64
+    },
+    {
+      "id": "Bofv091k9VE",
+      "title": "\"Надеждой все живут\". Краматорск сегодня",
+      "channel": "Настоящее Время. Док",
+      "channelId": "UCJ6Pq_rvhBWQW8sw7rYlkfw",
+      "lang": "ru",
+      "topic": "doc",
+      "cats": [
+        "doc-history"
+      ],
+      "subs": [],
+      "duration": null,
+      "published": "2026-12-11T16:40:25+00:00",
+      "views": 82243,
+      "likes": 1097,
+      "thumb": "https://i.ytimg.com/vi/Bofv091k9VE/mqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=Bofv091k9VE",
+      "desc": "****************** Мнение авторов и героев программ может не совпадать с мнением редакции.",
+      "score": 64
+    },
+    {
+      "id": "AwF9wcIPdp8",
+      "title": "Вирусы человека, скрытые инфекции и лечение ВИЧ — Леонид Марголис | Мыслить как ученый #72",
+      "channel": "ПостНаука",
+      "channelId": "UCSPd93is2UQsd_jZ6yHBfqQ",
+      "lang": "ru",
+      "topic": "edu",
+      "cats": [
+        "science",
+        "courses"
+      ],
+      "subs": [
+        "physics",
+        "biology",
+        "psychology",
+        "earth"
+      ],
+      "duration": null,
+      "published": "2026-12-15T13:00:48+00:00",
+      "views": 30390,
+      "likes": 307,
+      "thumb": "https://i.ytimg.com/vi/AwF9wcIPdp8/mqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=AwF9wcIPdp8",
+      "desc": "Как устроены вирусы и почему одни из них вызывают тяжелые заболевания, а присутствия других мы даже не замечаем? Обсуждаем с доктором биологических наук, профессором Леонидом Марголисом. Говорим об эволюционных стратегиях вирусов: почему и…",
+      "score": 63
+    },
+    {
+      "id": "-Ism4LJqF1w",
+      "title": "Мы не сможем вылечить все генетические заболевания?",
+      "channel": "ПостНаука",
+      "channelId": "UCSPd93is2UQsd_jZ6yHBfqQ",
+      "lang": "ru",
+      "topic": "edu",
+      "cats": [
+        "science",
+        "courses"
+      ],
+      "subs": [
+        "physics",
+        "biology",
+        "psychology",
+        "earth"
+      ],
+      "duration": null,
+      "published": "2026-12-09T14:00:22+00:00",
+      "views": 1681,
+      "likes": 44,
+      "thumb": "https://i.ytimg.com/vi/-Ism4LJqF1w/mqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=-Ism4LJqF1w",
+      "desc": "Какие генетические заболевания уже научились лечить? Разбираем с нейробиологом Димой Кузьминым в подкасте «Мыслить как ученый»!",
+      "score": 63
+    },
+    {
+      "id": "f9lV3J9Awro",
+      "title": "Чёрные дыры в вопросах и ответах. Часть 2 [Fraser Cain]",
+      "channel": "Vert Dider",
+      "channelId": "UCY6zVRa3Km52bsBmpyQnk6A",
+      "lang": "ru",
+      "topic": "edu",
+      "cats": [
+        "science"
+      ],
+      "subs": [
+        "space",
+        "physics",
+        "biology",
+        "psychology"
+      ],
+      "duration": null,
+      "published": "2026-12-11T14:35:10+00:00",
+      "views": 87632,
+      "likes": 1040,
+      "thumb": "https://i.ytimg.com/vi/f9lV3J9Awro/mqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=f9lV3J9Awro",
+      "desc": "▶️ Как устроено дообучение нейросетей Яндекса — документальный фильм об ИИ-тренерах, которые оценивают ответы моделей и готовят для них обучающие данные https://clck.ru/3XYZdj По вопросам рекламы: vertdider@blossom-agency.ru Поддержать про…",
+      "score": 63
+    },
+    {
+      "id": "gWspEYwvRcM",
+      "title": "Kolmogorov spectrum",
+      "channel": "GetAClass — Физика",
+      "channelId": "UCgCaf4AnSr6-4AoTb3IcURg",
+      "lang": "ru",
+      "topic": "edu",
+      "cats": [
+        "physics"
+      ],
+      "subs": [],
+      "duration": null,
+      "published": "2026-12-04T22:30:09+00:00",
+      "views": 1031,
+      "likes": 28,
+      "thumb": "https://i.ytimg.com/vi/gWspEYwvRcM/mqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=gWspEYwvRcM",
+      "desc": "In 1941, Andrei Kolmogorov and Alexander Obukhov developed the first statistical model of turbulence, which we discuss in this video. Keywords: Kolmogorov cascade, vortex filaments. Thank you for your interest in our work! If you like what…",
+      "score": 60
+    },
+    {
+      "id": "ieOyrzyzFXM",
+      "title": "🎮 Научпоп + английский: перезапуск нашей языковой игры",
+      "channel": "Vert Dider",
+      "channelId": "UCY6zVRa3Km52bsBmpyQnk6A",
+      "lang": "ru",
+      "topic": "edu",
+      "cats": [
+        "science"
+      ],
+      "subs": [
+        "space",
+        "physics",
+        "biology",
+        "psychology"
+      ],
+      "duration": null,
+      "published": "2026-12-01T17:48:09+00:00",
+      "views": 5024,
+      "likes": 100,
+      "thumb": "https://i.ytimg.com/vi/ieOyrzyzFXM/mqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=ieOyrzyzFXM",
+      "desc": "Помните, мы делали языковую игру по ролику про тёмную материю? Мы учли обратную связь, обновили механику и сделали этот формат постоянным на Patreon и Boosty! Теперь всем подписчикам соответствующего уровня каждый месяц будет открываться и…",
+      "score": 57
+    },
+    {
+      "id": "FnGPof9PCwA",
+      "title": "Управление живой клеткой, оптогенетика и генная терапия — Дима Кузьмин | Мыслить как ученый #71",
+      "channel": "ПостНаука",
+      "channelId": "UCSPd93is2UQsd_jZ6yHBfqQ",
+      "lang": "ru",
+      "topic": "edu",
+      "cats": [
+        "science",
+        "courses"
+      ],
+      "subs": [
+        "physics",
+        "biology",
+        "psychology",
+        "earth"
+      ],
+      "duration": null,
+      "published": "2026-12-08T13:00:16+00:00",
+      "views": 48576,
+      "likes": 144,
+      "thumb": "https://i.ytimg.com/vi/FnGPof9PCwA/mqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=FnGPof9PCwA",
+      "desc": "Как ученые научились управлять живыми клетками и какие возможности это открывает для медицины? Обсуждаем с Димой Кузьминым — нейробиологом, адъюнкт-профессором медицины Йельского университета, основателем и управляющим партнером венчурного…",
+      "score": 56
+    },
+    {
+      "id": "A1BJAEojlDE",
+      "title": "Ответ хейтерам от Фрейзера Кейна",
+      "channel": "Vert Dider",
+      "channelId": "UCY6zVRa3Km52bsBmpyQnk6A",
+      "lang": "ru",
+      "topic": "edu",
+      "cats": [
+        "science"
+      ],
+      "subs": [
+        "space",
+        "physics",
+        "biology",
+        "psychology"
+      ],
+      "duration": null,
+      "published": "2026-11-27T16:31:25+00:00",
+      "views": 10954,
+      "likes": 180,
+      "thumb": "https://i.ytimg.com/vi/A1BJAEojlDE/mqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=A1BJAEojlDE",
+      "desc": "Cмотрите полное видео в нашей озвучке «Чёрные дыры: 300 вопросов и ответов. Часть #1 (1-23)» на YouTube-канале Vert Dider #vertdider #научпоп #FraserCain",
+      "score": 55
+    },
+    {
+      "id": "NguiVx5VJV8",
+      "title": "Чёрные дыры в вопросах и ответах, I (вопросы 1-23) [Fraser Cain]",
+      "channel": "Vert Dider",
+      "channelId": "UCY6zVRa3Km52bsBmpyQnk6A",
+      "lang": "ru",
+      "topic": "edu",
+      "cats": [
+        "science"
+      ],
+      "subs": [
+        "space",
+        "physics",
+        "biology",
+        "psychology"
+      ],
+      "duration": null,
+      "published": "2026-11-23T11:17:25+00:00",
+      "views": 239690,
+      "likes": 3183,
+      "thumb": "https://i.ytimg.com/vi/NguiVx5VJV8/mqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=NguiVx5VJV8",
+      "desc": "4dev.cоm — один договор вместо сотен для международной команды подрядчиков: https://lets4dev.com/?utm_source=influencer&utm_medium=youtube&utm_campaign=youtube_2026&utm_content=VertDiderScience По вопросам рекламы: vertdider@blossom-agency…",
+      "score": 55
+    },
+    {
+      "id": "uE-brkO9nIg",
+      "title": "Был ли Моцарт вундеркиндом | Лекция из курса «Главные вопросы о Моцарте»",
+      "channel": "Arzamas",
+      "channelId": "UCVgvnGSFU41kIhEc09aztEg",
+      "lang": "ru",
+      "topic": "edu",
+      "cats": [
+        "humanities",
+        "history"
+      ],
+      "subs": [],
+      "duration": null,
+      "published": "2026-11-26T06:00:37+00:00",
+      "views": 19273,
+      "likes": 214,
+      "thumb": "https://i.ytimg.com/vi/uE-brkO9nIg/mqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=uE-brkO9nIg",
+      "desc": "Почему имя композитора стало нарицательным, а с ним самим сравнивают всех одаренных детей; как он относился к вещам, деньгам, коллегам, женщинам и работе и какую роль сыграл Пушкин в создании его посмертного образа. Музыковед Ирина Сусидко…",
+      "score": 52
+    },
+    {
+      "id": "Bbt7MK05qe0",
+      "title": "El motor eléctrico más sencillo",
+      "channel": "GetAClass — Физика",
+      "channelId": "UCgCaf4AnSr6-4AoTb3IcURg",
+      "lang": "ru",
+      "topic": "edu",
+      "cats": [
+        "physics"
+      ],
+      "subs": [],
+      "duration": null,
+      "published": "2026-11-30T22:30:26+00:00",
+      "views": 3127,
+      "likes": 23,
+      "thumb": "https://i.ytimg.com/vi/Bbt7MK05qe0/mqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=Bbt7MK05qe0",
+      "desc": "Cualquiera puede construir este sencillo modelo de motor eléctrico de corriente continua. Palabras clave: fuerza de Ampère, colector ¡Gracias por tu interés en nuestro trabajo! Si te gusta lo que hacemos, te agradeceríamos tu apoyo en nues…",
+      "score": 50
+    },
+    {
+      "id": "5EiYMPan6e8",
+      "title": "Cartesian diver",
+      "channel": "GetAClass — Физика",
+      "channelId": "UCgCaf4AnSr6-4AoTb3IcURg",
+      "lang": "ru",
+      "topic": "edu",
+      "cats": [
+        "physics"
+      ],
+      "subs": [],
+      "duration": null,
+      "published": "2026-11-24T22:30:29+00:00",
+      "views": 1633,
+      "likes": 25,
+      "thumb": "https://i.ytimg.com/vi/5EiYMPan6e8/mqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=5EiYMPan6e8",
+      "desc": "Thank you for your interest in our work! If you like what we do, please support our Patreon channel: https://www.patreon.com/GetAClass_eng Neural net translated",
+      "score": 50
+    },
+    {
+      "id": "CckUHXJ-pJA",
+      "title": "Mirages",
+      "channel": "GetAClass — Физика",
+      "channelId": "UCgCaf4AnSr6-4AoTb3IcURg",
+      "lang": "ru",
+      "topic": "edu",
+      "cats": [
+        "physics"
+      ],
+      "subs": [],
+      "duration": null,
+      "published": "2026-11-29T22:30:32+00:00",
+      "views": 1241,
+      "likes": 11,
+      "thumb": "https://i.ytimg.com/vi/CckUHXJ-pJA/mqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=CckUHXJ-pJA",
+      "desc": "Thank you for your interest in our work! If you like what we do, please support our Patreon channel: https://www.patreon.com/GetAClass_eng Neural net translated",
+      "score": 49
+    },
+    {
+      "id": "aBccK44meG0",
+      "title": "Евгений Марголит: «Заниматься такими вещами, как киноведение, — это слегка сдуру» (18+)",
+      "channel": "Arzamas",
+      "channelId": "UCVgvnGSFU41kIhEc09aztEg",
+      "lang": "ru",
+      "topic": "edu",
+      "cats": [
+        "humanities",
+        "history"
+      ],
+      "subs": [],
+      "duration": null,
+      "published": "2026-11-24T06:14:46+00:00",
+      "views": 16313,
+      "likes": 131,
+      "thumb": "https://i.ytimg.com/vi/aBccK44meG0/mqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=aBccK44meG0",
+      "desc": "Герой нового выпуска серии «Ученый совет» — киновед Евгений Марголит. Евгений Яковлевич рассказывает о родителях — советских праведниках, друзьях, заменивших учителей, фильмах, которые сделали его синефилом, страхе перед собственным голосо…",
+      "score": 49
+    },
+    {
+      "id": "lRkIbVWcpg4",
+      "title": "Java Concurrency для начинающих: как работают потоки",
+      "channel": "Loftblog",
+      "channelId": "UCIIt69f5D44s2cdb9vXQNzA",
       "lang": "ru",
       "topic": "tech",
       "cats": [
         "programming"
       ],
-      "duration": 1980,
-      "published": "2026-12-19T17:16:06.115Z",
-      "views": 96000,
-      "likes": 5400,
-      "thumb": "",
-      "url": "#",
-      "desc": "",
-      "demo": true,
-      "score": 91
+      "subs": [],
+      "duration": null,
+      "published": "2024-01-26T10:44:59+00:00",
+      "views": 14475,
+      "likes": 2405,
+      "thumb": "https://i.ytimg.com/vi/lRkIbVWcpg4/mqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=lRkIbVWcpg4",
+      "desc": "Видеоурок Java Concurrency – это руководство для начинающих, желающих освоить работу с потоками в Java. Основная цель видео – облегчить изучение темы многопоточности и дать понимание, как она используется на практике. Автор видео: Яонис Па…",
+      "score": 44
     },
     {
-      "id": "demo_ru_06",
-      "title": "Демо: история инженерного дела",
-      "channel": "Демо-канал · Обучение",
-      "channelId": "",
+      "id": "ShVIAUCRHis",
+      "title": "Настоящий домострой: как жили русские крестьяне | Вторая лекция курса",
+      "channel": "Arzamas",
+      "channelId": "UCVgvnGSFU41kIhEc09aztEg",
       "lang": "ru",
       "topic": "edu",
       "cats": [
+        "humanities",
         "history"
       ],
-      "duration": 1800,
-      "published": "2026-12-17T17:16:06.115Z",
-      "views": 77000,
-      "likes": 4200,
-      "thumb": "",
-      "url": "#",
-      "desc": "",
-      "demo": true,
-      "score": 88
+      "subs": [],
+      "duration": null,
+      "published": "2026-10-30T08:13:36+00:00",
+      "views": 46196,
+      "likes": 490,
+      "thumb": "https://i.ytimg.com/vi/ShVIAUCRHis/mqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=ShVIAUCRHis",
+      "desc": "Почему инструкция по ведению хозяйства стала символом патриархального порядка, что мы знаем о народных обычаях и как они изменились в XX веке. Фольклорист Андрей Мороз прочитал для Arzamas четыре лекции: — Что такое «Домострой» — Вековой п…",
+      "score": 42
     },
     {
-      "id": "demo_ru_04",
-      "title": "Демо: BIM в промышленном строительстве",
-      "channel": "Демо-канал · Технологии",
-      "channelId": "",
+      "id": "VJE-I7CT820",
+      "title": "Идемпотентный запрос // Backend Go",
+      "channel": "Loftblog",
+      "channelId": "UCIIt69f5D44s2cdb9vXQNzA",
       "lang": "ru",
       "topic": "tech",
       "cats": [
-        "bim"
+        "programming"
       ],
-      "duration": 2280,
-      "published": "2026-12-12T17:16:06.115Z",
-      "views": 31000,
-      "likes": 2100,
-      "thumb": "",
-      "url": "#",
-      "desc": "",
-      "demo": true,
-      "score": 87
+      "subs": [],
+      "duration": null,
+      "published": "2024-01-24T10:22:14+00:00",
+      "views": 11453,
+      "likes": 569,
+      "thumb": "https://i.ytimg.com/vi/VJE-I7CT820/mqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=VJE-I7CT820",
+      "desc": "Идемпотентный запрос: – В чем проблема? – Пример архитектуры: создание рекламного события. – Реализация примера на Go. Автор видео: Кирилл Парасотченко, backend-разработчик Ссылки из видео: – https://github.com/kirooha/adtech-simple-idempo…",
+      "score": 38
     },
     {
-      "id": "demo_ru_03",
-      "title": "Демо: документальный фильм об инженерии мостов",
-      "channel": "Демо-канал · Док",
-      "channelId": "",
+      "id": "juaPkXSBk24",
+      "title": "Джун с ИИ закрывает задачи мидла? Спросили CEO WayDev",
+      "channel": "HTML Academy",
+      "channelId": "UChUxTMjJGo-JDRY8pNTGL2g",
       "lang": "ru",
-      "topic": "doc",
+      "topic": "tech",
       "cats": [
-        "doc-science"
+        "programming"
       ],
-      "duration": 2940,
-      "published": "2026-12-16T17:16:06.115Z",
-      "views": 420000,
-      "likes": 12300,
-      "thumb": "",
-      "url": "#",
+      "subs": [],
+      "duration": null,
+      "published": "2026-10-22T22:37:36+00:00",
+      "views": 1284,
+      "likes": 14,
+      "thumb": "https://i.ytimg.com/vi/juaPkXSBk24/mqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=juaPkXSBk24",
+      "desc": "24 года команда WayDev делает сайты и приложения. Чего такая студия ждёт от джуна сейчас, когда ИИ уже пишет и проверяет код, и зачем ей вообще новички? Отвечать будет Андрей Акифьев, CEO WayDev. Спросим, чем джун, который растёт вместе с…",
+      "score": 35
+    },
+    {
+      "id": "7PyW2JHIipI",
+      "title": "Диккенс завоевывает весь мир | Лекция из курса «Чарльз Диккенс: суперзвезда XIX века»",
+      "channel": "Arzamas",
+      "channelId": "UCVgvnGSFU41kIhEc09aztEg",
+      "lang": "ru",
+      "topic": "edu",
+      "cats": [
+        "humanities",
+        "history"
+      ],
+      "subs": [],
+      "duration": null,
+      "published": "2026-08-10T14:45:34+00:00",
+      "views": 7813,
+      "likes": 236,
+      "thumb": "https://i.ytimg.com/vi/7PyW2JHIipI/mqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=7PyW2JHIipI",
+      "desc": "Как бедный ребенок, работавший на фабрике ваксы, стал знаменитым романистом? Почему в романах Диккенса всегда плохая погода? И как книги писателя меняли мир и общество? Филолог и историк литературы Михаил Свердлов прочитал для нас пять лек…",
+      "score": 34
+    },
+    {
+      "id": "jFqAEhpxv8A",
+      "title": "Анна Цендина: «Ночью перед юртой ляжешь, взглянешь на небо — звезды над тобой яркие, близкие»",
+      "channel": "Arzamas",
+      "channelId": "UCVgvnGSFU41kIhEc09aztEg",
+      "lang": "ru",
+      "topic": "edu",
+      "cats": [
+        "humanities",
+        "history"
+      ],
+      "subs": [],
+      "duration": null,
+      "published": "2026-06-24T08:22:19+00:00",
+      "views": 8287,
+      "likes": 298,
+      "thumb": "https://i.ytimg.com/vi/jFqAEhpxv8A/mqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=jFqAEhpxv8A",
+      "desc": "Свободное монгольское детство, красное пальто из Франции, чудесное путешествие в закрытый Тибет, мистерия, фрески и архивы. В новом выпуске «Ученого совета» — монголовед Анна Дамдиновна Цендина. 0:00 Ученый совет Arzamas. Выпуск № 37. Анна…",
+      "score": 34
+    },
+    {
+      "id": "ynMIxO-Viq8",
+      "title": "Как человек перешел с Богом на «Ты» | Лекция из курса «Почему Библия — суперкнига»",
+      "channel": "Arzamas",
+      "channelId": "UCVgvnGSFU41kIhEc09aztEg",
+      "lang": "ru",
+      "topic": "edu",
+      "cats": [
+        "humanities",
+        "history"
+      ],
+      "subs": [],
+      "duration": null,
+      "published": "2026-09-29T15:03:23+00:00",
+      "views": 52698,
+      "likes": 472,
+      "thumb": "https://i.ytimg.com/vi/ynMIxO-Viq8/mqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=ynMIxO-Viq8",
+      "desc": "Как формировался Ветхий Завет? Как он дошел до нас и чем отличается от Танаха? Как этот текст связан с реальной историей? И что в нем самое главное? Филолог и библеист Михаил Селезнев прочитал для нас пять лекций: — Из чего состоит Библия…",
+      "score": 33
+    },
+    {
+      "id": "pVrV0R1LJlw",
+      "title": "Карьера маленького человека | Лекция из курса «Маленький человек на службе и дома»",
+      "channel": "Arzamas",
+      "channelId": "UCVgvnGSFU41kIhEc09aztEg",
+      "lang": "ru",
+      "topic": "edu",
+      "cats": [
+        "humanities",
+        "history"
+      ],
+      "subs": [],
+      "duration": null,
+      "published": "2026-07-13T13:11:43+00:00",
+      "views": 11279,
+      "likes": 334,
+      "thumb": "https://i.ytimg.com/vi/pVrV0R1LJlw/mqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=pVrV0R1LJlw",
+      "desc": "Это лекция из курса, в котором филолог Анастасия Першкина рассказывает, чем занимались, сколько зарабатывали, как развлекались и от чего страдали мелкие чиновники середины XIX века, из которых русская литература сделала большое явление. В…",
+      "score": 32
+    },
+    {
+      "id": "NIlFAYYbUgU",
+      "title": "Как читать фламандский портрет | Из курса «Фламандская живопись: от натюрморта до сельской пьянки»",
+      "channel": "Arzamas",
+      "channelId": "UCVgvnGSFU41kIhEc09aztEg",
+      "lang": "ru",
+      "topic": "edu",
+      "cats": [
+        "humanities",
+        "history"
+      ],
+      "subs": [],
+      "duration": null,
+      "published": "2026-07-24T11:37:44+00:00",
+      "views": 7046,
+      "likes": 189,
+      "thumb": "https://i.ytimg.com/vi/NIlFAYYbUgU/mqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=NIlFAYYbUgU",
+      "desc": "Это лекция из курса, в котором историк искусства Владислав Статкевич рассказывает, при каких обстоятельствах и чьими стараниями в XVII веке во Фландрии расцвела живопись барокко, а также как и где смотреть Брейгелей, Рубенса, Снейдерса, Ва…",
+      "score": 31
+    },
+    {
+      "id": "ISNlPFwZAQs",
+      "title": "Альбрехт Дюрер: универсальный гений | Лекция «Начало карьеры»",
+      "channel": "Arzamas",
+      "channelId": "UCVgvnGSFU41kIhEc09aztEg",
+      "lang": "ru",
+      "topic": "edu",
+      "cats": [
+        "humanities",
+        "history"
+      ],
+      "subs": [],
+      "duration": null,
+      "published": "2026-06-25T11:50:39+00:00",
+      "views": 11956,
+      "likes": 330,
+      "thumb": "https://i.ytimg.com/vi/ISNlPFwZAQs/mqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=ISNlPFwZAQs",
+      "desc": "Это лекция из курса, в котором искусствовед Светлана Мурашкина рассказывает, как жил и работал самый известный немецкий художник всех времен и почему он стал таким популярным. В курсе пять лекций: — Начало карьеры — Художественная стратеги…",
+      "score": 30
+    },
+    {
+      "id": "5DJhp3jDgX8",
+      "title": "Алгоритмы области \"Динамическое программирование\"",
+      "channel": "Loftblog",
+      "channelId": "UCIIt69f5D44s2cdb9vXQNzA",
+      "lang": "ru",
+      "topic": "tech",
+      "cats": [
+        "programming"
+      ],
+      "subs": [],
+      "duration": null,
+      "published": "2024-03-25T10:47:18+00:00",
+      "views": 2561,
+      "likes": 93,
+      "thumb": "https://i.ytimg.com/vi/5DJhp3jDgX8/mqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=5DJhp3jDgX8",
+      "desc": "В этом выпуске мы узнаем об одном из самых мощных и интересных методов в алгоритмической оптимизации - динамическое программирование. 🔑 Вас ожидает: • Рассказ о том, что такое динамическое программирование и зачем оно нужно в современной…",
+      "score": 30
+    },
+    {
+      "id": "Ns0xKUqrZFE",
+      "title": "Ленинградская неофициальная поэзия: от Бродского до «Клуба-81» | Первая лекция курса (18+)",
+      "channel": "Arzamas",
+      "channelId": "UCVgvnGSFU41kIhEc09aztEg",
+      "lang": "ru",
+      "topic": "edu",
+      "cats": [
+        "humanities",
+        "history"
+      ],
+      "subs": [],
+      "duration": null,
+      "published": "2026-08-25T15:55:40+00:00",
+      "views": 43064,
+      "likes": 491,
+      "thumb": "https://i.ytimg.com/vi/Ns0xKUqrZFE/mqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=Ns0xKUqrZFE",
+      "desc": "Главные неподцензурные поэты Северной столицы в 60–80-е годы, их художественные поиски, их стихи и путь петербургского текста в андеграунд и обратно. Историк литературы Валерий Шубинский прочитал для нас шесть лекций (все 18+): — Ленинград…",
+      "score": 29
+    },
+    {
+      "id": "hL7y5dfWb70",
+      "title": "«Как традиция превращается в современность и обратно»: лекция-концерт сказителя Александра Маточкина",
+      "channel": "Arzamas",
+      "channelId": "UCVgvnGSFU41kIhEc09aztEg",
+      "lang": "ru",
+      "topic": "edu",
+      "cats": [
+        "humanities",
+        "history"
+      ],
+      "subs": [],
+      "duration": null,
+      "published": "2026-09-03T06:00:10+00:00",
+      "views": 30555,
+      "likes": 276,
+      "thumb": "https://i.ytimg.com/vi/hL7y5dfWb70/mqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=hL7y5dfWb70",
+      "desc": "Arzamas записал видеопосиделки со сказителем Александром Маточкиным: он рассказывает о том, что такое былина, как она живет в современном мире и воспринимается современными слушателями, сказывает былины и поет собственные переложения песен…",
+      "score": 28
+    },
+    {
+      "id": "oPTEcf-dXbQ",
+      "title": "Сложность алгоритмов на примере Python",
+      "channel": "Loftblog",
+      "channelId": "UCIIt69f5D44s2cdb9vXQNzA",
+      "lang": "ru",
+      "topic": "tech",
+      "cats": [
+        "programming"
+      ],
+      "subs": [],
+      "duration": null,
+      "published": "2024-02-21T13:26:58+00:00",
+      "views": 2032,
+      "likes": 71,
+      "thumb": "https://i.ytimg.com/vi/oPTEcf-dXbQ/mqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=oPTEcf-dXbQ",
+      "desc": "В этом видео мы разбираем сложность алгоритмов на практических примерах в Python — ключевой навык для новичков в кодинге. 🔑 Вас ждёт: • Понятное объяснение сложности алгоритмов • Практические примеры кода на Python • Советы для ускорения…",
+      "score": 28
+    },
+    {
+      "id": "d-vHzPAnIlQ",
+      "title": "Урок #13. Адаптивный сайдбар // Анимации в Figma",
+      "channel": "Loftblog",
+      "channelId": "UCIIt69f5D44s2cdb9vXQNzA",
+      "lang": "ru",
+      "topic": "tech",
+      "cats": [
+        "programming"
+      ],
+      "subs": [],
+      "duration": null,
+      "published": "2024-01-30T11:46:37+00:00",
+      "views": 1877,
+      "likes": 64,
+      "thumb": "https://i.ytimg.com/vi/d-vHzPAnIlQ/mqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=d-vHzPAnIlQ",
+      "desc": "Данную анимацию можно использовать для презентации идеи или для презентации функциональности проекта. Информация в видео: – Работа с иконками; – Анимация поиска; – Анимация текста. Профессия \"UX/UI-дизайнер\": https://loftschool.com/profess…",
+      "score": 28
+    },
+    {
+      "id": "uKkrwbnc2Dk",
+      "title": "Жизнь и музыка Игоря Стравинского | Вторая лекция курса",
+      "channel": "Arzamas",
+      "channelId": "UCVgvnGSFU41kIhEc09aztEg",
+      "lang": "ru",
+      "topic": "edu",
+      "cats": [
+        "humanities",
+        "history"
+      ],
+      "subs": [],
+      "duration": null,
+      "published": "2026-09-14T06:00:07+00:00",
+      "views": 20719,
+      "likes": 99,
+      "thumb": "https://i.ytimg.com/vi/uKkrwbnc2Dk/mqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=uKkrwbnc2Dk",
+      "desc": "Как писал, дружил, любил, эмигрировал, путешествовал, чем был увлечен и о ком заботился великий русский, французский и американский композитор XX века. Искусствовед Светлана Савенко прочитала для нас четыре лекции: — Как в музыке Стравинск…",
+      "score": 27
+    },
+    {
+      "id": "T2snv6YdqBI",
+      "title": "Верстальщики снова нужны — что это значит для джунов",
+      "channel": "HTML Academy",
+      "channelId": "UChUxTMjJGo-JDRY8pNTGL2g",
+      "lang": "ru",
+      "topic": "tech",
+      "cats": [
+        "programming"
+      ],
+      "subs": [],
+      "duration": null,
+      "published": "2026-09-17T10:01:18+00:00",
+      "views": 1616,
+      "likes": 14,
+      "thumb": "https://i.ytimg.com/vi/T2snv6YdqBI/mqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=T2snv6YdqBI",
+      "desc": "ИИ уверенно пишет код на фреймворках, а вёрстку пока не тянет: едет адаптив, ломается переполнение. Поэтому студия OKTTA пришла за джунами в совместную программу. Гость эфира — Виталий Ягодкин, CEO OKTTA: студия ведёт цифровые продукты пол…",
+      "score": 26
+    },
+    {
+      "id": "6GRu4jifeT8",
+      "title": "Рекомендую книгу Lean UX, видавництво ArtHuss",
+      "channel": "ITVDN",
+      "channelId": "UCzxRv9BtqrM946JmaMLtv_w",
+      "lang": "ru",
+      "topic": "tech",
+      "cats": [
+        "programming"
+      ],
+      "subs": [],
+      "duration": null,
+      "published": "2026-04-21T09:37:47+00:00",
+      "views": 1457,
+      "likes": 26,
+      "thumb": "https://i.ytimg.com/vi/6GRu4jifeT8/mqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=6GRu4jifeT8",
+      "desc": "Програмування - це не лише про написання коду. У мене в руках книга Lean UX, яка на перший погляд здається більше для дизайнерів - про створення продуктів у Agile-командах. Але насправді її варто прочитати кожному: від керівника до інтерна…",
+      "score": 21
+    },
+    {
+      "id": "SaOanz-SpF4",
+      "title": "Менеджмент проектов в IT — карьера с нуля до топовых позиций",
+      "channel": "Loftblog",
+      "channelId": "UCIIt69f5D44s2cdb9vXQNzA",
+      "lang": "ru",
+      "topic": "tech",
+      "cats": [
+        "programming"
+      ],
+      "subs": [],
+      "duration": null,
+      "published": "2024-07-10T07:47:28+00:00",
+      "views": 16774,
+      "likes": 196,
+      "thumb": "https://i.ytimg.com/vi/SaOanz-SpF4/mqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=SaOanz-SpF4",
+      "desc": "🚀 В новом видео рассказываем о том, как построить успешную карьеру в сфере управления проектами 🔑 Что вас ждет в этом видео: • Введение в роль и важность руководителя проектов (00:00-00:52) • Описание задач и обязанностей project manager…",
+      "score": 20
+    },
+    {
+      "id": "al31ukPt_a4",
+      "title": "«Атакуют сотни вайб-кодеров, которые не отличают метод массива от цикла»",
+      "channel": "HTML Academy",
+      "channelId": "UChUxTMjJGo-JDRY8pNTGL2g",
+      "lang": "ru",
+      "topic": "tech",
+      "cats": [
+        "programming"
+      ],
+      "subs": [],
+      "duration": null,
+      "published": "2026-06-19T17:59:37+00:00",
+      "views": 1342,
+      "likes": 16,
+      "thumb": "https://i.ytimg.com/vi/al31ukPt_a4/mqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=al31ukPt_a4",
+      "desc": "Максим Самарцев, директор Maxis, — о том, что случилось с рынком джунов после появления нейросетей.",
+      "score": 19
+    },
+    {
+      "id": "Ueawndm7dEY",
+      "title": "Автотест для Android на Kaspresso",
+      "channel": "Loftblog",
+      "channelId": "UCIIt69f5D44s2cdb9vXQNzA",
+      "lang": "ru",
+      "topic": "tech",
+      "cats": [
+        "programming"
+      ],
+      "subs": [],
+      "duration": null,
+      "published": "2024-04-23T10:10:31+00:00",
+      "views": 2441,
+      "likes": 38,
+      "thumb": "https://i.ytimg.com/vi/Ueawndm7dEY/mqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=Ueawndm7dEY",
+      "desc": "🚀 В новом видео рассказываем как начать писать UI тесты и автотесты с помощью фреймворка Kaspresso. 🔑 Что вас ждет в этом видео: • Подробное руководство по написанию автотестов для Android-приложений. • Пример создания теста на примере п…",
+      "score": 19
+    },
+    {
+      "id": "cWARPFHp7ek",
+      "title": "Умножение матриц II ч.1",
+      "channel": "Академия Хана",
+      "channelId": "UCyr_WvFDcP6-ujQjFOlKeCA",
+      "lang": "ru",
+      "topic": "edu",
+      "cats": [
+        "courses"
+      ],
+      "subs": [],
+      "duration": null,
+      "published": "2010-02-22T23:43:02+00:00",
+      "views": 12015,
+      "likes": 71,
+      "thumb": "https://i.ytimg.com/vi/cWARPFHp7ek/mqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=cWARPFHp7ek",
+      "desc": "Продолжение умножения матриц, правила умножения, примеры матриц которые нельзя умножить",
+      "score": 17
+    },
+    {
+      "id": "t-9_x7Gwmak",
+      "title": "Умножение матриц  ч1",
+      "channel": "Академия Хана",
+      "channelId": "UCyr_WvFDcP6-ujQjFOlKeCA",
+      "lang": "ru",
+      "topic": "edu",
+      "cats": [
+        "courses"
+      ],
+      "subs": [],
+      "duration": null,
+      "published": "2010-02-13T13:12:17+00:00",
+      "views": 19878,
+      "likes": 106,
+      "thumb": "https://i.ytimg.com/vi/t-9_x7Gwmak/mqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=t-9_x7Gwmak",
+      "desc": "В видео рассмотрены примеры перемножения матриц 2х2. Так же рассматриваются особенности перемножения матриц и основные правила перемножения. Основной особенностью перемножения матриц является то, что в отличие от сложения матриц, где от пе…",
+      "score": 17
+    },
+    {
+      "id": "VoVs7sHLf6c",
+      "title": "Умножение матриц  ч2",
+      "channel": "Академия Хана",
+      "channelId": "UCyr_WvFDcP6-ujQjFOlKeCA",
+      "lang": "ru",
+      "topic": "edu",
+      "cats": [
+        "courses"
+      ],
+      "subs": [],
+      "duration": null,
+      "published": "2010-02-13T13:12:07+00:00",
+      "views": 12762,
+      "likes": 93,
+      "thumb": "https://i.ytimg.com/vi/VoVs7sHLf6c/mqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=VoVs7sHLf6c",
+      "desc": "В видео рассмотрены примеры перемножения матриц 2х2. Так же рассматриваются особенности перемножения матриц и основные правила перемножения. Основной особенностью перемножения матриц является то, что в отличие от сложения матриц, где от пе…",
+      "score": 17
+    },
+    {
+      "id": "x0s9e8-X_bc",
+      "title": "«AI — это ваш личный джун»",
+      "channel": "HTML Academy",
+      "channelId": "UChUxTMjJGo-JDRY8pNTGL2g",
+      "lang": "ru",
+      "topic": "tech",
+      "cats": [
+        "programming"
+      ],
+      "subs": [],
+      "duration": null,
+      "published": "2026-06-11T18:05:32+00:00",
+      "views": 1281,
+      "likes": 11,
+      "thumb": "https://i.ytimg.com/vi/x0s9e8-X_bc/mqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=x0s9e8-X_bc",
+      "desc": "Максим Самарцев, директор Maxis, — о том, как руководитель IT-компании смотрит на AI в продуктовой.",
+      "score": 17
+    },
+    {
+      "id": "32iF1waTYig",
+      "title": "Как построить и внедрить NLP модель",
+      "channel": "Loftblog",
+      "channelId": "UCIIt69f5D44s2cdb9vXQNzA",
+      "lang": "ru",
+      "topic": "tech",
+      "cats": [
+        "programming"
+      ],
+      "subs": [],
+      "duration": null,
+      "published": "2024-04-01T15:29:59+00:00",
+      "views": 3631,
+      "likes": 36,
+      "thumb": "https://i.ytimg.com/vi/32iF1waTYig/mqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=32iF1waTYig",
+      "desc": "В новым выпуске мы раскрываем секреты создания NLP-моделей. Это видео будет полезно для дата-саентистов, стремящихся улучшить свои навыки в построении и внедрении моделей NLP, а также для всех, кто увлечен этой темой. 🔑 Вас ждёт: • Разбор…",
+      "score": 17
+    },
+    {
+      "id": "Uay71yVGBlc",
+      "title": "Реализовать и внедрить собственную библиотеку в Python",
+      "channel": "Loftblog",
+      "channelId": "UCIIt69f5D44s2cdb9vXQNzA",
+      "lang": "ru",
+      "topic": "tech",
+      "cats": [
+        "programming"
+      ],
+      "subs": [],
+      "duration": null,
+      "published": "2024-03-05T17:43:01+00:00",
+      "views": 12056,
+      "likes": 92,
+      "thumb": "https://i.ytimg.com/vi/Uay71yVGBlc/mqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=Uay71yVGBlc",
+      "desc": "В новом видео мы покажем, как создать свою уникальную библиотеку для работы с PostgreSQL в Python, используя asyncpg и интеграцию с FastAPI. Это практическое руководство откроет двери к эффективной и асинхронной работе с базами данных в пр…",
+      "score": 17
+    },
+    {
+      "id": "Q6Isr1enFnc",
+      "title": "Линейные уравнения 1",
+      "channel": "Академия Хана",
+      "channelId": "UCyr_WvFDcP6-ujQjFOlKeCA",
+      "lang": "ru",
+      "topic": "edu",
+      "cats": [
+        "courses"
+      ],
+      "subs": [],
+      "duration": null,
+      "published": "2010-03-22T23:13:50+00:00",
+      "views": 13965,
+      "likes": 56,
+      "thumb": "https://i.ytimg.com/vi/Q6Isr1enFnc/mqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=Q6Isr1enFnc",
+      "desc": "Решение простых линейных уравнений вида AX=B",
+      "score": 16
+    },
+    {
+      "id": "gMpmYc8ACI4",
+      "title": "Умножение матриц II ч.2",
+      "channel": "Академия Хана",
+      "channelId": "UCyr_WvFDcP6-ujQjFOlKeCA",
+      "lang": "ru",
+      "topic": "edu",
+      "cats": [
+        "courses"
+      ],
+      "subs": [],
+      "duration": null,
+      "published": "2010-02-22T23:46:30+00:00",
+      "views": 9624,
+      "likes": 59,
+      "thumb": "https://i.ytimg.com/vi/gMpmYc8ACI4/mqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=gMpmYc8ACI4",
+      "desc": "Продолжение умножения матриц, правила умножения, примеры матриц которые нельзя умножить",
+      "score": 16
+    },
+    {
+      "id": "lBSVeBSD1ck",
+      "title": "Python стартовий безкоштовно",
+      "channel": "ITVDN",
+      "channelId": "UCzxRv9BtqrM946JmaMLtv_w",
+      "lang": "ru",
+      "topic": "tech",
+      "cats": [
+        "programming"
+      ],
+      "subs": [],
+      "duration": null,
+      "published": "2026-04-22T15:46:45+00:00",
+      "views": 1141,
+      "likes": 10,
+      "thumb": "https://i.ytimg.com/vi/lBSVeBSD1ck/mqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=lBSVeBSD1ck",
+      "desc": "Деталі за посиланням 👉 https://itvdn.com/ua/shares/learn-python-starter-for-free",
+      "score": 16
+    },
+    {
+      "id": "oOV5uk-ajPE",
+      "title": "Готовим Nextjs к offline",
+      "channel": "Loftblog",
+      "channelId": "UCIIt69f5D44s2cdb9vXQNzA",
+      "lang": "ru",
+      "topic": "tech",
+      "cats": [
+        "programming"
+      ],
+      "subs": [],
+      "duration": null,
+      "published": "2024-02-27T11:56:22+00:00",
+      "views": 10923,
+      "likes": 46,
+      "thumb": "https://i.ytimg.com/vi/oOV5uk-ajPE/mqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=oOV5uk-ajPE",
+      "desc": "В новом видео нашего блога мы рассмотрим веб-разработку с Next.js и научимся готовить приложения к работе в offline-режиме. Это необходимый навык для создания надёжных и доступных в любых условиях веб-приложений. 🔑 Что вас ждет: • Погруже…",
+      "score": 16
+    },
+    {
+      "id": "eKE91Yudgd8",
+      "title": "Линейные уравнения 2",
+      "channel": "Академия Хана",
+      "channelId": "UCyr_WvFDcP6-ujQjFOlKeCA",
+      "lang": "ru",
+      "topic": "edu",
+      "cats": [
+        "courses"
+      ],
+      "subs": [],
+      "duration": null,
+      "published": "2010-03-23T22:20:31+00:00",
+      "views": 12117,
+      "likes": 32,
+      "thumb": "https://i.ytimg.com/vi/eKE91Yudgd8/mqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=eKE91Yudgd8",
+      "desc": "Решение линейных уравнений вида AX+B=C Приведение его к стандартному виду AX=B",
+      "score": 15
+    },
+    {
+      "id": "4BeAM-ENaR4",
+      "title": "Хто такий рекрутер і чим він займається",
+      "channel": "ITVDN",
+      "channelId": "UCzxRv9BtqrM946JmaMLtv_w",
+      "lang": "ru",
+      "topic": "tech",
+      "cats": [
+        "programming"
+      ],
+      "subs": [],
+      "duration": null,
+      "published": "2026-05-26T10:21:16+00:00",
+      "views": 1005,
+      "likes": 6,
+      "thumb": "https://i.ytimg.com/vi/4BeAM-ENaR4/mqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=4BeAM-ENaR4",
       "desc": "",
-      "demo": true,
-      "score": 78
+      "score": 15
+    },
+    {
+      "id": "0wUi86EBEoA",
+      "title": "«Получается более целостный, собранный кандидат, с которым комфортнее работать»",
+      "channel": "HTML Academy",
+      "channelId": "UChUxTMjJGo-JDRY8pNTGL2g",
+      "lang": "ru",
+      "topic": "tech",
+      "cats": [
+        "programming"
+      ],
+      "subs": [],
+      "duration": null,
+      "published": "2026-06-26T18:10:39+00:00",
+      "views": 1198,
+      "likes": 4,
+      "thumb": "https://i.ytimg.com/vi/0wUi86EBEoA/mqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=0wUi86EBEoA",
+      "desc": "Максим Самарцев, директор Maxis, — о пользе высшего образования для технаря.",
+      "score": 15
+    },
+    {
+      "id": "-kPomfuuWUc",
+      "title": "Как внедрять платную подписку в социальных сетях",
+      "channel": "Loftblog",
+      "channelId": "UCIIt69f5D44s2cdb9vXQNzA",
+      "lang": "ru",
+      "topic": "tech",
+      "cats": [
+        "programming"
+      ],
+      "subs": [],
+      "duration": null,
+      "published": "2024-09-11T07:29:41+00:00",
+      "views": 8842,
+      "likes": 30,
+      "thumb": "https://i.ytimg.com/vi/-kPomfuuWUc/mqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=-kPomfuuWUc",
+      "desc": "В этом видео эксперт Юрий Федорчук подробно объяснит, как настроить платную подписку в вашей соцсети. Вы получите пошаговый алгоритм внедрения и узнаете, какие фичи помогут привлечь больше пользователей и увеличить количество платных подпи…",
+      "score": 15
+    },
+    {
+      "id": "XAk3DhlpXXg",
+      "title": "введение в балансовый отчет",
+      "channel": "Академия Хана",
+      "channelId": "UCyr_WvFDcP6-ujQjFOlKeCA",
+      "lang": "ru",
+      "topic": "edu",
+      "cats": [
+        "courses"
+      ],
+      "subs": [],
+      "duration": null,
+      "published": "2010-01-31T23:58:09+00:00",
+      "views": 4926,
+      "likes": 20,
+      "thumb": "https://i.ytimg.com/vi/XAk3DhlpXXg/mqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=XAk3DhlpXXg",
+      "desc": "введения в балансовую отчетность, активы, пасивы, капитал, описания построения балансового отчета, примеры балансового отчета",
+      "score": 14
+    },
+    {
+      "id": "XIqrW7QfmuI",
+      "title": "Рекрутинг з нуля. Як зайти в професію у 2026 році. Вебінар 14 квітня",
+      "channel": "ITVDN",
+      "channelId": "UCzxRv9BtqrM946JmaMLtv_w",
+      "lang": "ru",
+      "topic": "tech",
+      "cats": [
+        "programming"
+      ],
+      "subs": [],
+      "duration": null,
+      "published": "2026-04-10T11:29:03+00:00",
+      "views": 1048,
+      "likes": 6,
+      "thumb": "https://i.ytimg.com/vi/XIqrW7QfmuI/mqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=XIqrW7QfmuI",
+      "desc": "Деталі за посиланням 👉 https://itvdn.com/ua/webinars/description/it-recruiting-2026-beginner-guide",
+      "score": 14
+    },
+    {
+      "id": "O_m68VYpU8Y",
+      "title": "Java Стартовий безкоштовно",
+      "channel": "ITVDN",
+      "channelId": "UCzxRv9BtqrM946JmaMLtv_w",
+      "lang": "ru",
+      "topic": "tech",
+      "cats": [
+        "programming"
+      ],
+      "subs": [],
+      "duration": null,
+      "published": "2026-03-12T16:34:25+00:00",
+      "views": 1598,
+      "likes": 10,
+      "thumb": "https://i.ytimg.com/vi/O_m68VYpU8Y/mqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=O_m68VYpU8Y",
+      "desc": "Деталі за посиланням👇 https://itvdn.com/ua/shares/learn-java-starter-free",
+      "score": 14
+    },
+    {
+      "id": "96PKxfahDWU",
+      "title": "Как обеспечить прозрачность \"черного ящика\"?",
+      "channel": "Loftblog",
+      "channelId": "UCIIt69f5D44s2cdb9vXQNzA",
+      "lang": "ru",
+      "topic": "tech",
+      "cats": [
+        "programming"
+      ],
+      "subs": [],
+      "duration": null,
+      "published": "2024-03-15T04:53:50+00:00",
+      "views": 3615,
+      "likes": 17,
+      "thumb": "https://i.ytimg.com/vi/96PKxfahDWU/mqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=96PKxfahDWU",
+      "desc": "В новом видео мы погружаемся в мир обработки естественного языка (NLP). Материал будет полезен дата-сайентистам и всем, кто заинтересован в интеграции NLP-моделей в свои проекты. 🔑 Вас ожидает: • Основы обработки естественного языка: от т…",
+      "score": 14
+    },
+    {
+      "id": "JkxRqS5mMQE",
+      "title": "Деньги для стартапа ч1",
+      "channel": "Академия Хана",
+      "channelId": "UCyr_WvFDcP6-ujQjFOlKeCA",
+      "lang": "ru",
+      "topic": "edu",
+      "cats": [
+        "courses"
+      ],
+      "subs": [],
+      "duration": null,
+      "published": "2010-02-11T00:13:27+00:00",
+      "views": 2680,
+      "likes": 11,
+      "thumb": "https://i.ytimg.com/vi/JkxRqS5mMQE/mqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=JkxRqS5mMQE",
+      "desc": "",
+      "score": 13
+    },
+    {
+      "id": "IjT_gbgnBxc",
+      "title": "Деньги для стартапа ч2",
+      "channel": "Академия Хана",
+      "channelId": "UCyr_WvFDcP6-ujQjFOlKeCA",
+      "lang": "ru",
+      "topic": "edu",
+      "cats": [
+        "courses"
+      ],
+      "subs": [],
+      "duration": null,
+      "published": "2010-02-11T00:15:51+00:00",
+      "views": 1527,
+      "likes": 5,
+      "thumb": "https://i.ytimg.com/vi/IjT_gbgnBxc/mqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=IjT_gbgnBxc",
+      "desc": "",
+      "score": 12
+    },
+    {
+      "id": "RA0WqhVmzvA",
+      "title": "Парадокс цены на недвижимость II",
+      "channel": "Академия Хана",
+      "channelId": "UCyr_WvFDcP6-ujQjFOlKeCA",
+      "lang": "ru",
+      "topic": "edu",
+      "cats": [
+        "courses"
+      ],
+      "subs": [],
+      "duration": null,
+      "published": "2010-02-06T00:09:50+00:00",
+      "views": 1152,
+      "likes": 4,
+      "thumb": "https://i.ytimg.com/vi/RA0WqhVmzvA/mqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=RA0WqhVmzvA",
+      "desc": "Одна из возможных причин роста цен на недвижимость. На основе классической модели спрос-предложение доказывается почему рост цен на недвижимость был необоснованным",
+      "score": 12
     }
   ],
   "lang": "ru",
-  "count": 8
+  "count": 98
 }
