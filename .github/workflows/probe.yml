@@ -16,4 +16,4 @@ jobs:
         with:
           node-version: '22'
       - name: Run probe
-        run: node tools/yt-probe.mjs
+        run: node tools/yt-probe2.mjs
