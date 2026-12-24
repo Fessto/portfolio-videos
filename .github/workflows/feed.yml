@@ -40,3 +40,11 @@ jobs:
             git commit -m "chore: update video feed [skip ci]"
             git push
           fi
+
+      - name: Purge jsDelivr CDN cache
+        run: |
+          for f in feed.json feed.ru.json feed.en.json; do
+            curl -s -m 20 "https://purge.jsdelivr.net/gh/Fessto/portfolio-videos@main/site/$f" > /dev/null || true
+          done
+          curl -s -m 20 "https://purge.jsdelivr.net/gh/Fessto/portfolio-videos@main/site/prf-videos.js" > /dev/null || true
+          echo "purged"

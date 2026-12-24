@@ -243,14 +243,19 @@
       el.innerHTML = '<div class="prf-videos__state">' + esc(L.error) + '</div>';
     }
 
+    // data-feed может содержать несколько URL через запятую/пробел — пробуем по очереди (резервный CDN)
+    var feedUrls = feedUrl.split(/[\s,]+/).filter(Boolean);
     var promise;
-    if (feedUrl === 'inline' && window.PRF_FEED) {
+    if (feedUrls[0] === 'inline' && window.PRF_FEED) {
       promise = Promise.resolve(window.PRF_FEED);
-    } else if (feedUrl) {
-      promise = fetch(feedUrl, { cache: 'no-store' }).then(function (r) {
-        if (!r.ok) throw new Error('HTTP ' + r.status);
-        return r.json();
-      });
+    } else if (feedUrls.length) {
+      promise = (function tryNext(list) {
+        if (!list.length) return Promise.reject(new Error('feed unavailable'));
+        return fetch(list[0], { cache: 'no-store' }).then(function (r) {
+          if (!r.ok) throw new Error('HTTP ' + r.status);
+          return r.json();
+        }).catch(function () { return tryNext(list.slice(1)); });
+      })(feedUrls);
     } else {
       fail();
       return;

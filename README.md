@@ -107,14 +107,17 @@ https://raw.githubusercontent.com/Fessto/portfolio-videos/main/site/feed.en.json
    **Code** в Divi):
    ```html
    <div class="prf-videos"
-        data-feed="https://raw.githubusercontent.com/Fessto/portfolio-videos/main/site/feed.json"
+        data-feed="https://cdn.jsdelivr.net/gh/Fessto/portfolio-videos@main/site/feed.json, https://raw.githubusercontent.com/Fessto/portfolio-videos/main/site/feed.json"
         data-lang="ru"
         data-limit="12"
         data-metrika="115250704"></div>
-   <script src="https://portfoliorf.ru/video-data/prf-videos.js" defer></script>
+   <script src="https://cdn.jsdelivr.net/gh/Fessto/portfolio-videos@main/site/prf-videos.js" defer></script>
    ```
-   (`prf-videos.js` залей на свой хостинг в `/video-data/`; данные можно брать либо
-   с GitHub по URL выше, либо из своей копии `feed.json` на хостинге.)
+   Два URL в `data-feed` — основной (jsDelivr CDN) и резервный (raw GitHub): виджет
+   пробует их по очереди. Workflow после каждой сборки сбрасывает кэш jsDelivr.
+   **Важно:** не вставляй `prf-videos.js` инлайном в контент WordPress — фильтры
+   `convert_chars`/`wptexturize` превращают `&&` в `&#038;&#038;` и ломают скрипт.
+   Поэтому скрипт подключается только внешним `<script src>`.
    С `feed.json` на странице будут обе вкладки («Русский» / «English»), RU открывается
    по умолчанию. Если нужна отдельная русская лента без английской вкладки — укажи
    `data-feed="https://portfoliorf.ru/video-data/feed.ru.json"`.
