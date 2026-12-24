@@ -38,6 +38,8 @@ jobs:
             echo "No changes"
           else
             git commit -m "chore: update video feed [skip ci]"
+            # подтянуть возможные ручные коммиты, сделанные во время сборки
+            git pull --rebase origin main || git pull --rebase -X theirs origin main
             git push
           fi
 
